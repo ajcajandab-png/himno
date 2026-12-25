@@ -143,7 +143,6 @@ function lang(){
   $('pd').ariaLabel=t('slow');$('pu').ariaLabel=t('fast');$('ed').ariaLabel=t('book');document.querySelectorAll('[data-ed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ed===S.ed));
   const a=(u,x)=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`;
   $('credit').innerHTML=esc(t('credit')+' '+t('photos')).replace('{1}',a('https://github.com/sfzinstruments/SalamanderGrandPiano','Salamander Grand Piano')).replace('{2}',a('https://creativecommons.org/licenses/by/3.0/','CC BY 3.0'));
-  $('qr').alt=t('cofQ');
   $('q').placeholder=t('search');$('q').ariaLabel=t('search');$('setn').placeholder=t('numPh');$('setn').ariaLabel=t('numPh');
   for(const[i,k]of[['rback','back'],['fm','sml'],['fp','big'],['rset','add'],['rfav','fav'],['pp','prev'],['pn','next']])$(i).ariaLabel=t(k);
   const c=$('cat').value;$('cat').ariaLabel=t('all');$('cat').innerHTML=`<option value="">${t('all')}</option>`+CATS.map((x,i)=>`<option value="${i}">${esc(x[cx()])}</option>`).join('');$('cat').value=c;
@@ -324,19 +323,7 @@ $('ownf').onsubmit=e=>{e.preventDefault();const r=$('on').value.trim(),n=typed()
   const k=editing||Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.own[k]={t:$('ot').value.trim(),n,l:$('ol').value,w:$('ow').value.trim()};saveOwn(k);edit({});draw();toast(t('saved'))};
 $('ocancel').onclick=()=>edit({});
 $('rback').onclick=()=>{location.hash=list};
-// ---- Buy me a coffee. The code is saved with the phone's photos, because GCash can read it from there.
-{
-  const F='gcash-100.jpg',NAME='Himno-coffee-GCash-100.jpg',iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let pic=null;
-  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();fetch(F).then(r=>r.ok?r.blob():0).then(b=>{if(b)pic=new File([b],NAME,{type:'image/jpeg'})}).catch(()=>{})}}).observe($('coffee'));
-  $('cofs').onclick=async()=>{
-    const A=window.HimnoApp;
-    if(A?.save){A.save(F,NAME)?toast(t('cofD')):A.open('https://ajcajandab-png.github.io/himno/app/'+F);return}
-    if(!pic||/FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent)){toast(t('cofX'));return}      // these browsers cannot save files
-    if(iphone&&navigator.canShare?.({files:[pic]})){try{await navigator.share({files:[pic]})}catch{}return}
-    const u=URL.createObjectURL(pic),l=document.createElement('a');l.href=u;l.download=NAME;l.click();setTimeout(()=>URL.revokeObjectURL(u),30000);toast(t('cofD'));
-  };
-  $('toabout').onclick=()=>$('about').scrollIntoView({behavior:CALM.matches?'auto':'smooth'});
-}
+$('toabout').onclick=()=>$('about').scrollIntoView({behavior:CALM.matches?'auto':'smooth'});
 $('rfav').onclick=()=>fav(cur);$('rset').onclick=()=>{S.set.push(cur);save('set');toast(t('added'))};
 const size=d=>{S.fs=Math.min(44,Math.max(15,S.fs+d));ls.set('fs',S.fs);show()};$('fm').onclick=()=>size(-3);$('fp').onclick=()=>size(3);
 $('rprev').onclick=()=>go(-1);$('rnext').onclick=()=>go(1);$('rproj').onclick=project;$('rtune').onclick=play;

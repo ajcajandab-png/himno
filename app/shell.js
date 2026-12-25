@@ -1,14 +1,14 @@
 // The installed app around Himno: Android, iPhone and computer. The hymnal itself is in app.js.
 {
-const SITE='https://ajcajandab-png.github.io/himno/', VERSION='1.0.2';
+const SITE='https://ajcajandab-png.github.io/himno/', VERSION='1.0.3';
 const A=window.HimnoApp, html=document.documentElement, $=i=>document.getElementById(i);
 html.classList.add('app');
 const WORDS={
-en:{share:'Share Himno',inst:'Install Himno',ios:'To install on iPhone or iPad: tap Share in Safari, then Add to Home Screen.',msg:'Himno - SDA Hymnals, compiled by JC. A free hymnal with words, piano and church slides:',copied:'Link copied',
+en:{share:'Share Himno',inst:'Install Himno',ios:'To install on iPhone or iPad: tap Share in Safari, then Add to Home Screen.',msg:'Himno by JC. A free hymnal with words, piano and church slides:',copied:'Link copied',
   save:'Saving Himno for use without internet: {n}%',off:'Ready to use without internet.',upd:'Himno {n} is ready.',updw:'A newer Himno is ready.',get:'Download',now:'Update now',ver:'Version {n}'},
-tl:{share:'Ibahagi ang Himno',inst:'I-install ang Himno',ios:'Para i-install sa iPhone o iPad: pindutin ang Share sa Safari, saka Add to Home Screen.',msg:'Himno - SDA Hymnals, tinipon ni JC. Libreng himnaryo na may mga titik, piano at slide para sa simbahan:',copied:'Nakopya ang link',
+tl:{share:'Ibahagi ang Himno',inst:'I-install ang Himno',ios:'Para i-install sa iPhone o iPad: pindutin ang Share sa Safari, saka Add to Home Screen.',msg:'Himno by JC. Libreng himnaryo na may mga titik, piano at slide para sa simbahan:',copied:'Nakopya ang link',
   save:'Sine-save ang Himno para magamit kahit walang internet: {n}%',off:'Magagamit na kahit walang internet.',upd:'Handa na ang Himno {n}.',updw:'May mas bagong Himno.',get:'I-download',now:'I-update ngayon',ver:'Bersyon {n}'},
-ceb:{share:'Ipaambit ang Himno',inst:'I-install ang Himno',ios:'Aron ma-install sa iPhone o iPad: pinduta ang Share sa Safari, dayon Add to Home Screen.',msg:'Himno - SDA Hymnals, gitigom ni JC. Libre nga himnaryo nga adunay mga pulong, piano ug slide para sa simbahan:',copied:'Nakopya ang link',
+ceb:{share:'Ipaambit ang Himno',inst:'I-install ang Himno',ios:'Aron ma-install sa iPhone o iPad: pinduta ang Share sa Safari, dayon Add to Home Screen.',msg:'Himno by JC. Libre nga himnaryo nga adunay mga pulong, piano ug slide para sa simbahan:',copied:'Nakopya ang link',
   save:'Gina-save ang Himno aron magamit bisan walay internet: {n}%',off:'Magamit na bisan walay internet.',upd:'Andam na ang Himno {n}.',updw:'Adunay mas bag-ong Himno.',get:'I-download',now:'I-update karon',ver:'Bersyon {n}'}};
 const tx=(k,n)=>(WORDS[html.lang]||WORDS.en)[k].replace('{n}',n);
 
@@ -34,7 +34,7 @@ window.himnoBack=()=>{
 // ---- Share, install and "ready without internet", under the hymn list
 const box=document.createElement('div');box.id='shell';
 box.innerHTML='<p class="bar"><button class="main" id="sshare"></button><button class="plain" id="sinst" hidden></button></p><p id="sstate" role="status"></p><p id="sios" hidden></p><p id="sver"></p>';
-$('coffee').before(box);
+document.querySelector('#about [data-i=about]').before(box);
 const own=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;   // already on the home screen
 const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let state=null,ask=null,news=null;
@@ -47,7 +47,7 @@ new MutationObserver(words).observe(html,{attributes:true,attributeFilter:['lang
 $('sshare').onclick=async()=>{
   const text=tx('msg');
   if(A){A.share(text+' '+SITE);return}
-  if(navigator.share){try{await navigator.share({title:'Himno - SDA Hymnals',text,url:SITE})}catch{}return}
+  if(navigator.share){try{await navigator.share({title:'Himno by JC',text,url:SITE})}catch{}return}
   try{await navigator.clipboard.writeText(text+' '+SITE);$('sshare').textContent=tx('copied');setTimeout(words,1800)}catch{}
 };
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('sinst').hidden=false});

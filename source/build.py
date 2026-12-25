@@ -25,7 +25,7 @@ def page(android):
     s=plain_colours(s)
     s=one(s,'<script src="i18n.js"></script>','<link rel="stylesheet" href="shell.css">\n<script src="i18n.js"></script>')
     return one(s,'<script src="app.js"></script>','<script src="app.js"></script>\n<script src="shell.js"></script>').replace('<body>','<body>',1)
-LIST=('gcash-100.jpg','app.js','i18n.js','piano.js','photos.js','strings.js','tunes.js','hymns.json','ph.json','tunes.json','harmony.json','photos','piano')
+LIST=('app.js','i18n.js','piano.js','photos.js','strings.js','tunes.js','hymns.json','ph.json','tunes.json','harmony.json','photos','piano')
 def make(out,android):
     keep=tempfile.mkdtemp()                                      # the web version is also the source of these files
     for f in LIST: (shutil.copytree if os.path.isdir(f'{FILES}/{f}') else shutil.copy)(f'{FILES}/{f}',f'{keep}/{f}')

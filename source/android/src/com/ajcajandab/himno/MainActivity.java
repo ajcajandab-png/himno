@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
-import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.graphics.Color;
@@ -13,10 +12,8 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.PowerManager;
 import android.os.SystemClock;
-import android.provider.MediaStore;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -38,12 +35,11 @@ import android.window.OnBackInvokedDispatcher;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Himno - SDA Hymnals, compiled by JC.
+ * Himno by JC.
  * One screen that shows the hymnal pages stored inside the app (assets/www).
  * The pages ask for things only Android can do through the "HimnoApp" object: see Bridge below and web/shell.js.
  */
@@ -179,27 +175,6 @@ public final class MainActivity extends Activity {
                 Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
                 startActivity(Intent.createChooser(i, getString(R.string.share)));
             });
-        }
-        /** Puts a picture from the app into the phone's photos. Android 10 and newer allow this without asking. */
-        @JavascriptInterface public boolean save(String file, String name) {
-            if (Build.VERSION.SDK_INT < 29) return false;                      // the page then opens it in the browser instead
-            ContentValues v = new ContentValues();
-            v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
-            v.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
-            v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Himno");
-            Uri u = null;
-            try {
-                u = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
-                if (u == null) return false;
-                try (InputStream in = getAssets().open("www/" + file); OutputStream out = getContentResolver().openOutputStream(u)) {
-                    byte[] b = new byte[16384];
-                    for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
-                }
-                return true;
-            } catch (IOException | RuntimeException e) {
-                if (u != null) getContentResolver().delete(u, null, null);
-                return false;
-            }
         }
         @JavascriptInterface public void open(String url) { runOnUiThread(() -> openOutside(Uri.parse(url))); }
     }

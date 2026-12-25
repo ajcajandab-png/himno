@@ -36,11 +36,7 @@ press "Auto slides" 9; shot auto
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 4; shot sideways; adb shell settings put system user_rotation 0; sleep 3
 back; shot back1; back; shot back2; say "after two Backs: $(top)"; back; say "after three Backs: $(top)"
 adb shell am start -n $P/.MainActivity >/dev/null; sleep 3; shot again
-if [ "$1" -ge 29 ]; then                                # Buy me a coffee: the code must land in the phone's photos, unchanged
-  seek "About Himno"; press "About Himno" 4; shot about; seek "Save the code"; shot coffee; press "Save the code" 2; shot saved
-  adb pull /sdcard/Pictures/Himno/Himno-coffee-GCash-100.jpg out/saved.jpg >/dev/null 2>&1; cmp -s out/saved.jpg app/gcash-100.jpg && say "saved picture is identical" || say "PICTURE NOT SAVED"
-  back; say "Back from About: $(top)"; shot top
-fi
+seek "About Himno"; press "About Himno" 4; shot about; back; say "Back from About: $(top)"
 press "My hymns" 2; press "Words" 2; shot form
 [ "$1" -ge 29 ] && { adb shell cmd uimode night yes; sleep 5; shot dark; adb shell cmd uimode night no; sleep 3; }
 adb logcat -d -b crash > out/crash.txt; adb logcat -d | grep -iE "himno|chromium|WebView|AndroidRuntime" | tail -400 > out/log.txt

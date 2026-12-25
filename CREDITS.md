@@ -1,6 +1,6 @@
 # Credits
 
-Himno - SDA Hymnals, compiled by JC.
+Himno by JC.
 
 ## Words
 
