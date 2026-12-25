@@ -1,6 +1,6 @@
 // The installed app around Himno: Android, iPhone and computer. The hymnal itself is in app.js.
 {
-const SITE='https://ajcajandab-png.github.io/himno/', VERSION='%VERSION%';
+const SITE='https://himnobyjc.web.app/', NEWS='https://ajcajandab-png.github.io/himno/version.json', VERSION='%VERSION%';
 const A=window.HimnoApp, html=document.documentElement, $=i=>document.getElementById(i);
 html.classList.add('app');
 const WORDS={
@@ -73,7 +73,7 @@ function tell(v,k,go){
 const later=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
 if(A)addEventListener('himno:ready',()=>{
   A.ready();
-  if(!A.ios)setTimeout(()=>fetch(SITE+'version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(later(v.version,VERSION))tell(v.version,'get',()=>A.open(SITE))}).catch(()=>{}),2500);
+  if(!A.ios)setTimeout(()=>fetch(NEWS,{cache:'no-store'}).then(r=>r.json()).then(v=>{if(later(v.version,VERSION))tell(v.version,'get',()=>A.open(SITE))}).catch(()=>{}),2500);
 },{once:true});
 
 // ---- Browsers: keep a copy of everything, so Himno opens without internet

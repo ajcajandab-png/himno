@@ -2,10 +2,10 @@
 
 A free hymnal for phones and computers, with words, real piano and slides for church. No ads, and it works without internet. Menus in English, Tagalog and Cebuano.
 
-**Get it here: https://ajcajandab-png.github.io/himno/**
+**Get it here: https://himnobyjc.web.app**
 
 - **Android 8 or newer:** [Himno.apk](https://ajcajandab-png.github.io/himno/download/Himno.apk)
-- **iPhone, iPad and computer:** [the web version](https://ajcajandab-png.github.io/himno/app/), which can be installed from the browser
+- **iPhone, iPad and computer:** [the web version](https://himnobyjc.web.app/app/), which can be installed from the browser
 
 Himno follows the numbers of the 1985 SDA Hymnal and of its Philippine Edition. Hymns that are still under copyright show their number and title only.
 

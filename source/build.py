@@ -43,7 +43,7 @@ def make(out,android):
     s=open(f'{WEB}/sw.js',encoding='utf8').read()
     for a,b in(('%HASH%',h(core)),('%MEDIAHASH%',h(media)),('%CORE%',json.dumps(core)),('%MEDIA%',json.dumps(media))): s=one(s,a,b)
     open(f'{out}/sw.js','w',encoding='utf8').write(s); print('web version',VERSION,len(core),'files first,',len(media),'photos and sounds')
-SITE=os.environ.get('SITE_URL','https://ajcajandab-png.github.io/himno/'); APK_LINK=os.environ.get('APK_LINK','download/Himno.apk')
+SITE='https://himnobyjc.web.app/'; APK_LINK=os.environ.get('APK_LINK','download/Himno.apk')
 def site():
     import segno,io
     out=OUT; apk=os.environ.get('APK',f'{OUT}/download/Himno.apk'); os.makedirs(f'{out}/download',exist_ok=True); os.path.abspath(apk)==os.path.abspath(f'{out}/download/Himno.apk') or shutil.copy(apk,f'{out}/download/Himno.apk')
