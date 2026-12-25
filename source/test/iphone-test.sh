@@ -21,10 +21,15 @@ for _,v in reversed(r):
 PY
 }
 bad=0
+fresh(){ # removes Himno and installs it again three times on the phone that is already running, then lists when each file was asked for
+  A=$(find /tmp/sim/Build/Products -name Himno.app | head -1); [ $2 = safari ] && return
+  for k in 1 2 3; do xcrun simctl terminate $1 com.ajcajandab.himno 2>/dev/null; xcrun simctl uninstall $1 com.ajcajandab.himno; xcrun simctl install $1 "$A"; sleep 5; xcrun simctl launch $1 com.ajcajandab.himno >/dev/null; sleep 40; done
+  xcrun simctl spawn $1 log show --last 15m --style compact --predicate 'process == "Himno" AND (eventMessage BEGINSWITH "himno-file" OR eventMessage BEGINSWITH "himno-ready" OR eventMessage BEGINSWITH "himno-start")' 2>/dev/null | cut -c12-200 > $O/$2/files.txt
+}
 run(){ # name of the device, folder, tests
   id=$(pick "$1"); mkdir -p $O/$2; say "== $(xcrun simctl list devices | grep $id | xargs)"; xcrun simctl boot $id 2>/dev/null; xcrun simctl bootstatus $id -b >/dev/null 2>&1; sleep 20
   TEST_RUNNER_OUT=$O/$2 xcodebuild -project Himno.xcodeproj -scheme Himno -destination "id=$id" -derivedDataPath /tmp/sim $3 test > $O/$2/log.txt 2>&1 || bad=1
-  grep -E "error:|passed|failed" $O/$2/log.txt | sort -u | head -20 >> $O/$2/steps.txt; tail -200 $O/$2/log.txt > $O/$2/l && mv $O/$2/l $O/$2/log.txt; xcrun simctl spawn $id log show --last 12m --style compact --predicate 'eventMessage CONTAINS "himno-"' 2>/dev/null | cut -c1-140 | head -150 > $O/$2/files.txt; xcrun simctl shutdown $id
+  grep -E "error:|passed|failed" $O/$2/log.txt | sort -u | head -20 >> $O/$2/steps.txt; tail -200 $O/$2/log.txt > $O/$2/l && mv $O/$2/l $O/$2/log.txt; fresh $id $2; xcrun simctl shutdown $id
 }
 [ $1 = iphone ] && run 'iPhone.*Pro Max' iphone "-only-testing:HimnoTests/HimnoTests/testApp"
 [ $1 = safari ] && run 'iPhone \d+$' safari "-only-testing:HimnoTests/HimnoTests/testSafari"
