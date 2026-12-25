@@ -1,0 +1,387 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Himno.xcodeproj -scheme Himno -configuration Release -destination generic/platform=iOS -derivedDataPath /tmp/dev CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Himno' in project 'Himno' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/himno/himno/source/ios/Himno/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 9e544844e7b40a5442182c3c03b8d662
+Build description path: /tmp/dev/Build/Intermediates.noindex/XCBuildData/9e544844e7b40a5442182c3c03b8d662.xcbuilddata
+CreateBuildDirectory /tmp/dev/Build/Products
+    cd /Users/runner/work/himno/himno/source/ios/Himno.xcodeproj
+    builtin-create-build-directory /tmp/dev/Build/Products
+
+CreateBuildDirectory /tmp/dev/Build/Intermediates.noindex
+    cd /Users/runner/work/himno/himno/source/ios/Himno.xcodeproj
+    builtin-create-build-directory /tmp/dev/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /tmp/dev/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/himno/himno/source/ios/Himno.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /tmp/dev/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+CreateBuildDirectory /tmp/dev/Build/Products/Release-iphoneos
+    cd /Users/runner/work/himno/himno/source/ios/Himno.xcodeproj
+    builtin-create-build-directory /tmp/dev/Build/Products/Release-iphoneos
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno-e40144cbfc5fe7449118ac9636f23678-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/himno/himno/source/ios/Himno.xcodeproj
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno-e40144cbfc5fe7449118ac9636f23678-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/dev/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/himno/himno/source/ios/Himno.xcodeproj
+    builtin-create-build-directory /tmp/dev/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dev/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/himno/himno/source/ios/Himno.xcodeproj
+    builtin-create-build-directory /tmp/dev/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dev/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/himno/himno/source/ios/Himno.xcodeproj
+    builtin-create-build-directory /tmp/dev/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno_const_extract_protocols.json (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.SwiftFileList (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.SwiftConstValuesFileList (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.LinkFileList (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.LinkFileList
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-OutputFileMap.json (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno.hmap (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno.hmap
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno.DependencyStaticMetadataFileList (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno.DependencyMetadataFileList (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-project-headers.hmap (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-own-target-headers.hmap (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-generated-files.hmap (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-all-target-headers.hmap (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-all-non-framework-target-headers.hmap (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    write-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-all-non-framework-target-headers.hmap
+
+MkDir /tmp/dev/Build/Products/Release-iphoneos/Himno.app (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /bin/mkdir -p /tmp/dev/Build/Products/Release-iphoneos/Himno.app
+
+MkDir /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/thinned (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /bin/mkdir -p /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/thinned
+
+MkDir /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/unthinned (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /bin/mkdir -p /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/unthinned
+
+GenerateAssetSymbols /Users/runner/work/himno/himno/source/ios/Himno/Assets.xcassets (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/himno/himno/source/ios/Himno/Assets.xcassets --compile /tmp/dev/Build/Products/Release-iphoneos/Himno.app --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_dependencies --output-partial-info-plist /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphoneos --bundle-identifier com.ajcajandab.himno --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/GeneratedAssetSymbols.h
+/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /tmp/dev/Build/Products/Release-iphoneos/Himno.app/www /Users/runner/work/himno/himno/source/ios/www (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/himno/himno/source/ios/www /tmp/dev/Build/Products/Release-iphoneos/Himno.app
+
+CpResource /tmp/dev/Build/Products/Release-iphoneos/Himno.app/PrivacyInfo.xcprivacy /Users/runner/work/himno/himno/source/ios/Himno/PrivacyInfo.xcprivacy (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/himno/himno/source/ios/Himno/PrivacyInfo.xcprivacy /tmp/dev/Build/Products/Release-iphoneos/Himno.app
+
+CompileAssetCatalogVariant thinned /tmp/dev/Build/Products/Release-iphoneos/Himno.app /Users/runner/work/himno/himno/source/ios/Himno/Assets.xcassets (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/himno/himno/source/ios/Himno/Assets.xcassets --compile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_dependencies_thinned --output-partial-info-plist /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_generated_info.plist_thinned
+/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Himno normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Himno -O -whole-module-optimization @/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /tmp/dev/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /tmp/dev/Build/Products/Release-iphoneos -F /tmp/dev/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /tmp/dev/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dev/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dev/ModuleCache.noindex -sdk-module-cache-path /tmp/dev/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dev/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-generated-files.hmap -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-own-target-headers.hmap -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-project-headers.hmap -Xcc -I/tmp/dev/Build/Products/Release-iphoneos/include -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/arm64 -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-Swift.h -working-directory /Users/runner/work/himno/himno/source/ios -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation Himno normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Himno -O -whole-module-optimization @/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /tmp/dev/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /tmp/dev/Build/Products/Release-iphoneos -F /tmp/dev/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /tmp/dev/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dev/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dev/ModuleCache.noindex -sdk-module-cache-path /tmp/dev/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dev/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-generated-files.hmap -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-own-target-headers.hmap -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-project-headers.hmap -Xcc -I/tmp/dev/Build/Products/Release-iphoneos/include -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/arm64 -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-Swift.h -working-directory /Users/runner/work/himno/himno/source/ios -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_stdbool-DLD8UNM5FC7RW795FRJIMXJV9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/ptrauth-1T81FVNWR564L2122EOO5PZX2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/DeveloperToolsSupport-F2JIUN8PC76KLP4QZIJ727V7J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_float-6BIWXPKDPRTLQR4K0911TXXDJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/ptrcheck-AJE6EDTWB5ROFOGRJV9HA48Z3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/SwiftShims-1FU9OQDYNJKQVTMVURJXTYDAG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_AvailabilityInternal-DL4R2NINSGVL5ST7XV1ICS02G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_stddef-6ZSSO8ASGEPP76TU8QJS2HUBW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_SwiftConcurrencyShims-4R2UQF42N0F8AICNJGECHURNY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_stdarg-5MLKNKNMHEZ9TKCK3DTWE4MSZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_DarwinFoundation1-3V1QGE8LBBKEQVA435W8P1ZEL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_DarwinFoundation2-3Z546Y8WASMKDH6PJKY7BE41R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_limits-AWYK1MJOHW3QJR25R1EU2EMCE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/sys_types-CJFNISPXPV8M7QHWAS9HVHRT2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_stdint-C3R9PLCD982XVLFH65H9X9Z1C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_tgmath-2I58ROHQ47X16ZK69QED280N7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_intrinsics-9DPXHZ380QU56VJU1MUTWHT04.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_DarwinFoundation3-A15Y1VZIG7U7CIKV9NCMSOVVM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_stdatomic-9PY597890FX9U7N9R2UN5COTZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/_Builtin_inttypes-EINIMZC8IF6EMT32JT0B5UX23.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/simd-3R6NG1AW9878LOMLHIAKGOYQN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/Darwin-AFIDBF1XNMF6IGTH0IZZRNSQI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/MachO-52LCOZRJJ2KUZBRE9AZXLQFIL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/ObjectiveC-6KCL2NCBXH1XQO00SF2OWPCH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/Spatial-7LBAIJPJDYVJP3F5750IG9GF3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/os_object-FWT7EG2TPK8JQUNVNHIOCSPJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/os_workgroup-A2P4CNED10I0B5VM3MU2ENSLS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/Dispatch-6YZK8RMHJLANG4UPIHTH4RHIE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreFoundation-C3G8T8VVVY7D3ZRCTMC6TOO52.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/XPC-DU8AEDDO5N9MAM0V3367TC6FC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/dnssd-JLSXNSAYQI7S98QX21UHF6CI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/os-8YGNYMR2XPGOWDNED11AUYI06.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreGraphics-8DUTHQ936MKBJYVSV1CEOXREN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/Security-6FFBRJBTWW201MMP5HCFS6PLB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CFNetwork-9SRITY5IUT3C18NU46LPY3R8C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/ImageIO-87XQV6J3JQH1Q8FUTZPE270M3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreText-A6VTWLWV8S02D7T71BYXVSUF8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/Foundation-5V7AQ1IV94O94DR008CDNYC63.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreAudioTypes-DXC8OKLSXKNEO51GCCYRN030F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreAudio-12M0T0XLR9USWGZ7GEVDY5B1L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/Accessibility-5P4GDR4XCG4BNYACJTVPRF332.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/IOSurface-8VYWLFQG5TOM3IFXAZKS34YZ5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/OSLog-44T2WEYYPWLJ4PSTXDND9JF98.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/OpenGLES-AVW7ZVE78ZLNP13EMK69T4V1J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreTransferable-99KLWIE2M96OO47K0MLIYYO2Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/UniformTypeIdentifiers-4F9DIO8BEBQWOOHDNUOWYV8BM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/Metal-LGXLQ2681AU22N1B5QB7CCJA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/Symbols-4ID9HUM1P2PLL9MMDSOJ2GLMD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/FileProvider-CH0IE26ET3J1JJ6Z1FSGHW52B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreData-2KZO80ZWJ2HKLDDJ5SNK3E0LE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/UserNotifications-BCSBUNX555XNPJKLM0I7LMY2N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreMIDI-4FL2545FY6EWY53HUO3ID5BLU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/DataDetection-5B6F19PTC1U615Z9AN5A0DJVP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/UIUtilities-EMMOAYCJ8OUKDG89B8QR3U8M5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/Network-5RG8V58Q2YA2ZYXW00V4MZ764.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/AudioToolbox-EYUQQJD646G4E962Q7JQ26O2L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreVideo-983NBOW9BDP45PA4IWTRWFW5D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/AVRouting-EP243CY3TF28H13LTJQDBCQXJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/QuartzCore-9TGRAX4Y6VI0NGD3AJPTE1OT2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreMedia-79QKDC1V9MMPAHCZNCI8ZTW0G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/CoreImage-ZGN6WNHRK7UMD1FRTUIKFLJ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/SwiftUICore-9CAX8172BHE1Q0OYMDL9J9UNF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/MediaToolbox-6WQKB7WYW04YGRVNOYW27VF7P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/AVFAudio-K961LOSZTYK5PPVNIBETTRH0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/UIKit-6GG784LYO7OMH85U1Q997OP7N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/AVFoundation-2XRCJE7I8SJ35QCI352DGAABZ.pcm
+
+LinkAssetCatalog /Users/runner/work/himno/himno/source/ios/Himno/Assets.xcassets (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-linkAssetCatalog --thinned /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/thinned --thinned-dependencies /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_generated_info.plist_thinned --unthinned /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_output/unthinned --unthinned-dependencies /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_generated_info.plist_unthinned --output /tmp/dev/Build/Products/Release-iphoneos/Himno.app --plist-output /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_generated_info.plist
+note: Emplaced /tmp/dev/Build/Products/Release-iphoneos/Himno.app/AppIcon60x60@2x.png (in target 'Himno' from project 'Himno')
+note: Emplaced /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Assets.car (in target 'Himno' from project 'Himno')
+note: Emplaced /tmp/dev/Build/Products/Release-iphoneos/Himno.app/AppIcon76x76@2x~ipad.png (in target 'Himno' from project 'Himno')
+
+ProcessInfoPlistFile /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Info.plist /Users/runner/work/himno/himno/source/ios/Himno/Info.plist (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-infoPlistUtility /Users/runner/work/himno/himno/source/ios/Himno/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/dev/Build/Products/Release-iphoneos/Himno.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/WebKit-PV99WGR4W4RG4V9LIDR8H6FJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dev/ModuleCache.noindex/SwiftUI-A32RYSOFH1O16HLT8YCK0UXV.pcm
+
+SwiftCompile normal arm64 Compiling\ Himno.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/himno/himno/source/ios/Himno/Himno.swift /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMedia.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMIDI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/WebKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AudioToolbox.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Synchronization.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /tmp/dev/ModuleCache.noindex/_AvailabilityInternal-DL4R2NINSGVL5ST7XV1ICS02G.pcm /tmp/dev/ModuleCache.noindex/_Builtin_tgmath-2I58ROHQ47X16ZK69QED280N7.pcm /tmp/dev/ModuleCache.noindex/AudioToolbox-EYUQQJD646G4E962Q7JQ26O2L.pcm /tmp/dev/ModuleCache.noindex/Metal-LGXLQ2681AU22N1B5QB7CCJA.pcm /tmp/dev/ModuleCache.noindex/os-8YGNYMR2XPGOWDNED11AUYI06.pcm /tmp/dev/ModuleCache.noindex/_Builtin_stdbool-DLD8UNM5FC7RW795FRJIMXJV9.pcm /tmp/dev/ModuleCache.noindex/CoreVideo-983NBOW9BDP45PA4IWTRWFW5D.pcm /tmp/dev/ModuleCache.noindex/OSLog-44T2WEYYPWLJ4PSTXDND9JF98.pcm /tmp/dev/ModuleCache.noindex/MachO-52LCOZRJJ2KUZBRE9AZXLQFIL.pcm /tmp/dev/ModuleCache.noindex/MediaToolbox-6WQKB7WYW04YGRVNOYW27VF7P.pcm /tmp/dev/ModuleCache.noindex/os_object-FWT7EG2TPK8JQUNVNHIOCSPJ.pcm /tmp/dev/ModuleCache.noindex/CoreImage-ZGN6WNHRK7UMD1FRTUIKFLJ3.pcm /tmp/dev/ModuleCache.noindex/CoreText-A6VTWLWV8S02D7T71BYXVSUF8.pcm /tmp/dev/ModuleCache.noindex/UserNotifications-BCSBUNX555XNPJKLM0I7LMY2N.pcm /tmp/dev/ModuleCache.noindex/Spatial-7LBAIJPJDYVJP3F5750IG9GF3.pcm /tmp/dev/ModuleCache.noindex/CoreData-2KZO80ZWJ2HKLDDJ5SNK3E0LE.pcm /tmp/dev/ModuleCache.noindex/QuartzCore-9TGRAX4Y6VI0NGD3AJPTE1OT2.pcm /tmp/dev/ModuleCache.noindex/CoreGraphics-8DUTHQ936MKBJYVSV1CEOXREN.pcm /tmp/dev/ModuleCache.noindex/CoreAudioTypes-DXC8OKLSXKNEO51GCCYRN030F.pcm /tmp/dev/ModuleCache.noindex/simd-3R6NG1AW9878LOMLHIAKGOYQN.pcm /tmp/dev/ModuleCache.noindex/CoreAudio-12M0T0XLR9USWGZ7GEVDY5B1L.pcm /tmp/dev/ModuleCache.noindex/dnssd-JLSXNSAYQI7S98QX21UHF6CI.pcm /tmp/dev/ModuleCache.noindex/CFNetwork-9SRITY5IUT3C18NU46LPY3R8C.pcm /tmp/dev/ModuleCache.noindex/SwiftShims-1FU9OQDYNJKQVTMVURJXTYDAG.pcm /tmp/dev/ModuleCache.noindex/Security-6FFBRJBTWW201MMP5HCFS6PLB.pcm /tmp/dev/ModuleCache.noindex/DeveloperToolsSupport-F2JIUN8PC76KLP4QZIJ727V7J.pcm /tmp/dev/ModuleCache.noindex/FileProvider-CH0IE26ET3J1JJ6Z1FSGHW52B.pcm /tmp/dev/ModuleCache.noindex/AVRouting-EP243CY3TF28H13LTJQDBCQXJ.pcm /tmp/dev/ModuleCache.noindex/Dispatch-6YZK8RMHJLANG4UPIHTH4RHIE.pcm /tmp/dev/ModuleCache.noindex/_SwiftConcurrencyShims-4R2UQF42N0F8AICNJGECHURNY.pcm /tmp/dev/ModuleCache.noindex/WebKit-PV99WGR4W4RG4V9LIDR8H6FJ.pcm /tmp/dev/ModuleCache.noindex/OpenGLES-AVW7ZVE78ZLNP13EMK69T4V1J.pcm /tmp/dev/ModuleCache.noindex/sys_types-CJFNISPXPV8M7QHWAS9HVHRT2.pcm /tmp/dev/ModuleCache.noindex/_Builtin_float-6BIWXPKDPRTLQR4K0911TXXDJ.pcm /tmp/dev/ModuleCache.noindex/XPC-DU8AEDDO5N9MAM0V3367TC6FC.pcm /tmp/dev/ModuleCache.noindex/_Builtin_stdatomic-9PY597890FX9U7N9R2UN5COTZ.pcm /tmp/dev/ModuleCache.noindex/CoreMIDI-4FL2545FY6EWY53HUO3ID5BLU.pcm /tmp/dev/ModuleCache.noindex/_Builtin_stdarg-5MLKNKNMHEZ9TKCK3DTWE4MSZ.pcm /tmp/dev/ModuleCache.noindex/Darwin-AFIDBF1XNMF6IGTH0IZZRNSQI.pcm /tmp/dev/ModuleCache.noindex/IOSurface-8VYWLFQG5TOM3IFXAZKS34YZ5.pcm /tmp/dev/ModuleCache.noindex/_Builtin_inttypes-EINIMZC8IF6EMT32JT0B5UX23.pcm /tmp/dev/ModuleCache.noindex/_DarwinFoundation3-A15Y1VZIG7U7CIKV9NCMSOVVM.pcm /tmp/dev/ModuleCache.noindex/_Builtin_intrinsics-9DPXHZ380QU56VJU1MUTWHT04.pcm /tmp/dev/ModuleCache.noindex/DataDetection-5B6F19PTC1U615Z9AN5A0DJVP.pcm /tmp/dev/ModuleCache.noindex/ObjectiveC-6KCL2NCBXH1XQO00SF2OWPCH.pcm /tmp/dev/ModuleCache.noindex/ptrcheck-AJE6EDTWB5ROFOGRJV9HA48Z3.pcm /tmp/dev/ModuleCache.noindex/_Builtin_stddef-6ZSSO8ASGEPP76TU8QJS2HUBW.pcm /tmp/dev/ModuleCache.noindex/SwiftUICore-9CAX8172BHE1Q0OYMDL9J9UNF.pcm /tmp/dev/ModuleCache.noindex/Foundation-5V7AQ1IV94O94DR008CDNYC63.pcm /tmp/dev/ModuleCache.noindex/ptrauth-1T81FVNWR564L2122EOO5PZX2.pcm /tmp/dev/ModuleCache.noindex/SwiftUI-A32RYSOFH1O16HLT8YCK0UXV.pcm /tmp/dev/ModuleCache.noindex/AVFAudio-K961LOSZTYK5PPVNIBETTRH0.pcm /tmp/dev/ModuleCache.noindex/_Builtin_limits-AWYK1MJOHW3QJR25R1EU2EMCE.pcm /tmp/dev/ModuleCache.noindex/_Builtin_stdint-C3R9PLCD982XVLFH65H9X9Z1C.pcm /tmp/dev/ModuleCache.noindex/Accessibility-5P4GDR4XCG4BNYACJTVPRF332.pcm /tmp/dev/ModuleCache.noindex/CoreFoundation-C3G8T8VVVY7D3ZRCTMC6TOO52.pcm /tmp/dev/ModuleCache.noindex/UniformTypeIdentifiers-4F9DIO8BEBQWOOHDNUOWYV8BM.pcm /tmp/dev/ModuleCache.noindex/AVFoundation-2XRCJE7I8SJ35QCI352DGAABZ.pcm /tmp/dev/ModuleCache.noindex/CoreMedia-79QKDC1V9MMPAHCZNCI8ZTW0G.pcm /tmp/dev/ModuleCache.noindex/_DarwinFoundation1-3V1QGE8LBBKEQVA435W8P1ZEL.pcm /tmp/dev/ModuleCache.noindex/Symbols-4ID9HUM1P2PLL9MMDSOJ2GLMD.pcm /tmp/dev/ModuleCache.noindex/UIUtilities-EMMOAYCJ8OUKDG89B8QR3U8M5.pcm /tmp/dev/ModuleCache.noindex/_DarwinFoundation2-3Z546Y8WASMKDH6PJKY7BE41R.pcm /tmp/dev/ModuleCache.noindex/ImageIO-87XQV6J3JQH1Q8FUTZPE270M3.pcm /tmp/dev/ModuleCache.noindex/UIKit-6GG784LYO7OMH85U1Q997OP7N.pcm /tmp/dev/ModuleCache.noindex/CoreTransferable-99KLWIE2M96OO47K0MLIYYO2Y.pcm /tmp/dev/ModuleCache.noindex/Network-5RG8V58Q2YA2ZYXW00V4MZ764.pcm /tmp/dev/ModuleCache.noindex/os_workgroup-A2P4CNED10I0B5VM3MU2ENSLS.pcm /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-dependencies-1.json (in target 'Himno' from project 'Himno')
+
+CompileSwift normal arm64 (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Himno.swift, GeneratedAssetSymbols.swift (in target 'Himno' from project 'Himno')
+
+SwiftDriver\ Compilation\ Requirements Himno normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Himno -O -whole-module-optimization @/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /tmp/dev/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /tmp/dev/Build/Products/Release-iphoneos -F /tmp/dev/Build/Products/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /tmp/dev/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dev/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dev/ModuleCache.noindex -sdk-module-cache-path /tmp/dev/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dev/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-generated-files.hmap -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-own-target-headers.hmap -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno-project-headers.hmap -Xcc -I/tmp/dev/Build/Products/Release-iphoneos/include -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/arm64 -Xcc -I/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-Swift.h -working-directory /Users/runner/work/himno/himno/source/ios -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/Himno-Swift.h /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-Swift.h (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-swiftHeaderTool -arch arm64 /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-Swift.h -o /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/DerivedSources/Himno-Swift.h
+
+Copy /tmp/dev/Build/Products/Release-iphoneos/Himno.swiftmodule/arm64-apple-ios.swiftmodule /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftmodule (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftmodule /tmp/dev/Build/Products/Release-iphoneos/Himno.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /tmp/dev/Build/Products/Release-iphoneos/Himno.swiftmodule/arm64-apple-ios.swiftdoc /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftdoc (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftdoc /tmp/dev/Build/Products/Release-iphoneos/Himno.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /tmp/dev/Build/Products/Release-iphoneos/Himno.swiftmodule/arm64-apple-ios.abi.json /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.abi.json (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.abi.json /tmp/dev/Build/Products/Release-iphoneos/Himno.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /tmp/dev/Build/Products/Release-iphoneos/Himno.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftsourceinfo (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftsourceinfo /tmp/dev/Build/Products/Release-iphoneos/Himno.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Himno normal (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/tmp/dev/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/tmp/dev/Build/Products/Release-iphoneos -F/tmp/dev/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/tmp/dev/Build/Products/Release-iphoneos -filelist /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno_lto.o -Xlinker -dependency_info -Xlinker /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.swiftmodule @/tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno-linker-args.resp -o /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Himno
+
+CopySwiftLibs /tmp/dev/Build/Products/Release-iphoneos/Himno.app (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Himno --scan-folder /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Frameworks --scan-folder /tmp/dev/Build/Products/Release-iphoneos/Himno.app/PlugIns --scan-folder /tmp/dev/Build/Products/Release-iphoneos/Himno.app/SystemExtensions --scan-folder /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.Ld7Su3/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.Ld7Su3/Metal.xctoolchain --module-name Himno --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.ajcajandab.himno --output /tmp/dev/Build/Products/Release-iphoneos/Himno.app --target-triple arm64-apple-ios15.0 --binary-file /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Himno --dependency-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno_dependency_info.dat --stringsdata-file /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.SwiftFileList --metadata-file-list /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno.DependencyMetadataFileList --static-metadata-file-list /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Objects-normal/arm64/Himno.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-25 23:36:30.661 appintentsmetadataprocessor[1715:8382] Starting appintentsmetadataprocessor export
+2026-12-25 23:36:30.670 appintentsmetadataprocessor[1715:8382] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /tmp/dev/Build/Products/Release-iphoneos/Himno.app.dSYM /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Himno (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Himno -o /tmp/dev/Build/Products/Release-iphoneos/Himno.app.dSYM
+
+AppIntentsSSUTraining (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Info.plist --temp-dir-path /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/ssu --bundle-id com.ajcajandab.himno --product-path /tmp/dev/Build/Products/Release-iphoneos/Himno.app --extracted-metadata-path /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Metadata.appintents --metadata-file-list /tmp/dev/Build/Intermediates.noindex/Himno.build/Release-iphoneos/Himno.build/Himno.DependencyMetadataFileList --source-file /tmp/dev/Build/Products/Release-iphoneos/Himno.app/Info.plist --archive-ssu-assets
+2026-12-25 23:36:30.707 appintentsnltrainingprocessor[1717:8384] Parsing options for appintentsnltrainingprocessor
+2026-12-25 23:36:30.708 appintentsnltrainingprocessor[1717:8384] Starting AppIntents SSU YAML Generation
+2026-12-25 23:36:30.713 appintentsnltrainingprocessor[1717:8384] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/dev/Build/Products/Release-iphoneos/Himno.app (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-RegisterExecutionPolicyException /tmp/dev/Build/Products/Release-iphoneos/Himno.app
+
+Validate /tmp/dev/Build/Products/Release-iphoneos/Himno.app (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-validationUtility /tmp/dev/Build/Products/Release-iphoneos/Himno.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/dev/Build/Products/Release-iphoneos/Himno.app (in target 'Himno' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /usr/bin/touch -c /tmp/dev/Build/Products/Release-iphoneos/Himno.app
+
+** BUILD SUCCEEDED **
+

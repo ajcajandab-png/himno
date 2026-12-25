@@ -1,0 +1,20 @@
+hymns are there: true, 16 seconds after the tap
+pressed Open hymn
+hymn is open: true
+pressed Play tune
+piano plays: true
+pressed Stop
+pressed Project
+pressed Auto slides
+swipe closes the slides: true
+swipe closes the hymn: true
+pressed My hymns
+pressed Hymns
+pressed About Himno
+pressed Share Himno
+second start: true, 11 seconds
+app test finished
+Test Case '-[HimnoTests.HimnoTests testApp]' passed (148.183 seconds).
+Test Suite 'HimnoTests.xctest' passed at 2026-12-25 23:46:57.031.
+Test Suite 'HimnoTests' passed at 2026-12-25 23:46:57.031.
+Test Suite 'Selected tests' passed at 2026-12-25 23:46:57.031.
