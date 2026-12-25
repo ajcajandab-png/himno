@@ -1,0 +1,11 @@
+opened the menu: More
+pressed Share
+pressed View More
+pressed Add to Home Screen
+pressed Add
+icon on the Home Screen: true
+Safari test finished
+Test Case '-[HimnoTests.HimnoTests testSafari]' passed (366.767 seconds).
+Test Suite 'HimnoTests.xctest' passed at 2026-12-25 23:49:14.732.
+Test Suite 'HimnoTests' passed at 2026-12-25 23:49:14.730.
+Test Suite 'Selected tests' passed at 2026-12-25 23:49:14.732.

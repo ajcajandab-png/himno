@@ -1,0 +1,523 @@
+Attributes: Application, 0x116e98140, pid: 8676, label: 'Safari'
+Element subtree:
+ →Application, 0x116e98140, pid: 8676, label: 'Safari'
+    Window (Main), 0x116e9b480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x116e98f00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x116e98dc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x116e98500, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x116e98b40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x116e98c80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x116e9bd40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x116e9be80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x116e99900, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x116e99f40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x116e9ad00, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=DA3B57C6-3755-4418-8A0B-BDF3C086B0C3&UsingLoweredBar=true&IsSecure=true&IsTabBarAvailable=false'
+                        Other, 0x116e98000, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x116e988c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x116e9b980, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x116e9b700, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x116e9a1c0, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x116e9bac0, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x116e9af80, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x116e9abc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=F090C3C4-7340-4B09-95D1-4C90927A4D78&IsPrivate=false&IsPageLoaded=true&WebViewProcessID=8956'
+                                WebView, 0x116e9b5c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x116e9ae40, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x116e9b200, {{0.0, 0.0}, {402.0, 62.0}}
+                                    Other, 0x116e9b0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    WebView, 0x116e9b840, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x116e9b340, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x116e9bc00, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x116e9aa80, {{0.0, -657.0}, {402.0, 874.0}}
+                                            Other, 0x116e9a580, {{0.0, -657.0}, {402.0, 7108.0}}, label: 'Himno - SDA Hymnal by JC', Focused
+                                              Other, 0x116e9a6c0, {{0.0, -657.0}, {402.0, 65.0}}, label: 'banner', Focused
+                                                StaticText, 0x116e98280, {{16.0, -650.0}, {78.0, 33.0}}, label: 'Himno', value: Himno, Focused
+                                                StaticText, 0x116e99e00, {{16.0, -620.0}, {120.0, 19.0}}, label: 'SDA Hymnal by JC', value: SDA Hymnal by JC, Focused
+                                                Other, 0x116e9a940, {{274.0, -646.0}, {112.0, 43.0}}, label: 'Language', value: English, Focused
+                                              Other, 0x116e9a800, {{0.0, 62.0}, {402.0, 68.0}}, label: 'navigation', Focused
+                                                Button, 0x116e98a00, {{16.0, 62.0}, {93.0, 66.0}}, label: 'Hymns', Focused
+                                                Button, 0x116e9a080, {{108.0, 62.0}, {94.0, 66.0}}, label: 'Favorites', Focused
+                                                Button, 0x116e9a440, {{201.0, 62.0}, {93.0, 66.0}}, label: 'Song service', Focused
+                                                Button, 0x116e9a300, {{293.0, 62.0}, {94.0, 66.0}}, label: 'My hymns', Focused
+                                              Other, 0x116e99a40, {{0.0, -525.0}, {402.0, 6976.0}}, label: 'main', Focused
+                                                Other, 0x116e99400, {{16.0, -513.0}, {370.0, 53.0}}, label: 'Hymn numbers from', Focused
+                                                  Switch, 0x116e98640, {{20.0, -509.0}, {179.0, 45.0}}, label: '1985 Hymnal', value: 1, Focused
+                                                  Switch, 0x116e99180, {{203.0, -509.0}, {179.0, 45.0}}, label: 'Philippine Edition', value: 0, Focused
+                                                Other, 0x116e99540, {{16.0, -453.0}, {370.0, 36.0}}, label: 'Enter a hymn number', value: 1, Focused
+                                                  StaticText, 0x116e99680, {{16.0, -453.0}, {270.0, 36.0}}, label: 'Enter a hymn number', value: Enter a hymn number, Focused
+                                                Other, 0x116e983c0, {{16.0, -305.0}, {370.0, 31.0}}, Focused
+                                                  StaticText, 0x116e99040, {{16.0, -304.0}, {140.0, 28.0}}, label: 'Amazing Grace', value: Amazing Grace, Focused
+                                                Button, 0x116e992c0, {{16.0, -261.0}, {118.0, 51.0}}, label: '1', Focused
+                                                Button, 0x116e99b80, {{142.0, -261.0}, {118.0, 51.0}}, label: '2', Focused
+                                                Button, 0x116e99cc0, {{268.0, -261.0}, {118.0, 51.0}}, label: '3', Focused
+                                                Button, 0x116e997c0, {{16.0, -203.0}, {118.0, 51.0}}, label: '4', Focused
+                                                Button, 0x116c09540, {{142.0, -203.0}, {118.0, 51.0}}, label: '5', Focused
+                                                Button, 0x116c08780, {{268.0, -203.0}, {118.0, 51.0}}, label: '6', Focused
+                                                Button, 0x116c08a00, {{16.0, -145.0}, {118.0, 51.0}}, label: '7', Focused
+                                                Button, 0x116c08c80, {{142.0, -145.0}, {118.0, 51.0}}, label: '8', Focused
+                                                Button, 0x116c09680, {{268.0, -145.0}, {118.0, 51.0}}, label: '9', Focused
+                                                Button, 0x116c09180, {{16.0, -87.0}, {118.0, 51.0}}, label: 'Clear', Focused
+                                                Button, 0x116c08640, {{142.0, -87.0}, {118.0, 51.0}}, label: '0', Focused
+                                                Button, 0x116c08140, {{268.0, -87.0}, {118.0, 51.0}}, label: 'Delete', Focused
+                                                Button, 0x116c09040, {{16.0, -29.0}, {370.0, 51.0}}, label: 'Open hymn', Focused
+                                                Other, 0x116c08000, {{16.0, 54.0}, {161.0, 27.0}}, label: 'Touch the strings', value: 2, Focused
+                                                  StaticText, 0x116c08280, {{16.0, 54.0}, {161.0, 27.0}}, label: 'Touch the strings', value: Touch the strings, Focused
+                                                Switch, 0x116c09900, {{293.0, 45.0}, {93.0, 45.0}}, label: 'Sound', value: 1, Focused
+                                                Other, 0x116c092c0, {{0.0, 97.0}, {402.0, 191.0}}, Focused
+                                                  Button, 0x116c08b40, {{0.0, 97.0}, {51.0, 191.0}}, label: 'Do', Focused
+                                                  Button, 0x116c0b0c0, {{50.0, 97.0}, {51.0, 191.0}}, label: 'Re', Focused
+                                                  Button, 0x116c097c0, {{100.0, 97.0}, {51.0, 191.0}}, label: 'Mi', Focused
+                                                  Button, 0x116c083c0, {{150.0, 97.0}, {52.0, 191.0}}, label: 'Fa', Focused
+                                                  Button, 0x116c08dc0, {{201.0, 97.0}, {51.0, 191.0}}, label: 'So', Focused
+                                                  Button, 0x116c09400, {{251.0, 97.0}, {51.0, 191.0}}, label: 'La', Focused
+                                                  Button, 0x116c08500, {{301.0, 97.0}, {51.0, 191.0}}, label: 'Ti', Focused
+                                                  Button, 0x116c088c0, {{351.0, 97.0}, {52.0, 191.0}}, label: 'Do', Focused
+                                                StaticText, 0x116c08f00, {{32.0, 320.0}, {259.0, 24.0}}, label: 'Put Himno on your Home Screen', value: Put Himno on your ..., Focused
+                                                Other, 0x10665b980, {{32.0, 352.0}, {338.0, 107.0}}, Focused
+                                                  Other, 0x10665af80, {{54.0, 352.0}, {316.0, 51.0}}, label: 'Tap Share . On newer iPhones it is behind the three dots.', Focused
+                                                    Other, 0x10665bd40, {{29.0, 353.0}, {20.0, 24.0}}, label: '1', Focused
+                                                    StaticText, 0x10665ae40, {{58.0, 353.0}, {80.0, 24.0}}, label: 'Tap Share', value: 1. Tap Share , Focused
+                                                    StaticText, 0x10665bac0, {{58.0, 353.0}, {275.0, 49.0}}, label: '. On newer iPhones it is behind the three dots.', value: . On newer iPhones..., Focused
+                                                  Other, 0x10665bc00, {{54.0, 408.0}, {316.0, 51.0}}, label: 'Scroll down and tap “Add to Home Screen”, then Add.', Focused
+                                                    Other, 0x10665b840, {{29.0, 409.0}, {20.0, 24.0}}, label: '2', Focused
+                                                    StaticText, 0x10665b700, {{58.0, 409.0}, {257.0, 49.0}}, label: 'Scroll down and tap “Add to Home Screen”, then Add.', value: 2. Scroll down and..., Focused
+                                                Button, 0x10665b0c0, {{32.0, 470.0}, {72.0, 45.0}}, label: 'Close', Focused
+                                                SearchField, 0x10665b200, {{16.0, 552.0}, {370.0, 49.0}}, label: 'Search title or words', placeholderValue: 'Search title or words', value: Search title or wo..., Focused
+                                                  Other, 0x10665b340, {{31.0, 565.0}, {340.0, 24.0}}, Focused
+                                                    StaticText, 0x10665b5c0, {{31.0, 565.0}, {155.0, 24.0}}, label: 'Search title or words', value: Search title or wo..., Focused
+                                                  StaticText, 0x116e935c0, {{31.0, 565.0}, {155.0, 24.0}}, label: 'Search title or words', value: Search title or wo..., Focused
+                                                Other, 0x116e930c0, {{16.0, 610.0}, {370.0, 47.0}}, label: 'All topics', value: All topics, Focused
+                                                Other, 0x116e93340, {{16.0, 666.0}, {180.0, 45.0}}, Focused
+                                                  Switch, 0x116e92800, {{16.0, 666.0}, {180.0, 45.0}}, label: 'With words', value: 0, Focused
+                                                  StaticText, 0x116e92f80, {{58.0, 677.0}, {84.0, 24.0}}, label: 'With words', value: With words, Focused
+                                                Other, 0x116e90b40, {{206.0, 666.0}, {180.0, 45.0}}, Focused
+                                                  Switch, 0x116e92e40, {{206.0, 666.0}, {180.0, 45.0}}, label: 'With a tune', value: 0, Focused
+                                                  StaticText, 0x116e92300, {{248.0, 677.0}, {87.0, 24.0}}, label: 'With a tune', value: With a tune, Focused
+                                                Other, 0x116e921c0, {{16.0, 729.0}, {74.0, 23.0}}, label: 'application status', Focused
+                                                  StaticText, 0x116e93d40, {{16.0, 730.0}, {74.0, 21.0}}, label: '695 hymns', value: 695 hymns, Focused
+                                                Button, 0x116e91e00, {{295.0, 718.0}, {91.0, 45.0}}, label: 'About Himno', Focused
+                                                Other, 0x116e917c0, {{16.0, 762.0}, {370.0, 4861.0}}, Focused
+                                                  Other, 0x116e908c0, {{16.0, 762.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e91900, {{16.0, 762.0}, {326.0, 76.0}}, label: '1 Praise to the Lord Worship', Focused
+                                                    Switch, 0x116e91040, {{342.0, 778.0}, {44.0, 45.0}}, label: 'Favorites: Praise to the Lord', value: 0, Focused
+                                                  Other, 0x116e90f00, {{16.0, 838.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e91540, {{16.0, 838.0}, {326.0, 76.0}}, label: '2 All Creatures of Our God and King Worship', Focused
+                                                    Switch, 0x116e90a00, {{342.0, 854.0}, {44.0, 45.0}}, label: 'Favorites: All Creatures of Our God and King', value: 0, Focused
+                                                  Other, 0x116e90c80, {{16.0, 914.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e91180, {{16.0, 914.0}, {326.0, 76.0}}, label: '3 God Himself Is With Us Worship', Focused
+                                                    Switch, 0x116e93480, {{342.0, 930.0}, {44.0, 45.0}}, label: 'Favorites: God Himself Is With Us', value: 0, Focused
+                                                  Other, 0x116e93200, {{16.0, 990.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x116e91a40, {{16.0, 990.0}, {326.0, 101.0}}, label: '4 Praise, My Soul, the King of Heaven Worship', Focused
+                                                    Switch, 0x116e93700, {{342.0, 1018.0}, {44.0, 45.0}}, label: 'Favorites: Praise, My Soul, the King of Heaven', value: 0, Focused
+                                                  Other, 0x116e90640, {{16.0, 1091.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e92a80, {{16.0, 1091.0}, {326.0, 76.0}}, label: '5 All My Hope on God Is Founded Worship', Focused
+                                                    Switch, 0x116e91cc0, {{342.0, 1107.0}, {44.0, 45.0}}, label: 'Favorites: All My Hope on God Is Founded', value: 0, Focused
+                                                  Other, 0x116e90780, {{16.0, 1167.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e93980, {{16.0, 1167.0}, {326.0, 76.0}}, label: '6 O Worship the Lord Worship', Focused
+                                                    Switch, 0x116e90500, {{342.0, 1183.0}, {44.0, 45.0}}, label: 'Favorites: O Worship the Lord', value: 0, Focused
+                                                  Other, 0x116e903c0, {{16.0, 1243.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e90280, {{16.0, 1243.0}, {326.0, 76.0}}, label: '7 The Lord in Zion Reigneth Worship', Focused
+                                                    Switch, 0x116e90dc0, {{342.0, 1259.0}, {44.0, 45.0}}, label: 'Favorites: The Lord in Zion Reigneth', value: 0, Focused
+                                                  Other, 0x116e91b80, {{16.0, 1319.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e93840, {{16.0, 1319.0}, {326.0, 76.0}}, label: '8 We Gather Together Worship', Focused
+                                                    Switch, 0x116e91400, {{342.0, 1335.0}, {44.0, 45.0}}, label: 'Favorites: We Gather Together', value: 0, Focused
+                                                  Other, 0x116e91680, {{16.0, 1395.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x116e912c0, {{16.0, 1395.0}, {326.0, 101.0}}, label: '9 Let All the World in Every Corner Sing Worship', Focused
+                                                    Switch, 0x116e93ac0, {{342.0, 1423.0}, {44.0, 45.0}}, label: 'Favorites: Let All the World in Every Corner Sing', value: 0, Focused
+                                                  Other, 0x116e93e80, {{16.0, 1496.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e93c00, {{16.0, 1496.0}, {326.0, 76.0}}, label: '10 Come, Christians, Join to Sing Worship', Focused
+                                                    Switch, 0x116e91f40, {{342.0, 1512.0}, {44.0, 45.0}}, label: 'Favorites: Come, Christians, Join to Sing', value: 0, Focused
+                                                  Other, 0x116e92d00, {{16.0, 1572.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e92580, {{16.0, 1572.0}, {326.0, 76.0}}, label: '11 The God of Abraham Praise Worship', Focused
+                                                    Switch, 0x116e92440, {{342.0, 1588.0}, {44.0, 45.0}}, label: 'Favorites: The God of Abraham Praise', value: 0, Focused
+                                                  Other, 0x116e92bc0, {{16.0, 1648.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x116e92940, {{16.0, 1648.0}, {326.0, 76.0}}, label: '12 Joyful, Joyful, We Adore Thee Worship', Focused
+                                                    Switch, 0x116e926c0, {{342.0, 1664.0}, {44.0, 45.0}}, label: 'Favorites: Joyful, Joyful, We Adore Thee', value: 0, Focused
+                                                  Other, 0x116e92080, {{16.0, 1724.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117090000, {{16.0, 1724.0}, {326.0, 76.0}}, label: '13 New Songs of Celebration Render Worship', Focused
+                                                    Switch, 0x117090140, {{342.0, 1740.0}, {44.0, 45.0}}, label: 'Favorites: New Songs of Celebration Render', value: 0, Focused
+                                                  Other, 0x117090280, {{16.0, 1800.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x1170903c0, {{16.0, 1800.0}, {326.0, 101.0}}, label: '14 Let Us Praise the Name of the Lord Worship', Focused
+                                                    Switch, 0x117090500, {{342.0, 1828.0}, {44.0, 45.0}}, label: 'Favorites: Let Us Praise the Name of the Lord', value: 0, Focused
+                                                  Other, 0x117090640, {{16.0, 1901.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117090780, {{16.0, 1901.0}, {326.0, 76.0}}, label: '15 My Maker and My King Worship', Focused
+                                                    Switch, 0x1170908c0, {{342.0, 1917.0}, {44.0, 45.0}}, label: 'Favorites: My Maker and My King', value: 0, Focused
+                                                  Other, 0x117090a00, {{16.0, 1977.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117090b40, {{16.0, 1977.0}, {326.0, 76.0}}, label: '16 All People That on Earth Do Dwell Worship', Focused
+                                                    Switch, 0x117090c80, {{342.0, 1993.0}, {44.0, 45.0}}, label: 'Favorites: All People That on Earth Do Dwell', value: 0, Focused
+                                                  Other, 0x117090dc0, {{16.0, 2053.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117090f00, {{16.0, 2053.0}, {326.0, 76.0}}, label: '17 Lord of All Being, Throned Afar Worship', Focused
+                                                    Switch, 0x117091040, {{342.0, 2069.0}, {44.0, 45.0}}, label: 'Favorites: Lord of All Being, Throned Afar', value: 0, Focused
+                                                  Other, 0x117091180, {{16.0, 2129.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x1170912c0, {{16.0, 2129.0}, {326.0, 101.0}}, label: '18 O Morning Star, How Fair and Bright Worship', Focused
+                                                    Switch, 0x117091400, {{342.0, 2157.0}, {44.0, 45.0}}, label: 'Favorites: O Morning Star, How Fair and Bright', value: 0, Focused
+                                                  Other, 0x117091540, {{16.0, 2230.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117091680, {{16.0, 2230.0}, {326.0, 76.0}}, label: '19 O Sing a New Song to the Lord Worship', Focused
+                                                    Switch, 0x1170917c0, {{342.0, 2246.0}, {44.0, 45.0}}, label: 'Favorites: O Sing a New Song to the Lord', value: 0, Focused
+                                                  Other, 0x117091900, {{16.0, 2306.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117091a40, {{16.0, 2306.0}, {326.0, 76.0}}, label: '20 O Praise Ye the Lord Worship', Focused
+                                                    Switch, 0x117091b80, {{342.0, 2322.0}, {44.0, 45.0}}, label: 'Favorites: O Praise Ye the Lord', value: 0, Focused
+                                                  Other, 0x117091cc0, {{16.0, 2382.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x117091e00, {{16.0, 2382.0}, {326.0, 101.0}}, label: '21 Immortal, Invisible, God Only Wise Worship', Focused
+                                                    Switch, 0x117091f40, {{342.0, 2410.0}, {44.0, 45.0}}, label: 'Favorites: Immortal, Invisible, God Only Wise', value: 0, Focused
+                                                  Other, 0x117092080, {{16.0, 2483.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1170921c0, {{16.0, 2483.0}, {326.0, 76.0}}, label: '22 God Is Our Song Worship', Focused
+                                                    Switch, 0x117092300, {{342.0, 2499.0}, {44.0, 45.0}}, label: 'Favorites: God Is Our Song', value: 0, Focused
+                                                  Other, 0x117092440, {{16.0, 2559.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117092580, {{16.0, 2559.0}, {326.0, 76.0}}, label: '23 Now the Joyful Bells A-Ringing Worship', Focused
+                                                    Switch, 0x1170926c0, {{342.0, 2575.0}, {44.0, 45.0}}, label: 'Favorites: Now the Joyful Bells A-Ringing', value: 0, Focused
+                                                  Other, 0x117092800, {{16.0, 2635.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117092940, {{16.0, 2635.0}, {326.0, 76.0}}, label: '24 Every Star Shall Sing a Carol Worship', Focused
+                                                    Switch, 0x117092a80, {{342.0, 2651.0}, {44.0, 45.0}}, label: 'Favorites: Every Star Shall Sing a Carol', value: 0, Focused
+                                                  Other, 0x117092bc0, {{16.0, 2711.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117092d00, {{16.0, 2711.0}, {326.0, 76.0}}, label: '25 Praise the Lord, His Glories Show Worship', Focused
+                                                    Switch, 0x117092e40, {{342.0, 2727.0}, {44.0, 45.0}}, label: 'Favorites: Praise the Lord, His Glories Show', value: 0, Focused
+                                                  Other, 0x117092f80, {{16.0, 2787.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x1170930c0, {{16.0, 2787.0}, {326.0, 101.0}}, label: '26 Praise the Lord! You Heavens Adore Him Worship', Focused
+                                                    Switch, 0x117093200, {{342.0, 2815.0}, {44.0, 45.0}}, label: 'Favorites: Praise the Lord! You Heavens Adore Him', value: 0, Focused
+                                                  Other, 0x117093340, {{16.0, 2888.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117093480, {{16.0, 2888.0}, {326.0, 76.0}}, label: '27 Rejoice, Ye Pure in Heart Worship', Focused
+                                                    Switch, 0x1170935c0, {{342.0, 2904.0}, {44.0, 45.0}}, label: 'Favorites: Rejoice, Ye Pure in Heart', value: 0, Focused
+                                                  Other, 0x117093700, {{16.0, 2964.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117093840, {{16.0, 2964.0}, {326.0, 76.0}}, label: '28 Praise We the Lord Worship', Focused
+                                                    Switch, 0x117093980, {{342.0, 2980.0}, {44.0, 45.0}}, label: 'Favorites: Praise We the Lord', value: 0, Focused
+                                                  Other, 0x117093ac0, {{16.0, 3040.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x117093c00, {{16.0, 3040.0}, {326.0, 76.0}}, label: '29 Sing Praise to God Worship', Focused
+                                                    Switch, 0x117093d40, {{342.0, 3056.0}, {44.0, 45.0}}, label: 'Favorites: Sing Praise to God', value: 0, Focused
+                                                  Other, 0x117093e80, {{16.0, 3116.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f4000, {{16.0, 3116.0}, {326.0, 76.0}}, label: '30 Holy God, We Praise Your Name Worship', Focused
+                                                    Switch, 0x1097f4140, {{342.0, 3132.0}, {44.0, 45.0}}, label: 'Favorites: Holy God, We Praise Your Name', value: 0, Focused
+                                                  Other, 0x1097f4280, {{16.0, 3192.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f43c0, {{16.0, 3192.0}, {326.0, 76.0}}, label: '31 Tell Out, My Soul Worship', Focused
+                                                    Switch, 0x1097f4500, {{342.0, 3208.0}, {44.0, 45.0}}, label: 'Favorites: Tell Out, My Soul', value: 0, Focused
+                                                  Other, 0x1097f4640, {{16.0, 3268.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x1097f4780, {{16.0, 3268.0}, {326.0, 101.0}}, label: '32 When in Our Music God Is Glorified Worship', Focused
+                                                    Switch, 0x1097f48c0, {{342.0, 3296.0}, {44.0, 45.0}}, label: 'Favorites: When in Our Music God Is Glorified', value: 0, Focused
+                                                  Other, 0x1097f4a00, {{16.0, 3369.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f4b40, {{16.0, 3369.0}, {326.0, 76.0}}, label: '33 Sing a New Song to the Lord Worship', Focused
+                                                    Switch, 0x1097f4c80, {{342.0, 3385.0}, {44.0, 45.0}}, label: 'Favorites: Sing a New Song to the Lord', value: 0, Focused
+                                                  Other, 0x1097f4dc0, {{16.0, 3445.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f4f00, {{16.0, 3445.0}, {326.0, 76.0}}, label: '34 Wake the Song Worship', Focused
+                                                    Switch, 0x1097f5040, {{342.0, 3461.0}, {44.0, 45.0}}, label: 'Favorites: Wake the Song', value: 0, Focused
+                                                  Other, 0x1097f5180, {{16.0, 3521.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f52c0, {{16.0, 3521.0}, {326.0, 76.0}}, label: '35 With Songs and Honors Worship', Focused
+                                                    Switch, 0x1097f5400, {{342.0, 3537.0}, {44.0, 45.0}}, label: 'Favorites: With Songs and Honors', value: 0, Focused
+                                                  Other, 0x1097f5540, {{16.0, 3597.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f5680, {{16.0, 3597.0}, {326.0, 76.0}}, label: '36 O Thou in Whose Presence Worship', Focused
+                                                    Switch, 0x1097f57c0, {{342.0, 3613.0}, {44.0, 45.0}}, label: 'Favorites: O Thou in Whose Presence', value: 0, Focused
+                                                  Other, 0x1097f5900, {{16.0, 3673.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x1097f5a40, {{16.0, 3673.0}, {326.0, 101.0}}, label: '37 O Sing, My Soul, Your Maker's Praise Worship', Focused
+                                                    Switch, 0x1097f5b80, {{342.0, 3701.0}, {44.0, 45.0}}, label: 'Favorites: O Sing, My Soul, Your Maker's Praise', value: 0, Focused
+                                                  Other, 0x1097f5cc0, {{16.0, 3774.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f5e00, {{16.0, 3774.0}, {326.0, 76.0}}, label: '38 Arise, My Soul, Arise! Worship', Focused
+                                                    Switch, 0x1097f5f40, {{342.0, 3790.0}, {44.0, 45.0}}, label: 'Favorites: Arise, My Soul, Arise!', value: 0, Focused
+                                                  Other, 0x1097f6080, {{16.0, 3850.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f61c0, {{16.0, 3850.0}, {326.0, 76.0}}, label: '39 Lord, in the Morning Worship', Focused
+                                                    Switch, 0x1097f6300, {{342.0, 3866.0}, {44.0, 45.0}}, label: 'Favorites: Lord, in the Morning', value: 0, Focused
+                                                  Other, 0x1097f6440, {{16.0, 3926.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f6580, {{16.0, 3926.0}, {326.0, 76.0}}, label: '40 The Dawn of God's Dear Sabbath Worship', Focused
+                                                    Switch, 0x1097f66c0, {{342.0, 3942.0}, {44.0, 45.0}}, label: 'Favorites: The Dawn of God's Dear Sabbath', value: 0, Focused
+                                                  Other, 0x1097f6800, {{16.0, 4002.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f6940, {{16.0, 4002.0}, {326.0, 76.0}}, label: '41 O Splendor of God's Glory Bright Worship', Focused
+                                                    Switch, 0x1097f6a80, {{342.0, 4018.0}, {44.0, 45.0}}, label: 'Favorites: O Splendor of God's Glory Bright', value: 0, Focused
+                                                  Other, 0x1097f6bc0, {{16.0, 4078.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x1097f6d00, {{16.0, 4078.0}, {326.0, 101.0}}, label: '42 Now That the Daylight Fills the Sky Worship', Focused
+                                                    Switch, 0x1097f6e40, {{342.0, 4106.0}, {44.0, 45.0}}, label: 'Favorites: Now That the Daylight Fills the Sky', value: 0, Focused
+                                                  Other, 0x1097f6f80, {{16.0, 4179.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f70c0, {{16.0, 4179.0}, {326.0, 76.0}}, label: '43 When Morning Gilds the Skies Worship', Focused
+                                                    Switch, 0x1097f7200, {{342.0, 4195.0}, {44.0, 45.0}}, label: 'Favorites: When Morning Gilds the Skies', value: 0, Focused
+                                                  Other, 0x1097f7340, {{16.0, 4255.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f7480, {{16.0, 4255.0}, {326.0, 76.0}}, label: '44 Morning Has Broken Worship', Focused
+                                                    Switch, 0x1097f75c0, {{342.0, 4271.0}, {44.0, 45.0}}, label: 'Favorites: Morning Has Broken', value: 0, Focused
+                                                  Other, 0x1097f7700, {{16.0, 4331.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f7840, {{16.0, 4331.0}, {326.0, 76.0}}, label: '45 Open Now Thy Gates of Beauty Worship', Focused
+                                                    Switch, 0x1097f7980, {{342.0, 4347.0}, {44.0, 45.0}}, label: 'Favorites: Open Now Thy Gates of Beauty', value: 0, Focused
+                                                  Other, 0x1097f7ac0, {{16.0, 4407.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f7c00, {{16.0, 4407.0}, {326.0, 76.0}}, label: '46 Abide With Me, 'Tis Eventide Worship', Focused
+                                                    Switch, 0x1097f7d40, {{342.0, 4423.0}, {44.0, 45.0}}, label: 'Favorites: Abide With Me, 'Tis Eventide', value: 0, Focused
+                                                  Other, 0x1097f7e80, {{16.0, 4483.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x1097f8000, {{16.0, 4483.0}, {326.0, 101.0}}, label: '47 God, Who Made the Earth and Heaven Worship', Focused
+                                                    Switch, 0x1097f8140, {{342.0, 4511.0}, {44.0, 45.0}}, label: 'Favorites: God, Who Made the Earth and Heaven', value: 0, Focused
+                                                  Other, 0x1097f8280, {{16.0, 4584.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f83c0, {{16.0, 4584.0}, {326.0, 76.0}}, label: '48 Softly Now the Light of Day Worship', Focused
+                                                    Switch, 0x1097f8500, {{342.0, 4600.0}, {44.0, 45.0}}, label: 'Favorites: Softly Now the Light of Day', value: 0, Focused
+                                                  Other, 0x1097f8640, {{16.0, 4660.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x1097f8780, {{16.0, 4660.0}, {326.0, 101.0}}, label: '49 Savior, Breathe an Evening Blessing Worship', Focused
+                                                    Switch, 0x1097f88c0, {{342.0, 4688.0}, {44.0, 45.0}}, label: 'Favorites: Savior, Breathe an Evening Blessing', value: 0, Focused
+                                                  Other, 0x1097f8a00, {{16.0, 4761.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f8b40, {{16.0, 4761.0}, {326.0, 76.0}}, label: '50 Abide With Me Worship', Focused
+                                                    Switch, 0x1097f8c80, {{342.0, 4777.0}, {44.0, 45.0}}, label: 'Favorites: Abide With Me', value: 0, Focused
+                                                  Other, 0x1097f8dc0, {{16.0, 4837.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f8f00, {{16.0, 4837.0}, {326.0, 76.0}}, label: '51 Day Is Dying in the West Worship', Focused
+                                                    Switch, 0x1097f9040, {{342.0, 4853.0}, {44.0, 45.0}}, label: 'Favorites: Day Is Dying in the West', value: 0, Focused
+                                                  Other, 0x1097f9180, {{16.0, 4913.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f92c0, {{16.0, 4913.0}, {326.0, 76.0}}, label: '52 Now the Day Is Over Worship', Focused
+                                                    Switch, 0x1097f9400, {{342.0, 4929.0}, {44.0, 45.0}}, label: 'Favorites: Now the Day Is Over', value: 0, Focused
+                                                  Other, 0x1097f9540, {{16.0, 4989.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f9680, {{16.0, 4989.0}, {326.0, 76.0}}, label: '53 All Praise to Thee Worship', Focused
+                                                    Switch, 0x1097f97c0, {{342.0, 5005.0}, {44.0, 45.0}}, label: 'Favorites: All Praise to Thee', value: 0, Focused
+                                                  Other, 0x1097f9900, {{16.0, 5065.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f9a40, {{16.0, 5065.0}, {326.0, 76.0}}, label: '54 O Gladsome Light Worship', Focused
+                                                    Switch, 0x1097f9b80, {{342.0, 5081.0}, {44.0, 45.0}}, label: 'Favorites: O Gladsome Light', value: 0, Focused
+                                                  Other, 0x1097f9cc0, {{16.0, 5141.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097f9e00, {{16.0, 5141.0}, {326.0, 76.0}}, label: '55 Jesus, Tender Shepherd, Hear Me Worship', Focused
+                                                    Switch, 0x1097f9f40, {{342.0, 5157.0}, {44.0, 45.0}}, label: 'Favorites: Jesus, Tender Shepherd, Hear Me', value: 0, Focused
+                                                  Other, 0x1097fa080, {{16.0, 5217.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097fa1c0, {{16.0, 5217.0}, {326.0, 76.0}}, label: '56 The Day Thou Gavest Worship', Focused
+                                                    Switch, 0x1097fa300, {{342.0, 5233.0}, {44.0, 45.0}}, label: 'Favorites: The Day Thou Gavest', value: 0, Focused
+                                                  Other, 0x1097fa440, {{16.0, 5293.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097fa580, {{16.0, 5293.0}, {326.0, 76.0}}, label: '57 Now All the Woods Are Sleeping Worship', Focused
+                                                    Switch, 0x1097fa6c0, {{342.0, 5309.0}, {44.0, 45.0}}, label: 'Favorites: Now All the Woods Are Sleeping', value: 0, Focused
+                                                  Other, 0x1097fa800, {{16.0, 5369.0}, {370.0, 102.0}}, Focused
+                                                    Button, 0x1097fa940, {{16.0, 5369.0}, {326.0, 101.0}}, label: '58 Hark, the Vesper Hymn Is Stealing Worship', Focused
+                                                    Switch, 0x1097faa80, {{342.0, 5397.0}, {44.0, 45.0}}, label: 'Favorites: Hark, the Vesper Hymn Is Stealing', value: 0, Focused
+                                                  Other, 0x1097fabc0, {{16.0, 5470.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097fad00, {{16.0, 5470.0}, {326.0, 76.0}}, label: '59 Great Our Joy as Now We Gather Worship', Focused
+                                                    Switch, 0x1097fae40, {{342.0, 5486.0}, {44.0, 45.0}}, label: 'Favorites: Great Our Joy as Now We Gather', value: 0, Focused
+                                                  Other, 0x1097faf80, {{16.0, 5546.0}, {370.0, 77.0}}, Focused
+                                                    Button, 0x1097fb0c0, {{16.0, 5546.0}, {326.0, 76.0}}, label: '60 Blessed Jesus, at Thy Word Worship', Focused
+                                                    Switch, 0x1097fb200, {{342.0, 5562.0}, {44.0, 45.0}}, label: 'Favorites: Blessed Jesus, at Thy Word', value: 0, Focused
+                                                Button, 0x1097fb340, {{16.0, 5636.0}, {115.0, 45.0}}, label: 'Show more', Focused
+                                                Other, 0x1097fb480, {{16.0, 5735.0}, {370.0, 37.0}}, label: 'About Himno', value: 2, Focused
+                                                  StaticText, 0x1097fb5c0, {{16.0, 5735.0}, {171.0, 37.0}}, label: 'About Himno', value: About Himno, Focused
+                                                Button, 0x1097fb700, {{16.0, 5782.0}, {117.0, 45.0}}, label: 'Share Himno', Focused
+                                                Other, 0x1097fb840, {{16.0, 5840.0}, {370.0, 23.0}}, label: 'application status', Focused
+                                                  StaticText, 0x1097fb980, {{16.0, 5841.0}, {196.0, 21.0}}, label: 'Ready to use without internet.', value: Ready to use witho..., Focused
+                                                Other, 0x1097fbac0, {{16.0, 5862.0}, {370.0, 23.0}}, Focused
+                                                  StaticText, 0x1097fbc00, {{16.0, 5863.0}, {82.0, 21.0}}, label: 'Version 1.1.0', value: Version 1.1.0, Focused
+                                                Other, 0x1097fbd40, {{16.0, 5884.0}, {370.0, 411.0}}, Focused
+                                                  StaticText, 0x1097fbe80, {{16.0, 5899.0}, {369.0, 395.0}}, label: 'Himno - SDA Hymnal by JC. Independent app. Not an official Seventh-day Adventist Church app. Numbers follow the 1985 SDA Hymnal or its Philippine Edition, whichever you choose. Full words appear only for hymns that are free to use, almost all first published before 1931. Many come from Christ in Song (1908) as typed by the Advent Hymnals project. Where the wording in your book is newer and still copyrighted, an older wording is shown with a note. Tunes are old enough to be free to use, from open collections such as Open Hymnal Project, FreeHymns, Neues Thüringer Choralbuch digital (CC BY 4.0, Axel Berndt, Aida Amiryan-Stein), Echoes of Grace, English Hymns, Hymnsforandroid, Hymnal Midi, the 1941 Church Hymnal files and old songbook pages on Hymnary.org. Some harmonies were written for this app. Hymns without a tune still have a copyrighted one, or no free copy was found.', value: Himno - SDA Hymnal..., Focused
+                                                Other, 0x116c00000, {{16.0, 6294.0}, {370.0, 97.0}}, Focused
+                                                  StaticText, 0x116c00140, {{16.0, 6303.0}, {89.0, 21.0}}, label: 'Piano sound:', value: Piano sound: , Focused
+                                                  Link, 0x116c00280, {{104.0, 6303.0}, {166.0, 21.0}}, label: 'Salamander Grand Piano', Focused
+                                                    StaticText, 0x116c003c0, {{104.0, 6303.0}, {166.0, 21.0}}, label: 'Salamander Grand Piano', value: Salamander Grand P..., Focused
+                                                  StaticText, 0x116c00500, {{16.0, 6303.0}, {344.0, 43.0}}, label: 'by Alexander Holm,', value:  by Alexander Holm, , Focused
+                                                  Link, 0x116c00640, {{58.0, 6325.0}, {67.0, 21.0}}, label: 'CC BY 3.0', Focused
+                                                    StaticText, 0x116c00780, {{58.0, 6325.0}, {67.0, 21.0}}, label: 'CC BY 3.0', value: CC BY 3.0, Focused
+                                                  StaticText, 0x116c008c0, {{16.0, 6325.0}, {354.0, 65.0}}, label: ', shortened for this app. Slide photos: free-to-use pictures by Unsplash, Pexels and Pixabay photographers and NASA.', value: , shortened for th..., Focused
+                                    Other, 0x116c00a00, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x116c00b40, {{0.0, 727.2}, {402.0, 146.8}}
+                                        Image, 0x116c00c80, {{-120.0, 732.0}, {642.0, 284.0}}, identifier: 'AdditionalDimmingOverlay'
+                                        Other, 0x116c00dc0, {{0.0, 727.2}, {402.0, 146.8}}
+                                          Other, 0x116c00f00, {{0.0, 727.2}, {402.0, 146.8}}
+                                        Other, 0x116c01040, {{0.0, 727.2}, {402.0, 146.8}}
+                                          Other, 0x116c01180, {{0.0, 727.2}, {402.0, 146.8}}
+                                          Other, 0x116c012c0, {{0.0, 727.2}, {402.0, 146.8}}
+                                    Other, 0x116c01400, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 10 pages', value: 11%
+                                      Other, 0x116c01540, {{396.0, 138.7}, {3.0, 89.7}}
+                                    Other, 0x116c01680, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x116c017c0, {{65.0, 868.0}, {272.0, 3.0}}
+                                    Other, 0x116c01900, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 10 pages', value: 11%
+                                      Other, 0x116c01a40, {{396.0, 138.7}, {3.0, 89.7}}
+                                    Other, 0x116c01b80, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x116c01cc0, {{65.0, 868.0}, {272.0, 3.0}}
+                              Other, 0x116c01e00, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x116c01f40, {{59.0, 868.0}, {284.0, 3.0}}
+                              Other, 0x116c02080, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x116c021c0, {{59.0, 868.0}, {284.0, 3.0}}
+                        Other, 0x116c02300, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x116c02440, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x116c02580, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x116c026c0, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x116c02800, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x116c02940, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x116c02a80, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x116c02bc0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x116c02d00, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x116c02e40, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x116c02f80, {{34.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x116c030c0, {{34.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x116c03200, {{34.0, 792.0}, {48.0, 48.0}}, identifier: 'BackButton', label: 'Back', Disabled
+                            Other, 0x116c03340, {{90.0, 792.0}, {222.0, 48.0}}
+                              Other, 0x116c03480, {{90.0, 792.0}, {222.0, 48.0}}
+                                Other, 0x116c035c0, {{90.0, 792.0}, {222.0, 48.0}}
+                                  Other, 0x116c03700, {{90.0, 792.0}, {222.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x116c03840, {{94.0, 796.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x116c03980, {{94.0, 796.0}, {0.0, 0.0}}
+                                    TextField, 0x116c03ac0, {{136.0, 806.0}, {132.3, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎ajcajandab-png.gi...
+                                    Button, 0x116c03c00, {{281.3, 805.7}, {17.7, 21.0}}, identifier: 'ReloadButton', label: 'refresh'
+                            Other, 0x116c03d40, {{320.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x116c03e80, {{320.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x1170a0000, {{320.0, 792.0}, {48.0, 48.0}}, identifier: 'MoreMenuButton', label: 'More'
+                  Other, 0x1170a0140, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1170a0280, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1170a03c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1170a0500, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1170a0640, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1170a0780, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x1170a08c0, {{0.0, 63.0}, {402.0, 811.0}}
+          Image, 0x1170a0a00, {{-150.0, -87.0}, {702.0, 1111.0}}
+          Other, 0x1170a0b40, {{0.0, 63.0}, {402.0, 811.0}}
+            Other, 0x1170a0c80, {{0.0, 63.0}, {402.0, 811.0}}
+              Other, 0x1170a0dc0, {{0.0, 63.0}, {402.0, 811.0}}
+                Other, 0x1170a0f00, {{0.0, 63.0}, {402.0, 811.0}}
+                  Other, 0x1170a1040, {{0.0, 63.0}, {402.0, 811.0}}
+                    Other, 0x1170a1180, {{0.0, 63.0}, {402.0, 811.0}}
+                      Other, 0x1170a12c0, {{0.0, 63.0}, {0.0, 0.0}}
+                        Other, 0x1170a1400, {{0.0, 63.0}, {402.0, 811.0}}
+                          Other, 0x1170a1540, {{0.0, 63.0}, {402.0, 811.0}}
+                            Other, 0x1170a1680, {{0.0, 63.0}, {402.0, 811.0}}
+                              Other, 0x1170a17c0, {{0.0, 63.0}, {402.0, 811.0}}
+            Other, 0x1170a1900, {{0.0, 63.0}, {402.0, 811.0}}
+              Other, 0x1170a1a40, {{0.0, 63.0}, {402.0, 811.0}}, identifier: 'ActivityListView'
+                Other, 0x1170a1b80, {{0.0, 63.0}, {402.0, 811.0}}
+                Other, 0x1170a1cc0, {{0.0, 63.0}, {402.0, 811.0}}, identifier: 'ShareSheet.RemoteContainerView'
+                  Other, 0x1170a1e00, {{0.0, 63.0}, {402.0, 811.0}}
+                    Other, 0x1170a1f40, {{0.0, 63.0}, {402.0, 811.0}}
+                      Other, 0x1170a2080, {{0.0, 63.0}, {402.0, 811.0}}
+                        Other, 0x1170a21c0, {{0.0, 63.0}, {402.0, 811.0}}
+                          Other, 0x1170a2300, {{0.0, 63.0}, {402.0, 811.0}}
+                            Other, 0x1170a2440, {{0.0, 63.0}, {402.0, 811.0}}
+                              Other, 0x1170a2580, {{0.0, 63.0}, {402.0, 811.0}}
+                                Other, 0x1170a26c0, {{0.0, 63.0}, {402.0, 811.0}}
+                                  NavigationBar, 0x1170a2800, {{0.0, 73.0}, {402.0, 119.0}}, identifier: 'Himno - SDA Hymnal by JC'
+                                    Image, 0x1170a2940, {{28.0, 91.0}, {64.0, 64.0}}, identifier: 'safari', label: 'safari'
+                                    Other, 0x1170a2a80, {{107.0, 91.0}, {220.0, 18.0}}, identifier: 'LP.CaptionBar.TopCaption', label: 'Himno - SDA Hymnal by JC'
+                                    Button, 0x1170a2bc0, {{346.0, 77.0}, {36.0, 36.0}}, identifier: 'header.closeButton', label: 'Close'
+                                    Other, 0x1170a2d00, {{107.0, 109.0}, {220.0, 20.0}}, identifier: 'LP.CaptionBar.BottomCaption', label: 'ajcajandab-png.github.io'
+                                    Button, 0x1170a2e40, {{107.0, 140.0}, {91.7, 36.0}}, label: 'Options '
+                                      StaticText, 0x1170a2f80, {{119.0, 147.7}, {67.7, 20.3}}, label: 'Options '
+                                  Other, 0x1170a30c0, {{0.0, 63.0}, {402.0, 811.0}}
+                                    Other, 0x1170a3200, {{0.0, 63.0}, {402.0, 811.0}}
+                                      Other, 0x1170a3340, {{0.0, 63.0}, {402.0, 811.0}}, identifier: 'shareSheet.activity.contentView'
+                                        CollectionView, 0x1170a3480, {{0.0, 63.0}, {402.0, 811.0}}, identifier: 'activityCollectionView'
+                                          Other, 0x1170a35c0, {{0.0, 63.0}, {402.0, 811.0}}
+                                            Other, 0x1170a3700, {{0.0, 63.0}, {402.0, 183.8}}
+                                          Other, 0x1170a3840, {{0.0, 63.0}, {402.0, 811.0}}
+                                          ScrollView, 0x1170a3980, {{22.0, 192.0}, {358.0, 123.0}}
+                                            Cell, 0x1170a3ac0, {{22.0, 192.0}, {82.0, 122.3}}, identifier: 'shareCell', label: 'News'
+                                              Other, 0x1170a3c00, {{22.0, 192.0}, {82.0, 122.3}}
+                                                Other, 0x1170a3d40, {{22.0, 284.0}, {82.0, 14.3}}
+                                                  StaticText, 0x1170a3e80, {{22.0, 284.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'News'
+                                                  StaticText, 0x11712c000, {{22.0, 284.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x11712c140, {{22.0, 284.0}, {82.0, 14.3}}
+                                                Image, 0x11712c280, {{29.0, 208.0}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                            Cell, 0x11712c3c0, {{114.0, 192.0}, {82.0, 122.3}}, identifier: 'shareCell', label: 'Reminders'
+                                              Other, 0x11712c500, {{114.0, 192.0}, {82.0, 122.3}}
+                                                Other, 0x11712c640, {{114.0, 284.0}, {82.0, 14.3}}
+                                                  StaticText, 0x11712c780, {{114.0, 284.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Reminders'
+                                                  StaticText, 0x11712c8c0, {{114.0, 284.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x11712ca00, {{114.0, 284.0}, {82.0, 14.3}}
+                                                Image, 0x11712cb40, {{121.0, 208.0}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                            Cell, 0x11712cc80, {{206.0, 192.0}, {82.0, 122.3}}, identifier: 'shareCell', label: 'More'
+                                              Other, 0x11712cdc0, {{206.0, 192.0}, {82.0, 122.3}}
+                                                Other, 0x11712cf00, {{206.0, 284.0}, {82.0, 14.3}}
+                                                  StaticText, 0x11712d040, {{206.0, 284.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'More'
+                                                  StaticText, 0x11712d180, {{206.0, 284.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x11712d2c0, {{206.0, 284.0}, {82.0, 14.3}}
+                                                Image, 0x11712d400, {{213.0, 208.0}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                          ScrollView, 0x11712d540, {{22.0, 316.0}, {358.0, 138.3}}
+                                            Cell, 0x11712d680, {{22.0, 316.0}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Copy'
+                                              Other, 0x11712d7c0, {{22.0, 316.0}, {82.0, 138.3}}
+                                                Other, 0x11712d900, {{22.0, 408.0}, {82.0, 14.3}}
+                                                  StaticText, 0x11712da40, {{22.0, 408.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Copy'
+                                                  StaticText, 0x11712db80, {{22.0, 408.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x11712dcc0, {{22.0, 408.0}, {82.0, 14.3}}
+                                                Other, 0x11712de00, {{28.0, 332.0}, {70.0, 70.0}}
+                                                Image, 0x11712df40, {{47.0, 348.7}, {32.0, 36.7}}, identifier: 'activityImageView', label: 'copy'
+                                            Cell, 0x11712e080, {{114.0, 316.0}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Add to Bookmarks'
+                                              Other, 0x11712e1c0, {{114.0, 316.0}, {82.0, 138.3}}
+                                                Other, 0x11712e300, {{114.0, 408.0}, {82.0, 30.3}}
+                                                  StaticText, 0x11712e440, {{114.0, 408.0}, {82.0, 30.3}}, identifier: 'cellTitleLabel', label: 'Add to Bookmarks'
+                                                  StaticText, 0x11712e580, {{114.0, 408.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x11712e6c0, {{114.0, 408.0}, {82.0, 30.3}}
+                                                Other, 0x11712e800, {{120.0, 332.0}, {70.0, 70.0}}
+                                                Image, 0x11712e940, {{139.0, 351.0}, {32.0, 32.0}}, identifier: 'activityImageView', label: 'bookmark'
+                                            Cell, 0x11712ea80, {{206.0, 316.0}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Add to Reading List'
+                                              Other, 0x11712ebc0, {{206.0, 316.0}, {82.0, 138.3}}
+                                                Other, 0x11712ed00, {{206.0, 408.0}, {82.0, 30.3}}
+                                                  StaticText, 0x11712ee40, {{206.0, 408.0}, {82.0, 30.3}}, identifier: 'cellTitleLabel', label: 'Add to Reading List'
+                                                  StaticText, 0x11712ef80, {{206.0, 408.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x11712f0c0, {{206.0, 408.0}, {82.0, 30.3}}
+                                                Other, 0x11712f200, {{212.0, 332.0}, {70.0, 70.0}}
+                                                Image, 0x11712f340, {{231.0, 356.3}, {32.0, 21.0}}, identifier: 'activityImageView', label: 'reading list'
+                                            Cell, 0x11712f480, {{298.0, 316.0}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'View Less'
+                                              Other, 0x11712f5c0, {{298.0, 316.0}, {82.0, 138.3}}
+                                                Other, 0x11712f700, {{298.0, 408.0}, {82.0, 14.3}}
+                                                  StaticText, 0x11712f840, {{298.0, 408.0}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'View Less'
+                                                  StaticText, 0x11712f980, {{298.0, 408.0}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x11712fac0, {{298.0, 408.0}, {82.0, 14.3}}
+                                                Other, 0x11712fc00, {{304.0, 332.0}, {70.0, 70.0}}
+                                                Image, 0x11712fd40, {{323.0, 357.7}, {32.0, 17.7}}, identifier: 'activityImageView', label: 'go up'
+                                          Other, 0x11712fe80, {{28.0, 315.0}, {346.0, 1.0}}, identifier: 'collectionView.footerView'
+                                          Cell, 0x1171cc000, {{16.0, 464.3}, {370.0, 50.3}}, identifier: 'actionGroupCell', label: 'Add Bookmark to…'
+                                            Other, 0x1171cc140, {{16.0, 464.3}, {370.0, 50.3}}
+                                              Other, 0x1171cc280, {{16.0, 464.3}, {370.0, 50.3}}
+                                            Other, 0x1171cc3c0, {{16.0, 464.3}, {370.0, 50.3}}
+                                              Other, 0x1171cc500, {{16.0, 464.3}, {370.0, 50.3}}
+                                              Other, 0x1171cc640, {{32.0, 473.7}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x1171cc780, {{32.0, 472.0}, {32.0, 35.3}}, identifier: 'activityImageView', label: 'bookmark'
+                                              Other, 0x1171cc8c0, {{32.0, 473.7}, {32.0, 32.0}}
+                                              Other, 0x1171cca00, {{72.0, 479.3}, {298.0, 20.3}}, identifier: 'titleStackView'
+                                                StaticText, 0x1171ccb40, {{72.0, 479.3}, {298.0, 20.3}}, identifier: 'titleLabel', label: 'Add Bookmark to…'
+                                              Other, 0x1171ccc80, {{72.0, 479.3}, {298.0, 20.3}}
+                                          Cell, 0x1171ccdc0, {{16.0, 514.7}, {370.0, 50.3}}, identifier: 'actionGroupCell', label: 'Add to Favorites'
+                                            Other, 0x1171ccf00, {{16.0, 514.7}, {370.0, 50.3}}
+                                              Other, 0x1171cd040, {{16.0, 514.7}, {370.0, 50.3}}
+                                            Other, 0x1171cd180, {{16.0, 514.7}, {370.0, 50.3}}
+                                              Other, 0x1171cd2c0, {{16.0, 514.7}, {370.0, 50.3}}
+                                              Other, 0x1171cd400, {{32.0, 524.0}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x1171cd540, {{32.0, 520.3}, {32.0, 38.3}}, identifier: 'activityImageView', label: 'favorite'
+                                              Other, 0x1171cd680, {{32.0, 524.0}, {32.0, 32.0}}
+                                              Other, 0x1171cd7c0, {{72.0, 529.7}, {298.0, 20.3}}, identifier: 'titleStackView'
+                                                StaticText, 0x1171cd900, {{72.0, 529.7}, {298.0, 20.3}}, identifier: 'titleLabel', label: 'Add to Favorites'
+                                              Other, 0x1171cda40, {{72.0, 529.7}, {298.0, 20.3}}
+                                          Other, 0x1171cdb80, {{72.0, 513.7}, {298.0, 1.0}}
+                                          Cell, 0x1171cdcc0, {{16.0, 565.0}, {370.0, 50.3}}, identifier: 'actionGroupCell', label: 'Find on Page'
+                                            Other, 0x1171cde00, {{16.0, 565.0}, {370.0, 50.3}}
+                                              Other, 0x1171cdf40, {{16.0, 565.0}, {370.0, 50.3}}
+                                            Other, 0x1171ce080, {{16.0, 565.0}, {370.0, 50.3}}
+                                              Other, 0x1171ce1c0, {{16.0, 565.0}, {370.0, 50.3}}
+                                              Other, 0x1171ce300, {{32.0, 574.3}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x1171ce440, {{32.0, 570.7}, {32.3, 42.0}}, identifier: 'activityImageView', label: 'search document'
+                                              Other, 0x1171ce580, {{72.0, 580.0}, {298.0, 20.3}}, identifier: 'titleStackView'
+                                                StaticText, 0x1171ce6c0, {{72.0, 580.0}, {298.0, 20.3}}, identifier: 'titleLabel', label: 'Find on Page'
+                                              Other, 0x1171ce800, {{72.0, 580.0}, {298.0, 20.3}}
+                                          Other, 0x1171ce940, {{72.0, 564.0}, {298.0, 1.0}}
+                                          Cell, 0x1171cea80, {{16.0, 615.3}, {370.0, 50.3}}, identifier: 'actionGroupCell', label: 'Add to Home Screen'
+                                            Other, 0x1171cebc0, {{16.0, 615.3}, {370.0, 50.3}}
+                                              Other, 0x1171ced00, {{16.0, 615.3}, {370.0, 50.3}}
+                                            Other, 0x1171cee40, {{16.0, 615.3}, {370.0, 50.3}}
+                                              Other, 0x1171cef80, {{16.0, 615.3}, {370.0, 50.3}}
+                                              Other, 0x1171cf0c0, {{32.0, 624.7}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x1171cf200, {{32.0, 623.0}, {32.0, 35.3}}, identifier: 'activityImageView', label: 'Add to home screen'
+                                              Other, 0x1171cf340, {{72.0, 630.3}, {298.0, 20.3}}, identifier: 'titleStackView'
+                                                StaticText, 0x1171cf480, {{72.0, 630.3}, {298.0, 20.3}}, identifier: 'titleLabel', label: 'Add to Home Screen'
+                                              Other, 0x1171cf5c0, {{72.0, 630.3}, {298.0, 20.3}}
+                                          Other, 0x1171cf700, {{72.0, 614.3}, {298.0, 1.0}}
+                                          Cell, 0x1171cf840, {{16.0, 685.7}, {370.0, 50.3}}, identifier: 'actionGroupCell', label: 'Markup'
+                                            Other, 0x1171cf980, {{16.0, 685.7}, {370.0, 50.3}}
+                                              Other, 0x1171cfac0, {{16.0, 685.7}, {370.0, 50.3}}
+                                            Other, 0x1171cfc00, {{16.0, 685.7}, {370.0, 50.3}}
+                                              Other, 0x1171cfd40, {{16.0, 685.7}, {370.0, 50.3}}
+                                              Other, 0x1171cfe80, {{32.0, 695.0}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x117098000, {{32.0, 692.3}, {32.0, 37.3}}, identifier: 'activityImageView', label: 'Markup'
+                                              Other, 0x117098140, {{72.0, 700.7}, {298.0, 20.3}}, identifier: 'titleStackView'
+                                                StaticText, 0x117098280, {{72.0, 700.7}, {298.0, 20.3}}, identifier: 'titleLabel', label: 'Markup'
+                                              Other, 0x1170983c0, {{72.0, 700.7}, {298.0, 20.3}}
+                                          Cell, 0x117098500, {{16.0, 736.0}, {370.0, 50.3}}, identifier: 'actionGroupCell', label: 'Print'
+                                            Other, 0x117098640, {{16.0, 736.0}, {370.0, 50.3}}
+                                              Other, 0x117098780, {{16.0, 736.0}, {370.0, 50.3}}
+                                            Other, 0x1170988c0, {{16.0, 736.0}, {370.0, 50.3}}
+                                              Other, 0x117098a00, {{16.0, 736.0}, {370.0, 50.3}}
+                                              Other, 0x117098b40, {{32.0, 745.3}, {32.0, 32.0}}, identifier: 'imageStackView'
+                                                Image, 0x117098c80, {{32.0, 742.3}, {32.0, 38.7}}, identifier: 'activityImageView', label: 'print'
+                                              Other, 0x117098dc0, {{72.0, 751.0}, {298.0, 20.3}}, identifier: 'titleStackView'
+                                                StaticText, 0x117098f00, {{72.0, 751.0}, {298.0, 20.3}}, identifier: 'titleLabel', label: 'Print'
+                                              Other, 0x117099040, {{72.0, 751.0}, {298.0, 20.3}}
+                                          Other, 0x117099180, {{72.0, 735.0}, {298.0, 1.0}}
+                                          Other, 0x1170992c0, {{16.0, 786.3}, {370.0, 74.3}}, identifier: 'collectionView.footerEditView'
+                                            Button, 0x117099400, {{143.7, 806.3}, {114.7, 34.3}}, identifier: 'editButton', label: 'Edit Actions'
+                                              StaticText, 0x117099540, {{155.7, 813.3}, {90.7, 20.3}}, label: 'Edit Actions'
+                                        Other, 0x117099680, {{28.0, 192.0}, {346.0, 1.0}}
+                                  Other, 0x1170997c0, {{0.0, 63.0}, {402.0, 811.0}}
+                                    Other, 0x117099900, {{0.0, 63.0}, {402.0, 811.0}}
+    Window, 0x117099a40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117099b80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117099cc0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x116e98140, pid: 8676, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x117099e00, pid: 8676, label: 'Safari'
+  }

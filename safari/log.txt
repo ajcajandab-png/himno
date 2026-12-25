@@ -1,0 +1,200 @@
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/HimnoTests --scan-folder /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/Frameworks --scan-folder /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/PlugIns --scan-folder /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/SystemExtensions --scan-folder /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.BMd4JG/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/sim/Build/Intermediates.noindex/Himno.build/Debug-iphonesimulator/HimnoTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/Info.plist --temp-dir-path /tmp/sim/Build/Intermediates.noindex/Himno.build/Debug-iphonesimulator/HimnoTests.build/ssu --bundle-id com.ajcajandab.himno.tests --product-path /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest --extracted-metadata-path /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/Metadata.appintents --metadata-file-list /tmp/sim/Build/Intermediates.noindex/Himno.build/Debug-iphonesimulator/HimnoTests.build/HimnoTests.DependencyMetadataFileList --source-file /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/Info.plist --archive-ssu-assets
+2026-12-25 23:42:23.213 appintentsnltrainingprocessor[7562:27233] Parsing options for appintentsnltrainingprocessor
+2026-12-25 23:42:23.217 appintentsnltrainingprocessor[7562:27233] Starting AppIntents SSU YAML Generation
+2026-12-25 23:42:23.217 appintentsnltrainingprocessor[7562:27233] No AppShortcuts found - Skipping.
+
+MkDir /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /bin/mkdir -p /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app
+
+CopyPlistFile /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME HimnoTests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.ajcajandab.himno.tests.xctrunner --macro-expansion TESTPRODUCTNAME HimnoTests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.ajcajandab.himno.tests --copy-value UIDeviceFamily /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest/Info.plist --outdir /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/HimnoTests-Runner (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/HimnoTests-Runner -extract arm64
+
+Copy /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app
+
+Copy /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks
+
+Copy /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks
+
+Copy /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks
+
+Copy /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks
+
+Copy /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks
+
+Copy /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks
+
+Copy /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks
+
+Copy /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/Frameworks
+
+CodeSign /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest
+
+CodeSign /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app
+/tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    builtin-RegisterExecutionPolicyException /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest
+
+Touch /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest (in target 'HimnoTests' from project 'Himno')
+    cd /Users/runner/work/himno/himno/source/ios
+    /usr/bin/touch -c /tmp/sim/Build/Products/Debug-iphonesimulator/HimnoTests-Runner.app/PlugIns/HimnoTests.xctest
+
+2026-12-25 23:42:58.820564+0000 HimnoTests-Runner[8337:29259] [Default] Running tests...
+objc[8337]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10ae44310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a1d4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-25 23:43:07.952.
+Test Suite 'HimnoTests.xctest' started at 2026-12-25 23:43:07.954.
+Test Suite 'HimnoTests' started at 2026-12-25 23:43:07.955.
+Test Case '-[HimnoTests.HimnoTests testSafari]' started.
+    t =     0.01s Start Test at 2026-12-25 23:43:07.960
+    t =     1.42s Set Up
+    t =     1.47s Open com.apple.mobilesafari
+    t =     1.48s     Launch com.apple.mobilesafari
+    t =     4.44s         Setting up automation session
+    t =     4.57s         Wait for com.apple.mobilesafari to idle
+    t =    14.85s Open com.apple.mobilesafari with URL https://ajcajandab-png.github.io/himno/
+    t =    14.86s     Launch com.apple.mobilesafari
+    t =    14.92s         Setting up automation session
+    t =    14.92s         Wait for com.apple.mobilesafari to idle
+    t =    28.63s Open com.apple.mobilesafari with URL https://ajcajandab-png.github.io/himno/app/?install
+    t =    28.63s     Launch com.apple.mobilesafari
+    t =    28.71s         Setting up automation session
+    t =    28.71s         Wait for com.apple.mobilesafari to idle
+    t =    63.65s Checking existence of `"Share" Button`
+    t =   100.75s Checking existence of `"Share" Button` (retry 1)
+    t =   131.79s Checking existence of `"Share" Button` (retry 2)
+    t =   133.83s Checking existence of `"ShareButton" Button`
+    t =   134.04s Checking existence of `"More" Button`
+    t =   134.09s Tap "More" Button
+    t =   134.09s     Wait for com.apple.mobilesafari to idle
+    t =   134.09s     Find the "More" Button
+    t =   134.13s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =   134.55s     Synthesize event
+    t =   135.49s     Wait for com.apple.mobilesafari to idle
+    t =   141.37s Waiting 12.0s for Any (First Match) to exist
+    t =   142.43s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   142.45s         Checking existence of `Any (First Match)`
+    t =   149.92s Find the Any (First Match)
+    t =   152.49s Tap "ShareButton" Button
+    t =   152.49s     Wait for com.apple.mobilesafari to idle
+    t =   152.49s     Find the "ShareButton" Button
+    t =   152.52s     Check for interrupting elements affecting "ShareButton" Button
+    t =   152.68s     Synthesize event
+    t =   152.98s     Wait for com.apple.mobilesafari to idle
+    t =   213.02s         App event loop idle notification not received, will attempt to continue.
+    t =   213.68s App animations complete notification not received, will attempt to continue.
+    t =   218.31s Find the "Add to Home Screen" Any
+    t =   222.17s     Find the "Add to Home Screen" Any (retry 1)
+    t =   223.83s     Find the "Add to Home Screen" Any (retry 2)
+    t =   224.88s Checking existence of `"View More" Any`
+    t =   225.40s Swipe up Application 'com.apple.mobilesafari'
+    t =   225.40s     Wait for com.apple.mobilesafari to idle
+    t =   225.41s     Find the Application 'com.apple.mobilesafari'
+    t =   225.52s     Check for interrupting elements affecting "Safari" Application
+    t =   225.65s     Synthesize event
+    t =   226.11s     Wait for com.apple.mobilesafari to idle
+    t =   228.12s Find the "Add to Home Screen" Any
+    t =   229.72s     Find the "Add to Home Screen" Any (retry 1)
+    t =   231.71s     Find the "Add to Home Screen" Any (retry 2)
+    t =   234.41s Checking existence of `"View More" Any`
+    t =   234.85s Find the "View More" Any
+    t =   235.23s Tap "actionGroupCell" Cell
+    t =   235.23s     Wait for com.apple.mobilesafari to idle
+    t =   235.24s     Find the "actionGroupCell" Cell
+    t =   235.64s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   235.96s     Synthesize event
+    t =   236.30s     Wait for com.apple.mobilesafari to idle
+    t =   238.32s Find the "Add to Home Screen" Any
+    t =   239.31s Find the "Add to Home Screen" Any
+    t =   240.06s Requesting snapshot of accessibility hierarchy for app with pid 8676
+    t =   242.65s Requesting snapshot of accessibility hierarchy for app with pid 8676
+    t =   243.20s Waiting 12.0s for Any (First Match) to exist
+    t =   244.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   244.20s         Checking existence of `Any (First Match)`
+    t =   244.56s Find the Any (First Match)
+    t =   244.89s Tap "actionGroupCell" Cell
+    t =   244.89s     Wait for com.apple.mobilesafari to idle
+    t =   244.90s     Find the "actionGroupCell" Cell
+    t =   245.29s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   245.49s     Synthesize event
+    t =   246.03s     Wait for com.apple.mobilesafari to idle
+    t =   251.89s Waiting 12.0s for Any (First Match) to exist
+    t =   252.92s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   252.93s         Checking existence of `Any (First Match)`
+    t =   258.49s Find the Any (First Match)
+    t =   259.26s Tap "Add" Button
+    t =   259.26s     Wait for com.apple.mobilesafari to idle
+    t =   259.27s     Find the "Add" Button
+    t =   259.72s     Check for interrupting elements affecting "Add" Button
+    t =   260.06s     Synthesize event
+    t =   260.60s     Wait for com.apple.mobilesafari to idle
+    t =   266.74s Find the "Himno" Icon
+    t =   267.62s Find the "Himno" Icon
+    t =   267.76s Find the "Himno" Icon
+    t =   267.94s Checking existence of `"Himno" Icon`
+    t =   268.06s Checking existence of `"Himno" Icon`
+    t =   268.20s Tap "Himno" Icon
+    t =   268.20s     Wait for com.apple.springboard to idle
+    t =   268.21s     Find the "Himno" Icon
+    t =   268.36s     Check for interrupting elements affecting "Himno" Icon
+    t =   268.48s     Synthesize event
+    t =   273.82s     Wait for com.apple.springboard to idle
+    t =   333.86s         App event loop idle notification not received, will attempt to continue.
+    t =   355.64s Tear Down
+Test Case '-[HimnoTests.HimnoTests testSafari]' passed (366.767 seconds).
+Test Suite 'HimnoTests' passed at 2026-12-25 23:49:14.730.
+	 Executed 1 test, with 0 failures (0 unexpected) in 366.767 (366.775) seconds
+Test Suite 'HimnoTests.xctest' passed at 2026-12-25 23:49:14.732.
+	 Executed 1 test, with 0 failures (0 unexpected) in 366.767 (366.778) seconds
+Test Suite 'Selected tests' passed at 2026-12-25 23:49:14.732.
+	 Executed 1 test, with 0 failures (0 unexpected) in 366.767 (366.780) seconds
+2026-12-25 23:49:18.923 xcodebuild[2571:13652] [MT] IDETestOperationsObserverDebug: 414.056 elapsed -- Testing started completed.
+2026-12-25 23:49:18.923 xcodebuild[2571:13652] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 23:49:18.923 xcodebuild[2571:13652] [MT] IDETestOperationsObserverDebug: 414.056 sec, +414.056 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/sim/Logs/Test/Test-Himno-2026.12.25_23-40-02-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
