@@ -85,11 +85,24 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--coral)}
 .pg{padding-block:22px 60px}.pg h3{font-size:24px;line-height:1.1;margin-top:36px}
 .band{background:var(--blue);color:#fff}.band .w{padding-block:26px 46px}.band h2{font-size:clamp(30px,5vw,40px);width:fit-content}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px}
+.cl{display:flex;align-items:center;justify-content:space-between;gap:14px}.cl button{flex:none;padding:0;font-size:15px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+#about{margin-top:28px;border-top:1.5px solid var(--line);padding-block:30px 60px;scroll-margin-top:calc(66px + var(--st,0px))}#about h2{font-size:clamp(27px,4vw,34px)}
+#coffee{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:4px 34px;max-width:860px;margin-block:22px;padding:26px;border-radius:12px;background:var(--tint)}
+#coffee h3{display:flex;align-items:center;gap:10px;font-size:25px;line-height:1.1}#coffee h3 svg{flex:none;width:38px;height:38px;margin-block:-4px}
+#coffee p{margin-top:10px}#coffee .main{margin-top:16px}
+#coffee figure{grid-column:2;grid-row:1/3;width:318px;max-width:100%;margin:0;padding:14px 14px 12px;border-radius:10px;background:#fff;color:#131a3a;text-align:center;font-weight:600}
+#coffee figcaption b{font-size:24px;line-height:1.3;display:block}
+.qr{position:relative;aspect-ratio:1;overflow:hidden}.qr img{position:absolute;width:215.385%;height:auto;max-width:none;left:-57.692%;top:-125%}
+@media(max-width:760px){#coffee{grid-template-columns:minmax(0,1fr);padding:22px 16px}#coffee figure{grid-column:1;grid-row:auto;justify-self:center;margin-top:14px}}
 </style>
 <div class="w"><div class="find"><input id="q" type="search" autocomplete="off"><select id="cat"></select><label class="chk"><input type="checkbox" id="full"><span data-i="only"></span></label><label class="chk"><input type="checkbox" id="tuned"><span data-i="tuned"></span></label></div>
-<p class="note" id="count" role="status"></p><ul class="list" id="l-hymns"></ul>
+<div class="cl"><p class="note" id="count" role="status"></p><button id="toabout" data-i="abt"></button></div><ul class="list" id="l-hymns"></ul>
 <p class="bar"><button class="plain" id="more" data-i="more"></button></p>
-<p class="note" style="padding-top:20px" data-i="about"></p><p class="note" style="padding-block:8px 60px" id="credit"></p></div>
+<div id="about"><h2 data-i="abt"></h2>
+<div id="coffee"><div><h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14h18v6.500a6.500 6.500 0 0 1-6.500 6.500h-5A6.500 6.500 0 0 1 4 20.500z" fill="var(--link)"/><path d="M22 16.200h2.300a3.400 3.400 0 0 1 0 6.800h-3" fill="none" stroke="var(--link)" stroke-width="2.400"/><ellipse cx="11" cy="9.700" rx="2.900" ry="2.100" transform="rotate(-20 11 9.700)" fill="var(--coral)"/><path d="M13.500 9.200V2.200c.5 2.100 3.300 2.200 3.200 5" fill="none" stroke="var(--coral)" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="cof"></span></h3><p data-i="cofT"></p></div>
+<figure><div class="qr"><img src="gcash-100.jpg" id="qr" width="1008" height="1982" loading="lazy" alt=""></div><figcaption><b>₱100.00</b>GCash, JE***E C.</figcaption></figure>
+<div><p data-i="cofA"></p><p data-i="cofB"></p><p data-i="cofC"></p><button class="main" id="cofs" data-i="cofS"></button></div></div>
+<p class="note" data-i="about"></p><p class="note" style="padding-top:8px" id="credit"></p></div></div>
 </section>
 <section id="p-fav" hidden><div class="band"><div class="w"><h2 data-i="fav"></h2></div></div><div class="w pg"><ul class="list" id="l-fav"></ul><h3 data-i="recent"></h3><ul class="list" id="l-rec"></ul></div></section>
 <section id="p-set" hidden><div class="band"><div class="w"><h2 data-i="set"></h2></div></div><div class="w pg"><p class="note" data-i="setHelp"></p>

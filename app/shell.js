@@ -1,6 +1,6 @@
 // The installed app around Himno: Android, iPhone and computer. The hymnal itself is in app.js.
 {
-const SITE='https://ajcajandab-png.github.io/himno/', VERSION='1.0.1';
+const SITE='https://ajcajandab-png.github.io/himno/', VERSION='1.0.2';
 const A=window.HimnoApp, html=document.documentElement, $=i=>document.getElementById(i);
 html.classList.add('app');
 const WORDS={
@@ -27,13 +27,14 @@ window.himnoBack=()=>{
   if(!$('proj').hidden){$('px').click();return true}
   if(!$('reader').hidden){$('rback').click();return true}
   const h=location.hash.slice(1);if(h&&h!=='hymns'){location.hash='hymns';return true}
+  if(scrollY>innerHeight&&$('about').getBoundingClientRect().top<innerHeight*.8){scrollTo({top:0,behavior:'smooth'});return true}
   return false;
 };
 
 // ---- Share, install and "ready without internet", under the hymn list
 const box=document.createElement('div');box.id='shell';
 box.innerHTML='<p class="bar"><button class="main" id="sshare"></button><button class="plain" id="sinst" hidden></button></p><p id="sstate" role="status"></p><p id="sios" hidden></p><p id="sver"></p>';
-document.querySelector('#p-hymns [data-i=about]').before(box);
+$('coffee').before(box);
 const own=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;   // already on the home screen
 const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let state=null,ask=null,news=null;
