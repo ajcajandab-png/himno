@@ -1,0 +1,22 @@
+pressed Open hymn
+hymn is open: false
+NOT FOUND: Play tune
+piano plays: false
+NOT FOUND: Stop
+NOT FOUND: Project
+NOT FOUND: Auto slides
+swipe closes the slides: false
+swipe closes the hymn: true
+pressed My hymns
+pressed Hymns
+pressed About Himno
+pressed Share Himno
+app test finished
+/Users/runner/work/himno/himno/source/ios/HimnoTests/HimnoTests.swift:19: error: -[HimnoTests.HimnoTests testApp] : failed - Auto slides
+/Users/runner/work/himno/himno/source/ios/HimnoTests/HimnoTests.swift:19: error: -[HimnoTests.HimnoTests testApp] : failed - Play tune
+/Users/runner/work/himno/himno/source/ios/HimnoTests/HimnoTests.swift:19: error: -[HimnoTests.HimnoTests testApp] : failed - Project
+/Users/runner/work/himno/himno/source/ios/HimnoTests/HimnoTests.swift:19: error: -[HimnoTests.HimnoTests testApp] : failed - Stop
+Test Case '-[HimnoTests.HimnoTests testApp]' failed (189.749 seconds).
+Test Suite 'HimnoTests.xctest' failed at 2026-12-25 08:21:57.945.
+Test Suite 'HimnoTests' failed at 2026-12-25 08:21:57.945.
+Test Suite 'Selected tests' failed at 2026-12-25 08:21:57.945.

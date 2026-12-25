@@ -1,0 +1,6 @@
+Xcode 26.6 Build version 17F113 
+build for a real iPhone: done
+size: 7.6M
+== iPhone 17 Pro Max (5BE88E82-DDE6-4997-8300-42700B0FD914) (Shutdown)
+== iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Shutdown)
+== iPad Pro 13-inch (M5) (841ABD24-B6C9-421B-A1DA-AF75DFD7C874) (Shutdown)

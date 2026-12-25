@@ -1,0 +1,200 @@
+    t =    43.30s Waiting 12.0s for Any (First Match) to exist
+    t =    44.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    44.33s         Checking existence of `Any (First Match)`
+    t =    44.42s Find the Any (First Match)
+    t =    44.53s Tap "Play tune" Button
+    t =    44.54s     Wait for com.ajcajandab.himno to idle
+    t =    44.54s     Find the "Play tune" Button
+    t =    44.71s     Check for interrupting elements affecting "Play tune" Button
+    t =    44.84s         Wait for com.apple.springboard to idle
+    t =    45.37s     Synthesize event
+    t =    45.70s     Wait for com.ajcajandab.himno to idle
+    t =    54.50s Checking existence of `"Stop" Any`
+    t =    56.47s Waiting 12.0s for Any (First Match) to exist
+    t =    57.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    57.52s         Checking existence of `Any (First Match)`
+    t =    58.40s Find the Any (First Match)
+    t =    60.06s Tap "Stop" Button
+    t =    60.06s     Wait for com.ajcajandab.himno to idle
+    t =    60.10s     Find the "Stop" Button
+    t =    60.65s     Check for interrupting elements affecting "Stop" Button
+    t =    60.85s         Wait for com.apple.springboard to idle
+    t =    61.34s     Synthesize event
+    t =    61.68s     Wait for com.ajcajandab.himno to idle
+    t =    62.70s Waiting 12.0s for Any (First Match) to exist
+    t =    63.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    63.76s         Checking existence of `Any (First Match)`
+    t =    64.48s Find the Any (First Match)
+    t =    65.85s Tap "Project" Button
+    t =    65.85s     Wait for com.ajcajandab.himno to idle
+    t =    65.89s     Find the "Project" Button
+    t =    66.61s     Check for interrupting elements affecting "Project" Button
+    t =    67.03s         Wait for com.apple.springboard to idle
+    t =    67.72s     Synthesize event
+    t =    68.16s     Wait for com.ajcajandab.himno to idle
+    t =    72.02s Tap Target Application 'com.ajcajandab.himno'[0.75, 0.40]
+    t =    72.02s     Wait for com.ajcajandab.himno to idle
+    t =    72.03s     Find the Target Application 'com.ajcajandab.himno'
+    t =    72.09s     Check for interrupting elements affecting "Himno" Application
+    t =    72.13s         Wait for com.apple.springboard to idle
+    t =    72.16s     Synthesize event
+    t =    72.17s         Find the Target Application 'com.ajcajandab.himno'
+    t =    72.20s         Find the Target Application 'com.ajcajandab.himno'
+    t =    72.26s         Find the Target Application 'com.ajcajandab.himno'
+    t =    72.60s     Wait for com.ajcajandab.himno to idle
+    t =    76.11s Setting device orientation to Landscape Left
+    t =    76.13s     Device orientation changed to Landscape Left
+    t =    76.62s     Interface orientation changed to Landscape Right
+    t =    76.88s     Wait for com.ajcajandab.himno to idle
+    t =    77.50s     Wait for com.apple.springboard to idle
+    t =    82.21s Waiting 12.0s for Any (First Match) to exist
+    t =    83.27s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    83.27s         Checking existence of `Any (First Match)`
+    t =    83.74s         Capturing element debug description
+    t =    84.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    84.26s         Checking existence of `Any (First Match)`
+    t =    84.55s         Capturing element debug description
+    t =    85.28s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    85.28s         Checking existence of `Any (First Match)`
+    t =    85.84s         Capturing element debug description
+    t =    86.26s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    86.26s         Checking existence of `Any (First Match)`
+    t =    86.48s         Capturing element debug description
+    t =    87.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    87.22s         Checking existence of `Any (First Match)`
+    t =    87.45s         Capturing element debug description
+    t =    88.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    88.32s         Checking existence of `Any (First Match)`
+    t =    88.60s         Capturing element debug description
+    t =    89.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    89.56s         Checking existence of `Any (First Match)`
+    t =    90.18s         Capturing element debug description
+    t =    90.37s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    90.37s         Checking existence of `Any (First Match)`
+    t =    90.80s         Capturing element debug description
+    t =    91.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    91.21s         Checking existence of `Any (First Match)`
+    t =    91.51s         Capturing element debug description
+    t =    92.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    92.23s         Checking existence of `Any (First Match)`
+    t =    92.52s         Capturing element debug description
+    t =    93.24s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    93.24s         Checking existence of `Any (First Match)`
+    t =    93.46s         Capturing element debug description
+    t =    94.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    94.21s         Checking existence of `Any (First Match)`
+    t =    94.52s         Capturing element debug description
+    t =    94.52s     Checking existence of `Any (First Match)`
+    t =    94.88s Collecting debug information to assist test failure triage
+    t =    94.89s     Requesting snapshot of accessibility hierarchy for app with pid 37248
+/Users/runner/work/himno/himno/source/ios/HimnoTests/HimnoTests.swift:19: error: -[HimnoTests.HimnoTests testApp] : failed - Auto slides
+    t =    96.89s Setting device orientation to Portrait
+    t =    96.92s     Device orientation changed to Portrait
+    t =    97.25s     Interface orientation changed to Portrait
+    t =    97.37s     Wait for com.ajcajandab.himno to idle
+    t =    97.39s     Wait for com.apple.springboard to idle
+    t =   100.40s Press Target Application 'com.ajcajandab.himno'[0.00, 0.60] for 0.1 seconds, then drag to Target Application 'com.ajcajandab.himno'[0.75, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   100.41s     Wait for com.ajcajandab.himno to idle
+    t =   100.41s     Find the Target Application 'com.ajcajandab.himno'
+    t =   100.57s     Check for interrupting elements affecting "Himno" Application
+    t =   100.71s         Wait for com.apple.springboard to idle
+    t =   100.77s     Synthesize event
+    t =   100.80s         Find the Target Application 'com.ajcajandab.himno'
+    t =   100.93s         Find the Target Application 'com.ajcajandab.himno'
+    t =   101.04s         Find the Target Application 'com.ajcajandab.himno'
+    t =   101.14s         Find the Target Application 'com.ajcajandab.himno'
+    t =   101.26s         Find the Target Application 'com.ajcajandab.himno'
+    t =   103.23s     Wait for com.ajcajandab.himno to idle
+    t =   105.79s Checking existence of `"Play tune" Any`
+    t =   105.96s Checking existence of `"Auto slides" Any`
+    t =   106.14s Press Target Application 'com.ajcajandab.himno'[0.00, 0.60] for 0.1 seconds, then drag to Target Application 'com.ajcajandab.himno'[0.75, 0.60] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   106.14s     Wait for com.ajcajandab.himno to idle
+    t =   106.14s     Find the Target Application 'com.ajcajandab.himno'
+    t =   106.18s     Check for interrupting elements affecting "Himno" Application
+    t =   106.25s         Wait for com.apple.springboard to idle
+    t =   106.28s     Synthesize event
+    t =   106.29s         Find the Target Application 'com.ajcajandab.himno'
+    t =   106.32s         Find the Target Application 'com.ajcajandab.himno'
+    t =   106.41s         Find the Target Application 'com.ajcajandab.himno'
+    t =   106.46s         Find the Target Application 'com.ajcajandab.himno'
+    t =   106.53s         Find the Target Application 'com.ajcajandab.himno'
+    t =   108.45s     Wait for com.ajcajandab.himno to idle
+    t =   110.83s Checking existence of `"Open hymn" Any`
+    t =   111.10s Waiting 12.0s for Any (First Match) to exist
+    t =   112.17s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   112.18s         Checking existence of `Any (First Match)`
+    t =   112.33s Find the Any (First Match)
+    t =   112.50s Tap "My hymns" Button
+    t =   112.50s     Wait for com.ajcajandab.himno to idle
+    t =   112.51s     Find the "My hymns" Button
+    t =   112.64s     Check for interrupting elements affecting "My hymns" Button
+    t =   112.75s         Wait for com.apple.springboard to idle
+    t =   112.82s     Synthesize event
+    t =   113.13s     Wait for com.ajcajandab.himno to idle
+    t =   115.51s Waiting 12.0s for Any (First Match) to exist
+    t =   116.54s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   116.54s         Checking existence of `Any (First Match)`
+    t =   116.70s Find the Any (First Match)
+    t =   116.87s Tap "Hymns" Button
+    t =   116.87s     Wait for com.ajcajandab.himno to idle
+    t =   116.87s     Find the "Hymns" Button
+    t =   117.02s     Check for interrupting elements affecting "Hymns" Button
+    t =   117.15s         Wait for com.apple.springboard to idle
+    t =   117.23s     Synthesize event
+    t =   117.53s     Wait for com.ajcajandab.himno to idle
+    t =   119.55s Waiting 12.0s for Any (First Match) to exist
+    t =   120.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   120.59s         Checking existence of `Any (First Match)`
+    t =   120.78s Find the Any (First Match)
+    t =   121.06s Tap "About Himno" Button
+    t =   121.06s     Wait for com.ajcajandab.himno to idle
+    t =   121.06s     Find the "About Himno" Button
+    t =   121.35s     Check for interrupting elements affecting "About Himno" Button
+    t =   121.53s         Wait for com.apple.springboard to idle
+    t =   121.66s     Synthesize event
+    t =   122.00s     Wait for com.ajcajandab.himno to idle
+    t =   125.42s Waiting 12.0s for Any (First Match) to exist
+    t =   126.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   126.44s         Checking existence of `Any (First Match)`
+    t =   126.82s Find the Any (First Match)
+    t =   127.01s Tap "Share Himno" Button
+    t =   127.01s     Wait for com.ajcajandab.himno to idle
+    t =   127.01s     Find the "Share Himno" Button
+    t =   127.19s     Check for interrupting elements affecting "Share Himno" Button
+    t =   127.32s         Wait for com.apple.springboard to idle
+    t =   127.45s     Synthesize event
+    t =   127.77s     Wait for com.ajcajandab.himno to idle
+    t =   140.24s Terminate com.ajcajandab.himno:37248
+    t =   146.29s Setting appearance mode to Dark
+    t =   148.45s     Wait for com.apple.DocumentManager.DockFolderViewService to idle
+2026-12-25 08:38:14.004 xcodebuild[33068:100329] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-25 08:38:14.004 xcodebuild[33068:100329] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   148.60s     Wait for com.apple.springboard to idle
+    t =   148.60s Open com.ajcajandab.himno
+    t =   148.60s     Launch com.ajcajandab.himno
+    t =   153.56s         Setting up automation session
+    t =   154.71s         Wait for com.ajcajandab.himno to idle
+    t =   163.15s Setting appearance mode to Light
+    t =   165.18s     Wait for com.ajcajandab.himno to idle
+    t =   165.18s     Wait for com.apple.springboard to idle
+    t =   165.20s Tear Down
+Test Case '-[HimnoTests.HimnoTests testApp]' failed (167.885 seconds).
+Test Suite 'HimnoTests' failed at 2026-12-25 08:38:31.789.
+	 Executed 1 test, with 1 failure (0 unexpected) in 167.885 (167.887) seconds
+Test Suite 'HimnoTests.xctest' failed at 2026-12-25 08:38:31.789.
+	 Executed 1 test, with 1 failure (0 unexpected) in 167.885 (167.888) seconds
+Test Suite 'Selected tests' failed at 2026-12-25 08:38:31.790.
+	 Executed 1 test, with 1 failure (0 unexpected) in 167.885 (167.890) seconds
+2026-12-25 08:39:20.601 xcodebuild[33068:100329] [MT] IDETestOperationsObserverDebug: 251.153 elapsed -- Testing started completed.
+2026-12-25 08:39:20.624 xcodebuild[33068:100329] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-25 08:39:20.624 xcodebuild[33068:100329] [MT] IDETestOperationsObserverDebug: 251.153 sec, +251.153 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/sim/Logs/Test/Test-Himno-2026.12.25_08-33-52-+0000.xcresult
+
+Failing tests:
+	HimnoTests.testApp()
+
+** TEST FAILED **
+
+Testing started
