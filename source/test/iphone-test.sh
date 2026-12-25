@@ -7,9 +7,9 @@ export HIMNO_VERSION=$(python3 -c "import json;print(json.load(open('source/vers
 command -v xcodegen >/dev/null || brew install xcodegen >/dev/null 2>&1
 cd source/ios && xcodegen >/dev/null || exit 1
 say "$(xcodebuild -version | tr '\n' ' ')"
-xcodebuild -project Himno.xcodeproj -scheme Himno -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/dev CODE_SIGNING_ALLOWED=NO build > $O/device.log 2>&1; say "build for a real iPhone: $([ $? = 0 ] && echo done || echo FAILED)"
+[ $1 = iphone ] && { xcodebuild -project Himno.xcodeproj -scheme Himno -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/dev CODE_SIGNING_ALLOWED=NO build > $O/device.log 2>&1; say "build for a real iPhone: $([ $? = 0 ] && echo done || echo FAILED)"
 grep -E "warning:|error:" $O/device.log | sort -u | head -30 > $O/notes.txt
-say "size: $(du -sh /tmp/dev/Build/Products/Release-iphoneos/Himno.app | cut -f1)"
+say "size: $(du -sh /tmp/dev/Build/Products/Release-iphoneos/Himno.app | cut -f1)"; }
 xcrun simctl list devices available > $O/devices.txt
 pick(){ python3 - "$1" <<'PY'
 import json,subprocess,sys,re
@@ -24,9 +24,9 @@ bad=0
 run(){ # name of the device, folder, tests
   id=$(pick "$1"); mkdir -p $O/$2; say "== $(xcrun simctl list devices | grep $id | xargs)"; xcrun simctl boot $id 2>/dev/null; xcrun simctl bootstatus $id -b >/dev/null 2>&1; sleep 20
   TEST_RUNNER_OUT=$O/$2 xcodebuild -project Himno.xcodeproj -scheme Himno -destination "id=$id" -derivedDataPath /tmp/sim $3 test > $O/$2/log.txt 2>&1 || bad=1
-  grep -E "error:|passed|failed" $O/$2/log.txt | sort -u | head -20 >> $O/$2/steps.txt; tail -200 $O/$2/log.txt > $O/$2/l && mv $O/$2/l $O/$2/log.txt; xcrun simctl shutdown $id
+  grep -E "error:|passed|failed" $O/$2/log.txt | sort -u | head -20 >> $O/$2/steps.txt; tail -200 $O/$2/log.txt > $O/$2/l && mv $O/$2/l $O/$2/log.txt; xcrun simctl spawn $id log show --last 12m --style compact --predicate 'eventMessage CONTAINS "himno-"' 2>/dev/null | cut -c1-140 | head -150 > $O/$2/files.txt; xcrun simctl shutdown $id
 }
-run 'iPhone.*Pro Max' iphone "-only-testing:HimnoTests/HimnoTests/testApp"
-run 'iPhone \d+$' safari "-only-testing:HimnoTests/HimnoTests/testSafari"
-run 'iPad Pro 13' ipad "-only-testing:HimnoTests/HimnoTests/testApp"
+[ $1 = iphone ] && run 'iPhone.*Pro Max' iphone "-only-testing:HimnoTests/HimnoTests/testApp"
+[ $1 = safari ] && run 'iPhone \d+$' safari "-only-testing:HimnoTests/HimnoTests/testSafari"
+[ $1 = ipad ] && run 'iPad Pro 13' ipad "-only-testing:HimnoTests/HimnoTests/testApp"
 exit $bad

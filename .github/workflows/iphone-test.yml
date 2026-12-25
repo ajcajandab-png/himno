@@ -8,17 +8,19 @@ permissions:
   contents: write
 jobs:
   iphone:
+    name: ${{ matrix.on }}
+    strategy: {fail-fast: false, matrix: {on: [iphone, safari, ipad]}}
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Build it and use it on a simulated iPhone and iPad
-        run: bash source/test/iphone-test.sh
-      - name: Keep the pictures in the branch test-iphone
+        run: bash source/test/iphone-test.sh ${{ matrix.on }}
+      - name: Keep the pictures in the branch test-ios-${{ matrix.on }}
         if: always()
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p out && cd out && git init -q -b test-iphone && git add -A
+          mkdir -p out && cd out && git init -q -b test-ios-${{ matrix.on }} && git add -A
           git -c user.name=himno-test -c user.email=himno-test@users.noreply.github.com commit -qm "Himno on iPhone"
-          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-iphone
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-ios-${{ matrix.on }}

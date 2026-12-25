@@ -75,6 +75,9 @@ final class HymnalController: UIViewController, WKNavigationDelegate, WKScriptMe
             view.addSubview(v)
             cover = v
         }
+        #if DEBUG
+        NSLog("himno-start")
+        #endif
         web.load(URLRequest(url: Self.home))
         DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in self?.uncover() }
     }
@@ -97,7 +100,11 @@ final class HymnalController: UIViewController, WKNavigationDelegate, WKScriptMe
     func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
         guard let a = m.body as? [Any], a.count == 2, let k = a[0] as? String else { return }
         switch (k, a[1]) {
-        case ("ready", _): uncover()
+        case ("ready", _):
+            #if DEBUG
+            NSLog("himno-ready")
+            #endif
+            uncover()
         case ("full", let on as Bool):
             full = on
             setNeedsStatusBarAppearanceUpdate()
@@ -137,6 +144,9 @@ final class Pages: NSObject, WKURLSchemeHandler {
 
     func webView(_ w: WKWebView, start t: WKURLSchemeTask) {
         guard let u = t.request.url else { return }
+        #if DEBUG
+        NSLog("himno-file %@", u.path)
+        #endif
         let f = root.appendingPathComponent(u.path.count < 2 ? "index.html" : u.path).standardizedFileURL
         guard f.path.hasPrefix(root.path + "/"), let d = try? Data(contentsOf: f, options: .mappedIfSafe) else {
             t.didReceive(HTTPURLResponse(url: u, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: nil)!)

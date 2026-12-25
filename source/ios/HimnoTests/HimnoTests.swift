@@ -15,7 +15,7 @@ final class HimnoTests: XCTestCase {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: Self.out + String(format: "/%@-%02d-%@.png", String(name.split(separator: " ").last!.dropLast()), n, s)))
     }
     @discardableResult private func press(_ app: XCUIApplication, _ s: String, _ wait: UInt32 = 2, need: Bool = true) -> Bool {
-        let e = app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@ AND elementType IN %@", s, [9, 39, 42, 43, 48, 75].map { NSNumber(value: $0) })).firstMatch
+        let e = app.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] %@", s)).firstMatch
         guard e.waitForExistence(timeout: 12) else { say("NOT FOUND: \(s)"); if need { XCTFail(s) }; return false }
         if e.isHittable { e.tap() } else { e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
         say("pressed \(s)")
@@ -30,7 +30,8 @@ final class HimnoTests: XCTestCase {
 
     func testApp() {
         let app = XCUIApplication()
-        app.launch(); shot("opening"); sleep(6); shot("start")
+        let t = Date(); app.launch(); shot("opening")
+        say("hymns are there: \(app.staticTexts["Amazing Grace"].firstMatch.waitForExistence(timeout: 200)), \(Int(Date().timeIntervalSince(t))) seconds after the tap"); shot("start")
         press(app, "Open hymn", 3); shot("hymn"); say("hymn is open: \(has(app, "Play tune"))")
         press(app, "Play tune", 8); shot("playing"); say("piano plays: \(has(app, "Stop"))")
         press(app, "Stop", 1)
@@ -44,7 +45,8 @@ final class HimnoTests: XCTestCase {
         press(app, "My hymns", 2); shot("own"); press(app, "Hymns", 2)
         press(app, "About Himno", 3); shot("about")
         press(app, "Share Himno", 4); shot("share")
-        app.terminate(); XCUIDevice.shared.appearance = .dark; app.launch(); sleep(6); shot("dark"); XCUIDevice.shared.appearance = .light
+        app.terminate(); XCUIDevice.shared.appearance = .dark; sleep(3)
+        let u = Date(); app.launch(); say("second start: \(app.staticTexts["Amazing Grace"].firstMatch.waitForExistence(timeout: 100)), \(Int(Date().timeIntervalSince(u))) seconds"); sleep(1); shot("dark"); XCUIDevice.shared.appearance = .light
         say("app test finished")
     }
 
