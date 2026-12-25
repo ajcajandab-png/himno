@@ -79,7 +79,7 @@ final class HymnalController: UIViewController, WKNavigationDelegate, WKScriptMe
         NSLog("himno-start")
         #endif
         web.load(URLRequest(url: Self.home))
-        DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in self?.uncover() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 45) { [weak self] in self?.uncover() }
     }
 
     private func uncover() {
