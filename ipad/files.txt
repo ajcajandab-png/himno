@@ -1,0 +1,101 @@
+             Ty Process[PID:TID]
+10:59:06.687 Df Himno[9163:7e10] (Foundation) himno-start
+10:59:29.850 Df Himno[9163:7e10] (Foundation) himno-file /index.html
+10:59:30.203 Df Himno[9163:7e10] (Foundation) himno-file /fonts/font.css
+10:59:30.242 Df Himno[9163:7e10] (Foundation) himno-file /shell.css
+10:59:30.243 Df Himno[9163:7e10] (Foundation) himno-file /i18n.js
+10:59:30.245 Df Himno[9163:7e10] (Foundation) himno-file /tunes.js
+10:59:30.247 Df Himno[9163:7e10] (Foundation) himno-file /photos.js
+10:59:30.248 Df Himno[9163:7e10] (Foundation) himno-file /strings.js
+10:59:30.249 Df Himno[9163:7e10] (Foundation) himno-file /piano.js
+10:59:30.250 Df Himno[9163:7e10] (Foundation) himno-file /app.js
+10:59:30.252 Df Himno[9163:7e10] (Foundation) himno-file /shell.js
+10:59:30.286 Df Himno[9163:7e10] (Foundation) himno-file /fonts/latin.woff2
+10:59:30.436 Df Himno[9163:7e10] (Foundation) himno-file /hymns.json
+10:59:30.443 Df Himno[9163:7e10] (Foundation) himno-file /ph.json
+10:59:30.445 Df Himno[9163:7e10] (Foundation) himno-file /tunes.json
+10:59:30.853 Df Himno[9163:7e10] (Foundation) himno-ready
+10:59:47.109 Df Himno[9163:7e10] (Foundation) himno-file /harmony.json
+10:59:47.118 Df Himno[9163:7e10] (Foundation) himno-file /piano/30.mp3
+10:59:47.123 Df Himno[9163:7e10] (Foundation) himno-file /piano/36.mp3
+10:59:47.129 Df Himno[9163:7e10] (Foundation) himno-file /piano/42.mp3
+10:59:47.135 Df Himno[9163:7e10] (Foundation) himno-file /piano/45.mp3
+10:59:47.140 Df Himno[9163:7e10] (Foundation) himno-file /piano/48.mp3
+10:59:47.145 Df Himno[9163:7e10] (Foundation) himno-file /piano/51.mp3
+10:59:47.155 Df Himno[9163:7e10] (Foundation) himno-file /piano/54.mp3
+10:59:47.158 Df Himno[9163:7e10] (Foundation) himno-file /piano/57.mp3
+10:59:47.165 Df Himno[9163:7e10] (Foundation) himno-file /piano/60.mp3
+10:59:47.169 Df Himno[9163:7e10] (Foundation) himno-file /piano/63.mp3
+10:59:47.175 Df Himno[9163:7e10] (Foundation) himno-file /piano/66.mp3
+10:59:47.179 Df Himno[9163:7e10] (Foundation) himno-file /piano/69.mp3
+10:59:47.182 Df Himno[9163:7e10] (Foundation) himno-file /piano/72.mp3
+10:59:47.184 Df Himno[9163:7e10] (Foundation) himno-file /piano/75.mp3
+10:59:47.296 Df Himno[9163:7e10] (Foundation) himno-file /piano/78.mp3
+11:00:07.810 Df Himno[9163:7e10] (Foundation) himno-file /photos/canyon.jpg
+11:00:07.820 Df Himno[9163:7e10] (Foundation) himno-file /photos/flowers.jpg
+11:00:12.339 Df Himno[9163:7e10] (Foundation) himno-file /photos/dahlia.jpg
+11:00:56.043 Df Himno[9163:7e10] (Foundation) himno-file /photos/bible.jpg
+11:01:41.624 Df Himno[12051:a02e] (Foundation) himno-start
+11:01:44.810 Df Himno[12051:a02e] (Foundation) himno-file /index.html
+11:01:44.920 Df Himno[12051:a02e] (Foundation) himno-file /fonts/font.css
+11:01:44.939 Df Himno[12051:a02e] (Foundation) himno-file /shell.css
+11:01:44.968 Df Himno[12051:a02e] (Foundation) himno-file /i18n.js
+11:01:44.974 Df Himno[12051:a02e] (Foundation) himno-file /tunes.js
+11:01:44.976 Df Himno[12051:a02e] (Foundation) himno-file /photos.js
+11:01:44.979 Df Himno[12051:a02e] (Foundation) himno-file /strings.js
+11:01:45.004 Df Himno[12051:a02e] (Foundation) himno-file /piano.js
+11:01:45.006 Df Himno[12051:a02e] (Foundation) himno-file /app.js
+11:01:45.028 Df Himno[12051:a02e] (Foundation) himno-file /shell.js
+11:01:45.036 Df Himno[12051:a02e] (Foundation) himno-file /fonts/latin.woff2
+11:01:45.292 Df Himno[12051:a02e] (Foundation) himno-file /hymns.json
+11:01:45.305 Df Himno[12051:a02e] (Foundation) himno-file /ph.json
+11:01:45.312 Df Himno[12051:a02e] (Foundation) himno-file /tunes.json
+11:01:45.543 Df Himno[12051:a02e] (Foundation) himno-ready
+11:02:36.829 Df Himno[14280:b7a5] (Foundation) himno-start
+11:02:39.358 Df Himno[14280:b7a5] (Foundation) himno-file /index.html
+11:02:39.524 Df Himno[14280:b7a5] (Foundation) himno-file /fonts/font.css
+11:02:39.570 Df Himno[14280:b7a5] (Foundation) himno-file /shell.css
+11:02:39.572 Df Himno[14280:b7a5] (Foundation) himno-file /i18n.js
+11:02:39.574 Df Himno[14280:b7a5] (Foundation) himno-file /tunes.js
+11:02:39.576 Df Himno[14280:b7a5] (Foundation) himno-file /photos.js
+11:02:39.578 Df Himno[14280:b7a5] (Foundation) himno-file /strings.js
+11:02:39.582 Df Himno[14280:b7a5] (Foundation) himno-file /piano.js
+11:02:39.584 Df Himno[14280:b7a5] (Foundation) himno-file /app.js
+11:02:39.587 Df Himno[14280:b7a5] (Foundation) himno-file /shell.js
+11:02:39.822 Df Himno[14280:b7a5] (Foundation) himno-file /hymns.json
+11:02:39.827 Df Himno[14280:b7a5] (Foundation) himno-file /ph.json
+11:02:39.832 Df Himno[14280:b7a5] (Foundation) himno-file /tunes.json
+11:02:39.847 Df Himno[14280:b7a5] (Foundation) himno-file /fonts/latin.woff2
+11:02:40.138 Df Himno[14280:b7a5] (Foundation) himno-ready
+11:03:41.057 Df Himno[16972:d33a] (Foundation) himno-start
+11:03:42.987 Df Himno[16972:d33a] (Foundation) himno-file /index.html
+11:03:43.159 Df Himno[16972:d33a] (Foundation) himno-file /fonts/font.css
+11:03:43.185 Df Himno[16972:d33a] (Foundation) himno-file /shell.css
+11:03:43.187 Df Himno[16972:d33a] (Foundation) himno-file /i18n.js
+11:03:43.190 Df Himno[16972:d33a] (Foundation) himno-file /tunes.js
+11:03:43.191 Df Himno[16972:d33a] (Foundation) himno-file /photos.js
+11:03:43.192 Df Himno[16972:d33a] (Foundation) himno-file /strings.js
+11:03:43.193 Df Himno[16972:d33a] (Foundation) himno-file /piano.js
+11:03:43.194 Df Himno[16972:d33a] (Foundation) himno-file /app.js
+11:03:43.195 Df Himno[16972:d33a] (Foundation) himno-file /shell.js
+11:03:43.225 Df Himno[16972:d33a] (Foundation) himno-file /fonts/latin.woff2
+11:03:43.359 Df Himno[16972:d33a] (Foundation) himno-file /hymns.json
+11:03:43.365 Df Himno[16972:d33a] (Foundation) himno-file /ph.json
+11:03:43.367 Df Himno[16972:d33a] (Foundation) himno-file /tunes.json
+11:03:43.663 Df Himno[16972:d33a] (Foundation) himno-ready
+11:04:40.566 Df Himno[19923:f0d5] (Foundation) himno-start
+11:04:42.938 Df Himno[19923:f0d5] (Foundation) himno-file /index.html
+11:04:43.089 Df Himno[19923:f0d5] (Foundation) himno-file /fonts/font.css
+11:04:43.146 Df Himno[19923:f0d5] (Foundation) himno-file /shell.css
+11:04:43.148 Df Himno[19923:f0d5] (Foundation) himno-file /i18n.js
+11:04:43.155 Df Himno[19923:f0d5] (Foundation) himno-file /tunes.js
+11:04:43.157 Df Himno[19923:f0d5] (Foundation) himno-file /photos.js
+11:04:43.161 Df Himno[19923:f0d5] (Foundation) himno-file /strings.js
+11:04:43.164 Df Himno[19923:f0d5] (Foundation) himno-file /piano.js
+11:04:43.168 Df Himno[19923:f0d5] (Foundation) himno-file /app.js
+11:04:43.171 Df Himno[19923:f0d5] (Foundation) himno-file /shell.js
+11:04:43.210 Df Himno[19923:f0d5] (Foundation) himno-file /fonts/latin.woff2
+11:04:43.392 Df Himno[19923:f0d5] (Foundation) himno-file /hymns.json
+11:04:43.398 Df Himno[19923:f0d5] (Foundation) himno-file /ph.json
+11:04:43.400 Df Himno[19923:f0d5] (Foundation) himno-file /tunes.json
+11:04:43.709 Df Himno[19923:f0d5] (Foundation) himno-ready
