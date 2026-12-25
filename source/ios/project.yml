@@ -1,0 +1,29 @@
+# Himno for iPhone and iPad. Makes Himno.xcodeproj:  python3 source/build.py ios  &&  cd source/ios && xcodegen
+name: Himno
+options: {bundleIdPrefix: com.ajcajandab, deploymentTarget: {iOS: "15.0"}, createIntermediateGroups: true}
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "${HIMNO_VERSION}"
+    CURRENT_PROJECT_VERSION: "${HIMNO_CODE}"
+targets:
+  Himno:
+    type: application
+    platform: iOS
+    sources: [Himno, {path: www, type: folder, buildPhase: resources}]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ajcajandab.himno
+        INFOPLIST_FILE: Himno/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  HimnoTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [HimnoTests]
+    dependencies: [{target: Himno}]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: com.ajcajandab.himno.tests, GENERATE_INFOPLIST_FILE: YES, IPHONEOS_DEPLOYMENT_TARGET: "17.0"}}
+schemes:
+  Himno:
+    build: {targets: {Himno: all, HimnoTests: [test]}}
+    test: {targets: [HimnoTests]}

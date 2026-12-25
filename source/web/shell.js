@@ -4,18 +4,18 @@ const SITE='https://ajcajandab-png.github.io/himno/', VERSION='%VERSION%';
 const A=window.HimnoApp, html=document.documentElement, $=i=>document.getElementById(i);
 html.classList.add('app');
 const WORDS={
-en:{share:'Share Himno',inst:'Install Himno',ios:'To install on iPhone or iPad: tap Share in Safari, then Add to Home Screen.',msg:'Himno by JC. A free hymnal with words, piano and church slides:',copied:'Link copied',
+en:{share:'Share Himno',inst:'Install Himno',ios:'Put Himno on your Home Screen',i1:'Open this page in Safari.',i2:'Tap Share {s}. On newer iPhones it is behind the three dots.',i3:'Scroll down and tap “Add to Home Screen”, then Add.',ok:'Close',msg:'Himno by JC. A free hymnal with words, piano and church slides:',copied:'Link copied',
   save:'Saving Himno for use without internet: {n}%',off:'Ready to use without internet.',upd:'Himno {n} is ready.',updw:'A newer Himno is ready.',get:'Download',now:'Update now',ver:'Version {n}'},
-tl:{share:'Ibahagi ang Himno',inst:'I-install ang Himno',ios:'Para i-install sa iPhone o iPad: pindutin ang Share sa Safari, saka Add to Home Screen.',msg:'Himno by JC. Libreng himnaryo na may mga titik, piano at slide para sa simbahan:',copied:'Nakopya ang link',
+tl:{share:'Ibahagi ang Himno',inst:'I-install ang Himno',ios:'Ilagay ang Himno sa Home Screen mo',i1:'Buksan ang page na ito sa Safari.',i2:'Pindutin ang Share {s}. Sa mas bagong iPhone, nasa loob ito ng tatlong tuldok.',i3:'Mag-scroll pababa at pindutin ang “Add to Home Screen”, saka Add.',ok:'Isara',msg:'Himno by JC. Libreng himnaryo na may mga titik, piano at slide para sa simbahan:',copied:'Nakopya ang link',
   save:'Sine-save ang Himno para magamit kahit walang internet: {n}%',off:'Magagamit na kahit walang internet.',upd:'Handa na ang Himno {n}.',updw:'May mas bagong Himno.',get:'I-download',now:'I-update ngayon',ver:'Bersyon {n}'},
-ceb:{share:'Ipaambit ang Himno',inst:'I-install ang Himno',ios:'Aron ma-install sa iPhone o iPad: pinduta ang Share sa Safari, dayon Add to Home Screen.',msg:'Himno by JC. Libre nga himnaryo nga adunay mga pulong, piano ug slide para sa simbahan:',copied:'Nakopya ang link',
+ceb:{share:'Ipaambit ang Himno',inst:'I-install ang Himno',ios:'Ibutang ang Himno sa imong Home Screen',i1:'Ablihi kining page sa Safari.',i2:'Pinduta ang Share {s}. Sa mas bag-ong iPhone, naa kini sulod sa tulo ka tuldok.',i3:'I-scroll paubos ug pinduta ang “Add to Home Screen”, dayon Add.',ok:'Isira',msg:'Himno by JC. Libre nga himnaryo nga adunay mga pulong, piano ug slide para sa simbahan:',copied:'Nakopya ang link',
   save:'Gina-save ang Himno aron magamit bisan walay internet: {n}%',off:'Magamit na bisan walay internet.',upd:'Andam na ang Himno {n}.',updw:'Adunay mas bag-ong Himno.',get:'I-download',now:'I-update karon',ver:'Bersyon {n}'}};
 const tx=(k,n)=>(WORDS[html.lang]||WORDS.en)[k].replace('{n}',n);
 
-// ---- Android: edges, full screen, a screen that stays on, and the Back button
+// ---- Phone apps: edges, full screen, a screen that stays on, and the Back button
 if(A){
   window.himnoEdges=(t,r,b,l)=>{for(const[k,v]of[['--st',t],['--sr',r],['--sb',b],['--sl',l]])html.style.setProperty(k,v+'px')};
-  try{himnoEdges(...A.edges().split(',').map(Number))}catch{}
+  if(!A.ios)try{himnoEdges(...A.edges().split(',').map(Number))}catch{}
   let big=null,holds=0;
   Object.defineProperty(document,'fullscreenElement',{configurable:true,get:()=>big});
   Element.prototype.requestFullscreen=function(){big=this;A.full(true);return Promise.resolve()};
@@ -33,13 +33,24 @@ window.himnoBack=()=>{
 
 // ---- Share, install and "ready without internet", under the hymn list
 const box=document.createElement('div');box.id='shell';
-box.innerHTML='<p class="bar"><button class="main" id="sshare"></button><button class="plain" id="sinst" hidden></button></p><p id="sstate" role="status"></p><p id="sios" hidden></p><p id="sver"></p>';
+box.innerHTML='<p class="bar"><button class="main" id="sshare"></button><button class="plain" id="sinst" hidden></button></p><p id="sstate" role="status"></p><p id="sver"></p>';
 document.querySelector('#about [data-i=about]').before(box);
 const own=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;   // already on the home screen
 const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-let state=null,ask=null,news=null;
+const safari=!/CriOS|FxiOS|EdgiOS|OPT\/|GSA|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//.test(navigator.userAgent);
+const SHARE='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M8 10H6v11h12V10h-2"/></svg>';
+let state=null,ask=null,news=null,card=null;
+// iPhones have no install button, so Himno shows the steps: above the list until closed, and always under About
+if(iphone&&!A&&!own){
+  const come=location.search==='?install';      // from the iPhone button on the download page
+  let seen=false;try{seen=!come&&!!localStorage.getItem('himno.steps')}catch{}
+  if(come)addEventListener('himno:ready',()=>setTimeout(()=>card.scrollIntoView({block:'center'}),60),{once:true});
+  card=document.createElement('div');card.className='steps';const low=()=>$('sstate').after(card);
+  if(seen)low();else document.querySelector('#p-hymns .find').before(card);
+  card.classList.toggle('low',seen);card.onclick=e=>{if(!e.target.closest('button'))return;try{localStorage.setItem('himno.steps','1')}catch{}low();card.classList.add('low')};
+}
 function words(){
-  $('sshare').textContent=tx('share');$('sinst').textContent=tx('inst');$('sios').textContent=tx('ios');$('sios').hidden=!!A||own||!iphone;
+  $('sshare').textContent=tx('share');$('sinst').textContent=tx('inst');if(card)card.innerHTML=`<b>${tx('ios')}</b><ol>${safari?'':`<li>${tx('i1')}</li>`}<li>${tx('i2').replace('{s}',SHARE)}</li><li>${tx('i3')}</li></ol><button class="plain">${tx('ok')}</button>`;
   $('sver').textContent=tx('ver',VERSION);$('sstate').textContent=A?tx('off'):state==null?'':state<100?tx('save',state):tx('off');
   if(news){news.el.firstChild.textContent=news.v?tx('upd',news.v):tx('updw');news.el.lastChild.textContent=tx(news.k)}
 }
@@ -51,7 +62,7 @@ $('sshare').onclick=async()=>{
   try{await navigator.clipboard.writeText(text+' '+SITE);$('sshare').textContent=tx('copied');setTimeout(words,1800)}catch{}
 };
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('sinst').hidden=false});
-addEventListener('appinstalled',()=>{$('sinst').hidden=true;$('sios').hidden=true});
+addEventListener('appinstalled',()=>{$('sinst').hidden=true});
 $('sinst').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice.catch(()=>{});ask=null;$('sinst').hidden=true};
 
 // ---- Newer versions
@@ -62,7 +73,7 @@ function tell(v,k,go){
 const later=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
 if(A)addEventListener('himno:ready',()=>{
   A.ready();
-  setTimeout(()=>fetch(SITE+'version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(later(v.version,VERSION))tell(v.version,'get',()=>A.open(SITE))}).catch(()=>{}),2500);
+  if(!A.ios)setTimeout(()=>fetch(SITE+'version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(later(v.version,VERSION))tell(v.version,'get',()=>A.open(SITE))}).catch(()=>{}),2500);
 },{once:true});
 
 // ---- Browsers: keep a copy of everything, so Himno opens without internet

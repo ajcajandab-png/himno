@@ -32,3 +32,13 @@ w('drawable/brand.xml',vec([dict(pathData=t1,fillColor='#FFFFFFFF'),dict(pathDat
 n1,_=text('Himno',34,120,150,800,'middle'); n2,_=text('by JC',19,120,180,600,'middle')
 grp='<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="240dp" android:height="220dp" android:viewportWidth="240" android:viewportHeight="220">\n  <group android:translateX="39" android:translateY="-21" android:scaleX="1.5" android:scaleY="1.5">\n'+''.join('    <path '+' '.join(f'android:{k}="{v}"' for k,v in p.items())+'/>\n' for p in icon('#FFFF5C4D'))+'  </group>\n'+''.join(f'  <path android:pathData="{d}" android:fillColor="{c}"/>\n' for d,c in((n1,'#FFFFFFFF'),(n2,'#FFFFFFFF')))+'</vector>\n'
 w('drawable/opening.xml',grp); w('drawable/start.xml','<layer-list xmlns:android="http://schemas.android.com/apk/res/android">\n  <item android:drawable="@color/blue"/>\n  <item android:drawable="@drawable/opening" android:gravity="center"/>\n</layer-list>\n')
+# ---- iPhone and iPad: icon, opening picture and the blue
+import json
+I=f'{TOP}/ios/Himno/Assets.xcassets'; info={'author':'xcode','version':1}
+def js(p,d): os.makedirs(os.path.dirname(p),exist_ok=True); json.dump({**d,'info':info},open(p,'w'),indent=1)
+js(f'{I}/Contents.json',{}); js(f'{I}/AppIcon.appiconset/Contents.json',{'images':[{'idiom':'universal','platform':'ios','size':'1024x1024','filename':'icon.png'}]})
+png(svg(view='15 15 78 78'),1024,f'{I}/AppIcon.appiconset/icon.png'); subprocess.run(['convert',f'{I}/AppIcon.appiconset/icon.png','-background',BLUE,'-alpha','remove','-alpha','off',f'PNG24:{I}/AppIcon.appiconset/icon.png'],check=True)
+js(f'{I}/Blue.colorset/Contents.json',{'colors':[{'idiom':'universal','color':{'color-space':'srgb','components':{'red':'0x1F','green':'0x3F','blue':'0xD1','alpha':'1.000'}}}]})
+op=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220"><g transform="translate(39 -21) scale(1.5)">'+svg(bg=False).split('>',1)[1].rsplit('</svg>',1)[0]+f'</g><path d="{n1}" fill="#fff"/><path d="{n2}" fill="#fff"/></svg>'
+js(f'{I}/Opening.imageset/Contents.json',{'images':[{'idiom':'universal','scale':f'{k}x','filename':f'opening{k}.png'} for k in(1,2,3)]})
+for k in(1,2,3): open('/tmp/o.svg','w').write(op); subprocess.run(['rsvg-convert','-w',str(240*k),'-h',str(220*k),'/tmp/o.svg','-o',f'{I}/Opening.imageset/opening{k}.png'],check=True)

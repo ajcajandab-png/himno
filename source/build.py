@@ -2,6 +2,7 @@
 """Puts Himno together from its parts.
    python3 build.py web   -> ../app         the web version (iPhone, computer), which also works offline
    python3 build.py www   -> android/assets/www   the same pages for the Android app
+   python3 build.py ios   -> ios/www      the same pages for the iPhone app
    python3 build.py site  -> ../            the download page around them (needs the finished APK in $APK)
 The hymnal itself: its page is hymnal.html, its other files (app.js, hymns.json, photos/, piano/ ...) are the ones in ../app.
 HYMNAL can name another folder that holds them all, with the page as index.html."""
@@ -54,4 +55,5 @@ def site():
 if __name__=='__main__':
     if 'web' in sys.argv: make(f'{OUT}/app',False)
     if 'www' in sys.argv: make(f'{HERE}/android/assets/www',True)
+    if 'ios' in sys.argv: make(f'{HERE}/ios/www',True)
     if 'site' in sys.argv: site()

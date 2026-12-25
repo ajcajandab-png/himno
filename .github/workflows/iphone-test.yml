@@ -1,0 +1,24 @@
+name: Build and test Himno for iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['source/ios/**', 'source/test/iphone-test.sh', '.github/workflows/iphone-test.yml']
+permissions:
+  contents: write
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build it and use it on a simulated iPhone and iPad
+        run: bash source/test/iphone-test.sh
+      - name: Keep the pictures in the branch test-iphone
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out && cd out && git init -q -b test-iphone && git add -A
+          git -c user.name=himno-test -c user.email=himno-test@users.noreply.github.com commit -qm "Himno on iPhone"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-iphone

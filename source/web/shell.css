@@ -16,3 +16,6 @@ html.app{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webki
 .news span{flex:1 1 200px}
 #shell{margin-top:4px}
 #shell p{color:var(--soft);font-size:15px}
+.steps{margin-top:18px;padding:14px 16px 16px;border-radius:10px;background:var(--tint)}
+.steps b{font-weight:700}.steps ol{margin:8px 0 12px;padding-left:22px}.steps li{margin:6px 0;padding-left:4px}.steps svg{vertical-align:-4px}
+.steps.low{margin:14px 0}.steps.low button{display:none}.steps.low ol{margin-bottom:0}

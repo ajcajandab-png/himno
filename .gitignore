@@ -2,6 +2,8 @@ source/android/assets
 source/android/build
 source/android/tools
 source/android/key
+source/ios/www
+source/ios/*.xcodeproj
 __pycache__
 *.ttf
 *.p12
