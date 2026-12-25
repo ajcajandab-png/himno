@@ -51,6 +51,7 @@ public final class MainActivity extends Activity {
 
     private FrameLayout root;
     private WebView web;
+    private View cover;                                     // the blue opening screen, on top until the hymns are loaded
     private volatile String edges = "0,0,0,0";
     private boolean full;
     private boolean shown;                                  // Himno is on the screen right now
@@ -96,8 +97,9 @@ public final class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "HimnoApp");
         web.setWebViewClient(new Pages());
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        cover();
         if (saved == null || web.restoreState(saved) == null) web.loadUrl(HOME);
-        if (webViewVersion() < OLDEST_WEBVIEW) askForWebView(true);
+        if (webViewVersion() < OLDEST_WEBVIEW) askForWebView(webViewVersion() >= 85);     // below 85 nothing would show
         return true;
     }
 
@@ -128,6 +130,7 @@ public final class MainActivity extends Activity {
 
         @Override
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+            uncover();
             root.removeAllViews();                          // the phone ran out of memory and closed the page
             v.destroy();
             web = null;
@@ -159,7 +162,7 @@ public final class MainActivity extends Activity {
     /** What the page can ask for. These calls arrive on another thread. */
     private final class Bridge {
         @JavascriptInterface public String edges() { return edges; }
-        @JavascriptInterface public void ready() { ready = true; root.post(root::invalidate); }
+        @JavascriptInterface public void ready() { ready = true; root.post(MainActivity.this::uncover); }
         @JavascriptInterface public void full(boolean on) { runOnUiThread(() -> fullScreen(on)); }
         @JavascriptInterface public void awake(boolean on) {
             runOnUiThread(() -> {
@@ -185,10 +188,24 @@ public final class MainActivity extends Activity {
 
     private void tell(String script) { if (web != null) web.evaluateJavascript(script, null); }
 
-    // ---- The opening screen stays until the hymns are loaded, three seconds at most
+    // ---- The opening screen. Android's own one is held for a moment. On a slow phone ours, which looks the same, takes over.
+
+    private void cover() {
+        uncover();
+        cover = new View(this);
+        cover.setBackground(getDrawable(R.drawable.start));
+        root.addView(cover, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        final View mine = cover;
+        if (webViewVersion() >= 85) root.postDelayed(() -> { if (cover == mine) uncover(); }, 15000);
+    }
+
+    private void uncover() {
+        if (cover != null) { root.removeView(cover); cover = null; }
+        root.invalidate();
+    }
 
     private void holdOpeningScreen() {
-        final long until = SystemClock.uptimeMillis() + 3000;
+        final long until = SystemClock.uptimeMillis() + 1500;
         root.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() {
                 if (!ready && SystemClock.uptimeMillis() < until) { root.postDelayed(root::invalidate, 60); return false; }
@@ -293,6 +310,7 @@ public final class MainActivity extends Activity {
         AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(R.string.old_title).setMessage(R.string.old_text)
                 .setPositiveButton(R.string.old_yes, (x, y) -> openOutside(Uri.parse("https://play.google.com/store/apps/details?id=" + id)));
         if (canTry) b.setNegativeButton(R.string.old_no, null);
+        else b.setOnCancelListener(x -> finish());
         b.show();
     }
 
@@ -308,6 +326,7 @@ public final class MainActivity extends Activity {
     protected void onRestart() {
         super.onRestart();
         if (web == null) start(null);                       // closed to free memory, or WebView was updated meanwhile
+        else if (webViewVersion() < 85) askForWebView(false);
     }
 
     @Override

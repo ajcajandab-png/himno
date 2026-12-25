@@ -10,7 +10,7 @@ import re,sys
 s=open('out/ui.xml',encoding='utf8').read()
 for m in re.finditer(r'<node [^>]*>',s):
     f=lambda k: re.search(' '+k+'="([^"]*)"',m[0])[1]
-    if sys.argv[1] in (f('text').strip(),f('content-desc').strip()):
+    if sys.argv[1].lower() in (f('text').strip().lower(),f('content-desc').strip().lower()):
         x=list(map(int,re.findall(r'\d+',f('bounds')))); print((x[0]+x[2])//2,(x[1]+x[3])//2); break
 PY
 }
@@ -22,12 +22,12 @@ adb shell svc wifi disable; adb shell svc data disable; sleep 3
 say "Android $(adb shell getprop ro.build.version.release), WebView $(adb shell dumpsys webviewupdate | grep -m1 'Current WebView package' )"
 say "install: $(adb install -r download/Himno.apk 2>&1 | tail -1)"
 adb logcat -c
-adb shell am start -W -n $P/.MainActivity | tee -a out/steps.txt; sleep 1; shot opening; sleep 9; shot start; say "in front: $(top)"
-press "Try anyway" 4
+adb shell am start -W -n $P/.MainActivity | tee -a out/steps.txt; shot opening; sleep 1; shot opening2; sleep 10; shot start; say "in front: $(top)"
+[ "$1" -lt 30 ] && press "Try anyway" 4
 press "Open hymn" 3; shot hymn
 press "Play tune" 7; shot playing; say "sound: $(adb shell dumpsys audio | grep -c "u/pid.*state:started") players started"
 press "Stop" 1
-press "Project" 3; shot title
+press "Project" 3; press "Got it" 2; shot title      # Android explains full screen once per app
 W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); adb shell input tap $((${W%x*}*3/4)) $((${W#*x}/3)); sleep 3; shot verse
 press "Auto slides" 9; shot auto
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 4; shot sideways; adb shell settings put system user_rotation 0; sleep 3
