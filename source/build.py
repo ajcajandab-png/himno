@@ -43,14 +43,14 @@ def make(out,android):
     s=open(f'{WEB}/sw.js',encoding='utf8').read()
     for a,b in(('%HASH%',h(core)),('%MEDIAHASH%',h(media)),('%CORE%',json.dumps(core)),('%MEDIA%',json.dumps(media))): s=one(s,a,b)
     open(f'{out}/sw.js','w',encoding='utf8').write(s); print('web version',VERSION,len(core),'files first,',len(media),'photos and sounds')
-SITE='https://ajcajandab-png.github.io/himno/'
+SITE=os.environ.get('SITE_URL','https://ajcajandab-png.github.io/himno/'); APK_LINK=os.environ.get('APK_LINK','download/Himno.apk')
 def site():
     import segno,io
     out=OUT; apk=os.environ.get('APK',f'{OUT}/download/Himno.apk'); os.makedirs(f'{out}/download',exist_ok=True); os.path.abspath(apk)==os.path.abspath(f'{out}/download/Himno.apk') or shutil.copy(apk,f'{out}/download/Himno.apk')
     H=json.load(open(f'{FILES}/hymns.json')); P=json.load(open(f'{FILES}/ph.json')); T=json.load(open(f'{FILES}/tunes.json')); alone=[r for r in P if not r['s']]
     nums=[len(H),2*len(P),sum(bool(h.get('v')) for h in H)+sum(bool(r.get('v')) for r in alone),len({i for r in T for i in r[0].split()})]
     n,name,k,b,s=next(r for r in T if '108' in r[0].split()); q=io.BytesIO(); segno.make(SITE,error='m').save(q,kind='svg',xmldecl=False,svgns=True,border=0,scale=1,dark='#131a3a',omitsize=True)
-    s=open(f'{WEB}/site/index.html',encoding='utf8').read().replace('%TUNE%',json.dumps({'id':n.split()[0],'name':name,'k':k,'b':b,'s':s},ensure_ascii=False)).replace('%NUMS%',json.dumps(nums)).replace('%QR%',q.getvalue().decode().strip()).replace('%VERSION%',VERSION).replace('%MB%',f'{os.path.getsize(apk)/1e6:.0f}').replace('%SITE%',SITE)
+    s=open(f'{WEB}/site/index.html',encoding='utf8').read().replace('%TUNE%',json.dumps({'id':n.split()[0],'name':name,'k':k,'b':b,'s':s},ensure_ascii=False)).replace('%NUMS%',json.dumps(nums)).replace('%QR%',q.getvalue().decode().strip()).replace('%VERSION%',VERSION).replace('%MB%',f'{os.path.getsize(apk)/1e6:.0f}').replace('%SITE%',SITE).replace('%APK%',APK_LINK)
     assert not re.search(r'%[A-Z]+%',s); open(f'{out}/index.html','w',encoding='utf8').write(s); shutil.copy(f'{HERE}/version.json',out); open(f'{out}/.nojekyll','w').close(); print('download page',nums)
 if __name__=='__main__':
     if 'web' in sys.argv: make(f'{OUT}/app',False)

@@ -1,0 +1,30 @@
+name: Publish himnobyjc.web.app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html', 'app/**', 'pictures/**', 'version.json', 'firebase.json', '.github/workflows/webapp.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://himnobyjc.web.app/
+      APK_LINK: https://ajcajandab-png.github.io/himno/download/Himno.apk
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the pages only (Firebase's free plan does not accept APK files)
+        run: |
+          mkdir -p public && cp -r app pictures public/ && pip install -q segno
+          sed -i "s#https://ajcajandab-png.github.io/himno/#$SITE_URL#" public/app/shell.js
+          APK=$PWD/download/Himno.apk SITE_OUT=$PWD/public python3 source/build.py site && rm -r public/download
+          test -z "$(find public -name '*.apk' -o -name '*.ipa')"
+          [ "$HAS_KEY" = true ] || echo "::warning::The secret FIREBASE_SERVICE_ACCOUNT is not set yet, so nothing was published."
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: env.HAS_KEY == 'true'
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: himnobyjc
+          channelId: live
