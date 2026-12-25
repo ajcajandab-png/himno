@@ -1,0 +1,7 @@
+source/android/assets
+source/android/build
+source/android/tools
+source/android/key
+__pycache__
+*.ttf
+*.p12

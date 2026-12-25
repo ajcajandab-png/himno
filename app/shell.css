@@ -1,0 +1,18 @@
+/* The installed app: the blue reaches behind the phone's status bar, and nothing hides under the notch or the gesture bar.
+   --st, --sr, --sb and --sl are the covered edges. Browsers give them here, the Android app sets them from shell.js. */
+:root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
+html.app{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+.app body::before{content:"";position:fixed;z-index:9;top:0;left:0;right:0;height:var(--st);background:var(--blue)}
+.app .w{padding-left:max(16px,3vw,var(--sl));padding-right:max(16px,3vw,var(--sr))}
+.app .top .w{padding-top:calc(10px + var(--st))}
+.app nav{top:var(--st)}
+.app main{padding-bottom:var(--sb)}
+.app .rt{background:var(--blue);color:#fff;border-color:transparent;padding-top:var(--st)}
+.app .rf{padding-bottom:var(--sb)}
+.app .pb{padding-bottom:calc(8px + var(--sb));padding-left:max(8px,var(--sl));padding-right:max(8px,var(--sr))}
+.app #toast{bottom:calc(80px + var(--sb))}
+.app button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.news{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;padding:12px 16px;border-radius:10px;background:var(--tint);font-weight:600}
+.news span{flex:1 1 200px}
+#shell{margin-top:28px;border-top:1.5px solid var(--line);padding-top:6px}
+#shell p{color:var(--soft);font-size:15px}

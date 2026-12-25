@@ -1,0 +1,42 @@
+name: Test Himno on Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['download/Himno.apk', 'source/test/**', '.github/workflows/phone-test.yml']
+permissions:
+  contents: write
+jobs:
+  phone:
+    name: Android API ${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 33, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Use Himno on an emulated phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
+          script: bash source/test/phone-test.sh ${{ matrix.api }}
+      - name: Keep the pictures in the branch test-${{ matrix.api }}
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out && cd out && git init -q -b test-${{ matrix.api }} && git add -A
+          git -c user.name=himno-test -c user.email=himno-test@users.noreply.github.com commit -qm "Himno on Android API ${{ matrix.api }}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-${{ matrix.api }}

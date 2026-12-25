@@ -1,0 +1,24 @@
+{
+  "name": "Himno - SDA Hymnals",
+  "short_name": "Himno",
+  "description": "A free hymnal with words, real piano and church slides. Compiled by JC. Independent app, not an official Church app.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "background_color": "#1f3fd1",
+  "theme_color": "#1f3fd1",
+  "categories": ["music", "books", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "../pictures/board.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Enter a hymn number"},
+    {"src": "../pictures/reader.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Words and piano"},
+    {"src": "../pictures/slide.jpg", "sizes": "1600x900", "type": "image/jpeg", "form_factor": "wide", "label": "Slides for church"}
+  ]
+}

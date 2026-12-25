@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Himno - SDA Hymnals</title>
+<meta name="description" content="A free hymnal with words, real piano and church slides. Compiled by JC.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3fd1">
+<link rel="stylesheet" href="fonts/font.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Himno">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#131a3a;--soft:#545c7d;--line:#d9def0;--tint:#eef2ff;--blue:#1f3fd1;--link:#1f3fd1;--coral:#ff5c4d}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1230;--ink:#eef1ff;--soft:#aeb7dc;--line:#2b3566;--tint:#18214a;--blue:#2a49d6;--link:#a9baff;--coral:#ff5c4d}}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.08;font-weight:800;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 14px;border-radius:8px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+.main{background:var(--blue);color:#fff;font-weight:600}.plain{background:var(--tint);font-weight:600}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+[hidden]{display:none!important}
+.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.board,.band,.rh,#proj{position:relative;overflow:hidden}.board .w,.band .w,.rh .w{position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff}.top .w{display:flex;align-items:center;gap:12px;padding-block:10px}
+.top b{font-size:25px;line-height:1.1;font-weight:800;flex:1}.top small{display:block;margin-top:2px;font-size:14px;line-height:1.2;font-weight:600;color:#dfe5ff}.top select{width:auto;background:#fff;color:#131a3a;border:0;min-height:44px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav button{border-radius:0;padding:12px 4px;line-height:1.15;font-weight:600;color:var(--soft);border-bottom:4px solid transparent}
+nav button[aria-current=true]{color:var(--link);border-color:var(--coral)}
+@media (max-width:359px){nav button{padding:12px 2px;font-size:.88rem}}
+.board{background:var(--blue);color:#fff}
+.board .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center;padding-block:24px 32px}
+.board h1{font-size:clamp(26px,4vw,38px)}
+.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:18px;background:#142c9b;border-radius:10px;max-width:372px}
+.ed button{padding:0 8px;font-weight:600;line-height:1.1;color:#fff;border-radius:7px}.ed button[aria-pressed=true]{background:#fff;color:#131a3a}
+.digits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block:18px 14px;padding:8px 8px 12px;background:#142c9b;border-radius:10px;width:clamp(204px,33vw,372px)}
+.digits span{display:grid;place-items:center;aspect-ratio:3/4;width:100%;background:#fff;color:#131a3a;border-radius:4px;font-size:clamp(54px,8.6vw,102px);font-weight:800;line-height:1;box-shadow:inset 0 -6px 0 #d5dcf5}
+.digits span:empty{background:#1c38b4;box-shadow:none}
+#dt{min-height:3em;font-size:20px;font-weight:600}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pad button{min-height:60px;font-size:26px;font-weight:600;background:rgb(255 255 255/.15);color:#fff}
+.pad button:active{background:#fff;color:#131a3a}
+.pad .go{grid-column:1/-1;background:var(--coral);color:#1b0502;font-size:20px;font-weight:800}
+.pad .sm{font-size:16px}
+@media(max-width:620px){.board .w{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:12px 16px}.ed{max-width:none;margin-bottom:12px}.digits{margin-block:10px}#dt{min-height:1.5em;margin-bottom:6px}.pad button{min-height:50px}}
+</style>
+<header class="top"><div class="w"><b>Himno<small>SDA Hymnals, compiled by JC</small></b><select id="lang" aria-label="Language"><option value="en">English</option><option value="tl">Tagalog</option><option value="ceb">Cebuano</option></select></div></header>
+<nav><div class="w" id="tabs"></div></nav>
+<main>
+<section id="p-hymns">
+<div class="board" id="board"><div class="w">
+<div><div class="ed" id="ed" role="group"><button data-ed="us" data-i="us"></button><button data-ed="ph" data-i="phe"></button></div><h1 data-i="dial"></h1><div class="digits" id="digits" aria-hidden="true"><span></span><span></span><span></span></div><p id="dt" aria-live="polite"></p></div>
+<div class="pad" id="pad"></div>
+</div></div>
+<style>
+.find{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto auto;gap:10px;padding-block:22px 8px}
+@media(max-width:760px){.find{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.find input[type=search],.find select{grid-column:1/-1}}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:22px;min-height:22px;height:22px;accent-color:#1f3fd1;flex:none}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.row{flex:1;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:baseline;text-align:start;padding:11px 4px;border-radius:0}
+.row:hover{background:var(--tint)}
+.row b{font-size:22px;font-weight:800;color:var(--link);font-variant-numeric:tabular-nums}
+.row small{display:block;color:var(--soft);font-size:15px}
+.ic{flex:none;width:44px;padding:0;font-size:22px;display:grid;place-items:center}.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ic[aria-pressed=true] svg{fill:var(--coral);stroke:var(--coral)}
+.note{color:var(--soft);font-size:15px;max-width:66ch}
+.note a{color:var(--link)}#rver:empty{display:none}
+.empty{padding:36px 0;font-size:19px;max-width:44ch}
+.pg{padding-block:22px 60px}.pg h3{font-size:24px;line-height:1.1;margin-top:36px}
+.band{background:var(--blue);color:#fff}.band .w{padding-block:26px 46px}.band h2{font-size:clamp(30px,5vw,40px);width:fit-content}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px}
+</style>
+<div class="w"><div class="find"><input id="q" type="search" autocomplete="off"><select id="cat"></select><label class="chk"><input type="checkbox" id="full"><span data-i="only"></span></label><label class="chk"><input type="checkbox" id="tuned"><span data-i="tuned"></span></label></div>
+<p class="note" id="count" role="status"></p><ul class="list" id="l-hymns"></ul>
+<p class="bar"><button class="plain" id="more" data-i="more"></button></p>
+<p class="note" style="padding-top:20px" data-i="about"></p><p class="note" style="padding-block:8px 60px" id="credit"></p></div>
+</section>
+<section id="p-fav" hidden><div class="band"><div class="w"><h2 data-i="fav"></h2></div></div><div class="w pg"><ul class="list" id="l-fav"></ul><h3 data-i="recent"></h3><ul class="list" id="l-rec"></ul></div></section>
+<section id="p-set" hidden><div class="band"><div class="w"><h2 data-i="set"></h2></div></div><div class="w pg"><p class="note" data-i="setHelp"></p>
+<form class="bar" id="addset"><input id="setn" inputmode="numeric" maxlength="3" autocomplete="off" style="width:9em"><button class="main" data-i="add"></button></form><p id="setmsg" role="status" class="note"></p>
+<ul class="list" id="l-set"></ul><p class="bar" id="setbar"><button class="main" id="startset" data-i="start"></button><button class="plain" id="clearset" data-i="clear"></button></p></div></section>
+<section id="p-own" hidden><div class="band"><div class="w"><h2 data-i="own"></h2></div></div><div class="w pg"><p class="note" data-i="ownHelp"></p>
+<style>#ownf{display:grid;gap:12px;margin-block:18px 30px;max-width:680px}#ownf label:not(.chk){font-weight:600}#ownf label input:not([type=checkbox]),#ownf textarea,#ownf label select{margin-top:4px;font-weight:400}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}</style>
+<form id="ownf"><label><span data-i="title"></span><input id="ot" required maxlength="90"></label>
+<div class="two"><label><span data-i="num"></span><input id="on" inputmode="numeric" maxlength="3"></label><label><span data-i="lng"></span><select id="ol"><option>English</option><option>Tagalog</option><option>Cebuano</option><option>Ilonggo</option><option>Ilocano</option></select></label></div>
+<label><span data-i="words"></span><textarea id="ow" rows="9" required></textarea></label>
+<label class="chk"><input type="checkbox" id="op" required><span data-i="perm"></span></label>
+<div class="bar" style="margin:0"><button class="main" data-i="save"></button><button type="button" class="plain" id="ocancel" data-i="cancel" hidden></button></div><p id="omsg" role="status"></p></form>
+<ul class="list" id="l-own"></ul><p class="note" id="where" style="margin-top:20px"></p></div></section>
+</main>
+<style>
+#reader,#proj{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column}
+.rt{border-bottom:1.5px solid var(--line)}.rt .w{display:flex;align-items:center;gap:2px;padding-block:6px}.rt .sp{flex:1}
+.rt .aa{font-weight:800;padding:0 8px}
+.rb{flex:1;overflow-y:auto;overscroll-behavior:contain}.rb .w{max-width:780px}.words{padding-block:20px 50px}
+.rh{background:var(--blue);color:#fff}.rh .w{padding-block:16px 8px}
+.rt2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.rt2 b{background:#fff;color:#131a3a;font-size:32px;line-height:1;font-weight:800;padding:15px 12px 17px;border-radius:4px;box-shadow:inset 0 -4px 0 #d5dcf5;font-variant-numeric:tabular-nums}
+.rh h2{font-size:clamp(24px,5vw,36px)}.rh p{color:#dfe5ff;font-size:16px}
+.stage{height:96px;display:flex;align-items:center;margin-top:4px}.stage.bare{height:38px}
+.stage button{background:var(--coral);color:#1b0502;font-weight:800;display:flex;align-items:center;gap:8px;padding:0 16px 0 12px}.stage svg{width:20px;height:20px;fill:currentColor}
+#ly{font-size:var(--fs,21px);line-height:1.5}
+#ly>div{display:grid;grid-template-columns:1.6em minmax(0,1fr);margin-bottom:1.15em}
+#ly p{white-space:pre-line;grid-column:2}#ly b{color:var(--link)}
+#ly .ref{background:var(--tint);padding:.7em 0;border-radius:8px}#ly .ref small{display:block;font-weight:600;color:var(--link);font-size:.75em}
+.rf{border-top:1.5px solid var(--line)}.rf .w{display:flex;gap:8px;padding-block:8px;justify-content:space-between}.rf button{font-weight:600}
+#proj{position:fixed;background:#0a1a6b;color:#fff;user-select:none}#pt,.pb{position:relative}
+#pt{flex:1;display:grid;place-items:center;overflow:hidden;padding:2vh 5vw;text-align:center;font-weight:600;line-height:1.28}#pt span span{display:block}#pt .one span{white-space:nowrap}#pt .many span{text-wrap:balance}#pt.ti span span:first-child{font-size:.6em;opacity:.85}
+#ph{display:none;position:absolute;inset:0;background:#050a26}#ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}#ph .on{opacity:1}
+#ph::after{content:"";position:absolute;inset:0;background:#050a26;opacity:var(--dim,.6);transition:opacity 1s}
+.pic #ph{display:block}.pic .strings{display:none}.pic #pt{text-shadow:0 0 .12em #050a26,0 .04em .3em #050a26,0 0 1em #050a26}
+.pb{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:8px 16px;background:#081451;transition:opacity .4s}.pic .pb{background:rgb(5 10 38/.72)}
+#pc{flex:1 1 220px;font-size:16px;line-height:1.25}.pk{display:flex;align-items:center;justify-content:center;gap:8px}
+.pb button{color:#fff;background:#2743c4;font-weight:600}.pb button:disabled{opacity:.4}.pb output{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.pb .go{display:flex;align-items:center;justify-content:center;gap:8px;min-width:118px;background:var(--coral);color:#1b0502;font-weight:800}.pb svg{width:18px;height:18px;fill:currentColor;flex:none}
+.pb .sw{display:flex;align-items:center;gap:8px}.sw::before{content:"";width:30px;height:18px;border-radius:9px;background:radial-gradient(circle at 9px 9px,#fff 6px,transparent 6.500px) #0a1a6b}.sw[aria-pressed=true]::before{background:radial-gradient(circle at 21px 9px,#1b0502 6px,transparent 6.500px) var(--coral)}
+.quiet{cursor:none}.quiet .pb{opacity:0}
+@media(max-height:480px){.pb{padding-block:5px;gap:6px 8px}.pk{gap:6px}.pb button{padding-inline:11px;font-size:15px}#pc{flex:1 1 80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}}@media(max-height:480px) and (max-width:760px){#pc{display:none}}
+@media(max-width:620px){#pc{flex-basis:100%;text-align:center;font-size:15px}.pb{padding-inline:8px}.pk{gap:6px}.pb button{padding-inline:11px}}
+#toast{position:fixed;z-index:30;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-weight:600;max-width:90vw}
+</style>
+<div id="reader" role="dialog" aria-modal="true" aria-labelledby="rtl" hidden>
+<div class="rt"><div class="w"><button class="ic" id="rback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span><button class="aa" id="fm">A−</button><button class="aa" id="fp" style="font-size:22px">A+</button><button class="ic" id="rset"><svg viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h7M18 14v7M14.500 17.500h7"/></svg></button><button class="ic" id="rfav"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div></div>
+<div class="rb" id="rb"><div class="rh" id="rh"><div class="w"><div class="rt2"><b id="rn"></b><div><h2 id="rtl" tabindex="-1"></h2><p id="rc"></p></div></div><div class="stage" id="stage"><button id="rtune"></button></div></div></div>
+<div class="w words"><div class="bar" id="rver" style="margin-top:0"></div><p class="note" id="rnote" style="margin-bottom:16px" hidden></p><div id="ly"></div></div></div>
+<div class="rf"><div class="w"><button class="plain" id="rprev"></button><button class="main" id="rproj" data-i="proj"></button><button class="plain" id="rnext"></button></div></div>
+</div>
+<div id="proj" role="dialog" aria-modal="true" hidden>
+<div id="ph" aria-hidden="true"><img alt=""><img alt=""></div>
+<div id="pt"><span></span></div>
+<div class="pb" id="pb"><span id="pc"></span>
+<div class="pk"><button id="px" data-i="close"></button><button id="pp">‹</button><button class="go" id="pa"></button><button id="pn">›</button></div>
+<div class="pk"><button id="pd">−</button><output id="pv"></output><button id="pu">+</button><button class="sw" id="pm" data-i="piano"></button><button class="sw" id="pf" data-i="pic"></button></div></div></div>
+<div id="toast" role="status" hidden></div>
+<link rel="stylesheet" href="shell.css">
+<script src="i18n.js"></script>
+<script src="tunes.js"></script>
+<script src="photos.js"></script>
+<script src="strings.js"></script>
+<script src="piano.js"></script>
+<script src="app.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>
