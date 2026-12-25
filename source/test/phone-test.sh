@@ -11,7 +11,9 @@ s=open('out/ui.xml',encoding='utf8').read()
 for m in re.finditer(r'<node [^>]*>',s):
     f=lambda k: re.search(' '+k+'="([^"]*)"',m[0])[1]
     if sys.argv[1].lower() in (f('text').strip().lower(),f('content-desc').strip().lower()):
-        x=list(map(int,re.findall(r'\d+',f('bounds')))); print((x[0]+x[2])//2,(x[1]+x[3])//2); break
+        x=list(map(int,re.findall(r'\d+',f('bounds'))))
+        if x[2]-x[0]<8 or x[3]-x[1]<8: continue        # below the visible part of the page
+        print((x[0]+x[2])//2,(x[1]+x[3])//2); break
 PY
 }
 press(){ xy=; for i in 1 2 3 4; do xy=$(where "$1"); [ -n "$xy" ] && break; sleep 2; done; if [ -n "$xy" ]; then adb shell input tap $xy; say "pressed $1 at $xy"; else say "NOT FOUND: $1"; fi; sleep "${2:-2}"; }
