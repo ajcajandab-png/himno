@@ -1,4 +1,4 @@
-# Himno by JC
+# Himno - SDA Hymnal by JC
 
 A free hymnal for phones and computers, with words, real piano and slides for church. No ads, and it works without internet. Menus in English, Tagalog and Cebuano.
 

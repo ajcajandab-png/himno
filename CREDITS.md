@@ -1,6 +1,6 @@
 # Credits
 
-Himno by JC.
+Himno - SDA Hymnal by JC.
 
 ## Words
 

@@ -20,13 +20,13 @@ def plain_colours(s):
 def page(android):
     s=open(PAGE,encoding='utf8').read()
     s=re.sub(r'<meta name="claude:search"[^>]*>\n','<meta name="description" content="A free hymnal with words, real piano and church slides. Compiled by JC.">\n',s,count=1)
-    s=one(s,'<meta name="viewport" content="width=device-width,initial-scale=1">','<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#1f3fd1">')
+    s=one(s,'<meta name="viewport" content="width=device-width,initial-scale=1">','<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#4d1861">')
     s,n=re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^>]*>','<link rel="stylesheet" href="fonts/font.css">',s); assert n==1
     if not android: s=one(s,'<link rel="stylesheet" href="fonts/font.css">','<link rel="stylesheet" href="fonts/font.css">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon.svg" type="image/svg+xml">\n<link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Himno">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">')
     s=plain_colours(s)
     s=one(s,'<script src="i18n.js"></script>','<link rel="stylesheet" href="shell.css">\n<script src="i18n.js"></script>')
     return one(s,'<script src="app.js"></script>','<script src="app.js"></script>\n<script src="shell.js"></script>').replace('<body>','<body>',1)
-LIST=('app.js','i18n.js','piano.js','photos.js','strings.js','tunes.js','hymns.json','ph.json','tunes.json','harmony.json','photos','piano')
+LIST=('app.js','i18n.js','piano.js','photos.js','strings.js','guitar.js','tunes.js','hymns.json','ph.json','tunes.json','harmony.json','photos','piano')
 def make(out,android):
     keep=tempfile.mkdtemp()                                      # the web version is also the source of these files
     for f in LIST: (shutil.copytree if os.path.isdir(f'{FILES}/{f}') else shutil.copy)(f'{FILES}/{f}',f'{keep}/{f}')
@@ -49,7 +49,7 @@ def site():
     out=OUT; apk=os.environ.get('APK',f'{OUT}/download/Himno.apk'); os.makedirs(f'{out}/download',exist_ok=True); os.path.abspath(apk)==os.path.abspath(f'{out}/download/Himno.apk') or shutil.copy(apk,f'{out}/download/Himno.apk')
     H=json.load(open(f'{FILES}/hymns.json')); P=json.load(open(f'{FILES}/ph.json')); T=json.load(open(f'{FILES}/tunes.json')); alone=[r for r in P if not r['s']]
     nums=[len(H),2*len(P),sum(bool(h.get('v')) for h in H)+sum(bool(r.get('v')) for r in alone),len({i for r in T for i in r[0].split()})]
-    n,name,k,b,s=next(r for r in T if '108' in r[0].split()); q=io.BytesIO(); segno.make(SITE,error='m').save(q,kind='svg',xmldecl=False,svgns=True,border=0,scale=1,dark='#131a3a',omitsize=True)
+    n,name,k,b,s=next(r for r in T if '108' in r[0].split()); q=io.BytesIO(); segno.make(SITE,error='m').save(q,kind='svg',xmldecl=False,svgns=True,border=0,scale=1,dark='#2a1233',omitsize=True)
     s=open(f'{WEB}/site/index.html',encoding='utf8').read().replace('%TUNE%',json.dumps({'id':n.split()[0],'name':name,'k':k,'b':b,'s':s},ensure_ascii=False)).replace('%NUMS%',json.dumps(nums)).replace('%QR%',q.getvalue().decode().strip()).replace('%VERSION%',VERSION).replace('%MB%',f'{os.path.getsize(apk)/1e6:.0f}').replace('%SITE%',SITE).replace('%APK%',APK_LINK)
     assert not re.search(r'%[A-Z]+%',s); open(f'{out}/index.html','w',encoding='utf8').write(s); shutil.copy(f'{HERE}/version.json',out); open(f'{out}/.nojekyll','w').close(); print('download page',nums)
 if __name__=='__main__':

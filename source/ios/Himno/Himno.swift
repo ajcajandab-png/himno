@@ -1,4 +1,4 @@
-// Himno by JC, for iPhone and iPad.
+// Himno - SDA Hymnal by JC, for iPhone and iPad.
 // One screen that shows the hymnal pages stored inside the app (the www folder). It needs no internet.
 // The pages ask for things only the iPhone can do through the "HimnoApp" object: see `bridge` below and web/shell.js.
 import AVFoundation
@@ -32,7 +32,7 @@ final class HymnalController: UIViewController, WKNavigationDelegate, WKScriptMe
       window.HimnoApp={ios:true,ready:()=>say('ready',true),full:on=>say('full',on),awake:on=>say('awake',on),share:t=>say('share',t),open:u=>say('open',u)}; }
     """
     private var web: WKWebView!
-    private var cover: UIView?                                          // the blue opening screen, until the hymns are loaded
+    private var cover: UIView?                                          // the opening screen, until the hymns are loaded
     private var full = false
     private var lost = Date.distantPast
 
@@ -42,7 +42,7 @@ final class HymnalController: UIViewController, WKNavigationDelegate, WKScriptMe
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(named: "Blue")
+        view.backgroundColor = UIColor(named: "Stage")
         let c = WKWebViewConfiguration()
         c.setURLSchemeHandler(Pages(), forURLScheme: "himno")
         c.allowsInlineMediaPlayback = true
@@ -67,7 +67,7 @@ final class HymnalController: UIViewController, WKNavigationDelegate, WKScriptMe
     private func start() {
         if cover == nil {
             let v = UIView(frame: view.bounds), i = UIImageView(image: UIImage(named: "Opening"))
-            v.backgroundColor = UIColor(named: "Blue")
+            v.backgroundColor = UIColor(named: "Stage")
             v.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             i.center = CGPoint(x: v.bounds.midX, y: v.bounds.midY)
             i.autoresizingMask = [.flexibleTopMargin, .flexibleBottomMargin, .flexibleLeftMargin, .flexibleRightMargin]

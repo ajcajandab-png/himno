@@ -39,7 +39,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Himno by JC.
+ * Himno - SDA Hymnal by JC.
  * One screen that shows the hymnal pages stored inside the app (assets/www).
  * The pages ask for things only Android can do through the "HimnoApp" object: see Bridge below and web/shell.js.
  */

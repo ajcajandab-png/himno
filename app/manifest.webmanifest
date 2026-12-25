@@ -1,5 +1,5 @@
 {
-  "name": "Himno by JC",
+  "name": "Himno - SDA Hymnal by JC",
   "short_name": "Himno",
   "description": "A free hymnal with words, real piano and church slides. Compiled by JC. Independent app, not an official Church app.",
   "id": "./",
@@ -8,8 +8,8 @@
   "display": "standalone",
   "orientation": "any",
   "lang": "en",
-  "background_color": "#1f3fd1",
-  "theme_color": "#1f3fd1",
+  "background_color": "#4d1861",
+  "theme_color": "#4d1861",
   "categories": ["music", "books", "lifestyle"],
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},

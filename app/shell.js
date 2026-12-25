@@ -1,14 +1,14 @@
 // The installed app around Himno: Android, iPhone and computer. The hymnal itself is in app.js.
 {
-const SITE='https://himnobyjc.web.app/', NEWS='https://ajcajandab-png.github.io/himno/version.json', VERSION='1.0.3';
+const SITE='https://himnobyjc.web.app/', NEWS='https://ajcajandab-png.github.io/himno/version.json', VERSION='1.1.0';
 const A=window.HimnoApp, html=document.documentElement, $=i=>document.getElementById(i);
 html.classList.add('app');
 const WORDS={
-en:{share:'Share Himno',inst:'Install Himno',ios:'Put Himno on your Home Screen',i1:'Open this page in Safari.',i2:'Tap Share {s}. On newer iPhones it is behind the three dots.',i3:'Scroll down and tap “Add to Home Screen”, then Add.',ok:'Close',msg:'Himno by JC. A free hymnal with words, piano and church slides:',copied:'Link copied',
+en:{share:'Share Himno',inst:'Install Himno',ios:'Put Himno on your Home Screen',i1:'Open this page in Safari.',i2:'Tap Share {s}. On newer iPhones it is behind the three dots.',i3:'Scroll down and tap “Add to Home Screen”, then Add.',ok:'Close',msg:'Himno - SDA Hymnal by JC. A free hymnal with words, piano and church slides:',copied:'Link copied',
   save:'Saving Himno for use without internet: {n}%',off:'Ready to use without internet.',upd:'Himno {n} is ready.',updw:'A newer Himno is ready.',get:'Download',now:'Update now',ver:'Version {n}'},
-tl:{share:'Ibahagi ang Himno',inst:'I-install ang Himno',ios:'Ilagay ang Himno sa Home Screen mo',i1:'Buksan ang page na ito sa Safari.',i2:'Pindutin ang Share {s}. Sa mas bagong iPhone, nasa loob ito ng tatlong tuldok.',i3:'Mag-scroll pababa at pindutin ang “Add to Home Screen”, saka Add.',ok:'Isara',msg:'Himno by JC. Libreng himnaryo na may mga titik, piano at slide para sa simbahan:',copied:'Nakopya ang link',
+tl:{share:'Ibahagi ang Himno',inst:'I-install ang Himno',ios:'Ilagay ang Himno sa Home Screen mo',i1:'Buksan ang page na ito sa Safari.',i2:'Pindutin ang Share {s}. Sa mas bagong iPhone, nasa loob ito ng tatlong tuldok.',i3:'Mag-scroll pababa at pindutin ang “Add to Home Screen”, saka Add.',ok:'Isara',msg:'Himno - SDA Hymnal by JC. Libreng himnaryo na may mga titik, piano at slide para sa simbahan:',copied:'Nakopya ang link',
   save:'Sine-save ang Himno para magamit kahit walang internet: {n}%',off:'Magagamit na kahit walang internet.',upd:'Handa na ang Himno {n}.',updw:'May mas bagong Himno.',get:'I-download',now:'I-update ngayon',ver:'Bersyon {n}'},
-ceb:{share:'Ipaambit ang Himno',inst:'I-install ang Himno',ios:'Ibutang ang Himno sa imong Home Screen',i1:'Ablihi kining page sa Safari.',i2:'Pinduta ang Share {s}. Sa mas bag-ong iPhone, naa kini sulod sa tulo ka tuldok.',i3:'I-scroll paubos ug pinduta ang “Add to Home Screen”, dayon Add.',ok:'Isira',msg:'Himno by JC. Libre nga himnaryo nga adunay mga pulong, piano ug slide para sa simbahan:',copied:'Nakopya ang link',
+ceb:{share:'Ipaambit ang Himno',inst:'I-install ang Himno',ios:'Ibutang ang Himno sa imong Home Screen',i1:'Ablihi kining page sa Safari.',i2:'Pinduta ang Share {s}. Sa mas bag-ong iPhone, naa kini sulod sa tulo ka tuldok.',i3:'I-scroll paubos ug pinduta ang “Add to Home Screen”, dayon Add.',ok:'Isira',msg:'Himno - SDA Hymnal by JC. Libre nga himnaryo nga adunay mga pulong, piano ug slide para sa simbahan:',copied:'Nakopya ang link',
   save:'Gina-save ang Himno aron magamit bisan walay internet: {n}%',off:'Magamit na bisan walay internet.',upd:'Andam na ang Himno {n}.',updw:'Adunay mas bag-ong Himno.',get:'I-download',now:'I-update karon',ver:'Bersyon {n}'}};
 const tx=(k,n)=>(WORDS[html.lang]||WORDS.en)[k].replace('{n}',n);
 
@@ -58,7 +58,7 @@ new MutationObserver(words).observe(html,{attributes:true,attributeFilter:['lang
 $('sshare').onclick=async()=>{
   const text=tx('msg');
   if(A){A.share(text+' '+SITE);return}
-  if(navigator.share){try{await navigator.share({title:'Himno by JC',text,url:SITE})}catch{}return}
+  if(navigator.share){try{await navigator.share({title:'Himno - SDA Hymnal by JC',text,url:SITE})}catch{}return}
   try{await navigator.clipboard.writeText(text+' '+SITE);$('sshare').textContent=tx('copied');setTimeout(words,1800)}catch{}
 };
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('sinst').hidden=false});

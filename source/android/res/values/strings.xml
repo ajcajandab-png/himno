@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Himno by JC</string>
+    <string name="app_name">Himno - SDA Hymnal by JC</string>
     <string name="short_name">Himno</string>
     <string name="share">Share Himno</string>
     <string name="old_title">One update is needed</string>

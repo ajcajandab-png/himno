@@ -115,7 +115,9 @@ const home=new Strings($('board'),(w,h)=>{
 });
 const bands=Object.fromEntries(['fav','set','own'].map(k=>{const b=$('p-'+k).querySelector('.band');return[k,new Strings(b,(w,h)=>{const r=box(b,b.querySelector('h2')).r;return{gap:Math.max(11,h/7),sets:[(i,x)=>mix(h-30+i*5,h/2+(i-2)*h/5.4,ease(r*.5,w*1.05,x))]}})]}));
 const reader=new Strings($('rh'),(w,h)=>{const s=box($('rh'),$('stage')),b=box($('rh'),$('rtune')),gap=clamp(5.5,s.h/7.8,13),cy=s.t+s.h/2;return{gap,x0:b.r+gap*2.2,x1:w+gap,sets:[(i,x)=>cy+(i-2)*gap+Math.sin(x/w*4+1)*gap*.25]}});
-const wall=new Strings($('proj'),(w,h)=>({gap:h/12,alpha:.13,sets:[(i,x)=>mix(h-120+i*9,h*.4+i*h*.125,ease(w*.02,w*1.15,x))]}));
+const wall=new Strings($('proj'),(w,h)=>({gap:h/12,alpha:.13,sets:[(i,x)=>mix(h-120+i*9,h*.4+i*h*.125,ease(w*.02,w*1.15,x))]}),false);      // silent: a tap there turns the slide
+const harp=new Harp($('harp')), snd=()=>$('snd').setAttribute('aria-pressed',Guitar.on);
+$('snd').onclick=()=>{Guitar.set(!Guitar.on);snd();if(Guitar.on)[0,2,4,7].forEach((i,k)=>setTimeout(()=>harp.pluck(i),k*90))};snd();
 
 // ---- Hymn board
 function board(){

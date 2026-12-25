@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="blue">#FF1F3FD1</color>
+    <color name="stage">#FF4D1861</color>
     <color name="page">#FFFFFFFF</color>
 </resources>

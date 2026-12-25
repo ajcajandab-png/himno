@@ -13,19 +13,22 @@ function readTune(u){
   }
   a.beats=t; a.end=x; return u.list=a;
 }
+const FIVE=[9,7,4,2,0];
 const CALM=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(a,x,b)=>Math.max(a,Math.min(b,x)), mix=(a,b,t)=>a+(b-a)*t;
 const ease=(a,b,x)=>{x=clamp(0,(x-a)/(b-a),1);return x*x*(3-2*x)};
 
 class Strings{
   // plan(width,height) gives {gap, x0, x1, alpha, sets}: each set is a function (string 0-4, x) => y at rest.
-  constructor(host,plan){
-    Object.assign(this,{host,plan,str:[],w:0,h:0,t0:0,acc:0,on:false,seen:true,last:null,tune:null,clock:null,born:-1e9,hit:-1});
+  // Lines from top to bottom are La So Mi Re Do. With `sound` they play when touched, in the key of the hymn on show.
+  constructor(host,plan,sound=true){
+    Object.assign(this,{host,plan,sound,down:false,str:[],w:0,h:0,t0:0,acc:0,on:false,seen:true,last:null,tune:null,clock:null,born:-1e9,hit:-1});
     const c=this.c=document.createElement('canvas');c.className='strings';c.setAttribute('aria-hidden','true');host.prepend(c);this.g=c.getContext('2d');
     this.size=new ResizeObserver(()=>this.fit());this.size.observe(host);
     this.view=new IntersectionObserver(e=>{this.seen=e.at(-1).isIntersecting;if(this.seen)this.wake()});this.view.observe(host);
     const at=e=>{const r=host.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-    host.addEventListener('pointerdown',e=>{this.last=at(e);this.tap(...this.last)});
+    host.addEventListener('pointerdown',e=>{this.last=at(e);this.down=!e.target.closest('button,a,input,select');this.tap(...this.last,this.down)});
+    for(const k of['pointerup','pointercancel'])host.addEventListener(k,()=>this.down=false);      // cancelled = the page is scrolling, so stay quiet
     host.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')this.move(...at(e))});
     host.addEventListener('touchmove',e=>this.move(...at(e.touches[0])),{passive:true});
     for(const k of['pointerleave','touchend','touchcancel'])host.addEventListener(k,()=>{this.last=null;this.str.forEach(s=>s.held=0);this.wake()});
@@ -45,8 +48,14 @@ class Strings{
     for(let j=1;j<this.n;j++){const k=a*Math.exp(-Math.abs(j-f)/R);if(hold||Math.abs(k)>Math.abs(s.u[j])){s.u[j]=k;s.v[j]=0}}
     this.wake();
   }
+  play(s,x,v){
+    if(!this.sound)return;const i=this.str.indexOf(s)%5,k=this.tune?.k??48;
+    Guitar.pluck((k%12<8?48:36)+k%12+FIVE[i],v,x/this.w-.5);
+  }
   move(x,y){
-    const l=this.last;this.last=[x,y];if(!l||CALM.matches||!this.p)return;
+    const l=this.last;this.last=[x,y];if(!l||!this.p)return;
+    if(this.down)for(const s of this.str)if((l[1]-this.y(s,l[0]))*(y-this.y(s,x))<0)this.play(s,x,.6);
+    if(CALM.matches)return;
     const max=clamp(11,this.p.gap*.95,20);
     for(const s of this.str){
       const a=l[1]-this.y(s,l[0]),b=y-this.y(s,x);
@@ -57,8 +66,10 @@ class Strings{
       else this.bend(s,x,b,true);
     }
   }
-  tap(x,y){
-    if(CALM.matches||!this.p)return;const g=this.p.gap;
+  tap(x,y,play){
+    if(!this.p)return;const g=this.p.gap;
+    if(play){let best=null,q=Math.max(g*.8,16);for(const s of this.str){const a=Math.abs(this.y(s,x)-y);if(a<q){q=a;best=s}}if(best)this.play(best,x,.7)}
+    if(CALM.matches)return;
     for(const s of this.str){const q=this.y(s,x)-y,a=(q<0?-1:1)*18*Math.exp(-Math.abs(q)/Math.max(g*2.4,44));if(Math.abs(a)>.8)this.bend(s,x,a)}
   }
   strum(from=.16){
@@ -83,14 +94,14 @@ class Strings{
   }
   draw(now){
     const{g,w,h,d,p,n}=this;if(!p)return;
-    g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.lineCap=g.lineJoin='round';g.strokeStyle='#fff';
-    for(const s of this.str){
+    g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.lineCap=g.lineJoin='round';
+    this.str.forEach((s,i)=>{g.strokeStyle=this.sound?colourOf(FIVE[i%5]):'#fff';
       const X=j=>j/n*w,Y=j=>s.r[j]+s.u[j];
       g.beginPath();g.moveTo(0,Y(0));for(let j=1;j<n;j++)g.quadraticCurveTo(X(j),Y(j),(X(j)+X(j+1))/2,(Y(j)+Y(j+1))/2);g.lineTo(w,Y(n));
-      const e=Math.min(1,s.e/12),a=p.alpha||.36;
+      const e=Math.min(1,s.e/12),a=p.alpha||.6;
       if(e>.04){g.globalAlpha=e*.16;g.lineWidth=6;g.stroke()}
-      g.globalAlpha=a+(1-a)*e*.75;g.lineWidth=1.5;g.stroke();
-    }
+      g.globalAlpha=a+(1-a)*e*.75;g.lineWidth=1.5+(this.sound?e:0);g.stroke();
+    });
     g.globalAlpha=1;if(this.tune&&p.x1>p.x0)this.notes(now);
   }
   notes(now){
@@ -106,7 +117,7 @@ class Strings{
       let al=clamp(0,(p.x1-x)/(G*2.4),1);if(i<cur)al*=clamp(0,.6*(1-(p.x0-x)/(unit*2.4)),1);
       const age=(now-this.born-i*45)/300,q=age>=1?1:clamp(0,age,1),k=1-(1-q)**3;al*=k;if(al<.02)continue;
       const pos=(8-o.st)/2,a=clamp(0,Math.floor(pos),3),ya=this.y(S[a],x,1),yb=this.y(S[a+1],x,1),y=ya+(yb-ya)*(pos-a)-(1-k)*G*2.2,on=i===cur&&beat<o.t+o.d;
-      g.globalAlpha=al;g.fillStyle=g.strokeStyle=on?'#ff7a6d':'#fff';
+      g.globalAlpha=al;g.fillStyle=g.strokeStyle=on?colourOf(o.midi-this.tune.k):'#fff';
       if(on){g.globalAlpha=al*.28;g.beginPath();g.arc(x,y,G*1.35,0,7);g.fill();g.globalAlpha=al}
       g.lineWidth=1.5;                                     // short extra lines above or below the staff
       for(let s=-2;s>=o.st;s-=2){const r=y+(o.st-s)/2*(yb-ya);g.beginPath();g.moveTo(x-G,r);g.lineTo(x+G,r);g.stroke()}
