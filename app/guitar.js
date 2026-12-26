@@ -1,5 +1,5 @@
-// The guitar. Every plucked note is worked out on the phone (a string model after Karplus and Strong), so there is nothing
-// to download. Guitar.pluck plays one note, and Harp draws the eight strings from Do to Do that you can touch and strum.
+// The sound of the music lines when you touch them: a plucked string, worked out on the phone (a string model after
+// Karplus and Strong), so there is nothing to download. SOLFA also gives every note of the scale its color.
 const SOLFA=[['Do',0,'#ff7373'],['Re',2,'#ffa24d'],['Mi',4,'#ffdc52'],['Fa',5,'#86e07f'],['So',7,'#48dccb'],['La',9,'#86bfff'],['Ti',11,'#cba6ff'],['Do',12,'#ff93bd']];
 const colourOf=s=>{s=((s%12)+12)%12;return(SOLFA.find(n=>n[1]===s)||SOLFA.findLast(n=>n[1]<s))[2]};
 
@@ -51,55 +51,3 @@ const Guitar={
   }
 };
 for(const e of['pointerdown','pointerup','touchend','keydown'])addEventListener(e,()=>{if(Guitar.wait||(e==='pointerdown'&&!Piano.ac))Guitar.wake()},{passive:true});
-
-class Harp{
-  constructor(host,root=48){
-    Object.assign(this,{host,root,s:SOLFA.map(()=>({a:0,t:0,dir:1,at:.5})),on:false,seen:true,hands:new Map()});
-    this.c=document.createElement('canvas');this.c.setAttribute('aria-hidden','true');host.prepend(this.c);this.g=this.c.getContext('2d');
-    this.keys=SOLFA.map(([n,,col],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.style.color=col;b.onclick=e=>{if(!e.detail)this.pluck(i)};host.append(b);return b});
-    new ResizeObserver(()=>this.fit()).observe(host);
-    new IntersectionObserver(e=>{this.seen=e.at(-1).isIntersecting;if(this.seen)this.go()}).observe(host);
-    const at=e=>{const r=this.c.getBoundingClientRect();return[e.clientX-r.left,(e.clientY-r.top)/r.height]};
-    host.addEventListener('pointerdown',e=>{const[x,y]=at(e),i=clamp(0,Math.floor(x/this.w*8),7);this.hands.set(e.pointerId,[x,e.timeStamp]);this.pluck(i,.75,y)});
-    host.addEventListener('pointermove',e=>{
-      const l=this.hands.get(e.pointerId);if(!l)return;const[x,y]=at(e);if(x===l[0])return;
-      const v=clamp(.45,.45+Math.abs(x-l[0])/Math.max(4,e.timeStamp-l[1])*.28,1),d=Math.sign(x-l[0]),hit=[];
-      for(let i=0;i<8;i++){const q=this.x(i);if((q-l[0])*(q-x)<0||q===x)hit.push(i)}
-      (d<0?hit.reverse():hit).forEach((i,k)=>k?setTimeout(()=>this.pluck(i,v,y,d),k*14):this.pluck(i,v,y,d));this.hands.set(e.pointerId,[x,e.timeStamp]);
-    });
-    for(const k of['pointerup','pointercancel','pointerleave'])host.addEventListener(k,e=>this.hands.delete(e.pointerId));
-  }
-  x(i){return(i+.5)*this.w/8}
-  pluck(i,v=.7,y=.5,dir=1){
-    Guitar.pluck(this.root+SOLFA[i][1],v,(i-3.5)/8);
-    this.s[i]={a:CALM.matches?0:5+v*6,t:performance.now(),dir,at:clamp(.2,y,.8)};const b=this.keys[i];b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');this.go();
-  }
-  fit(){const w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2);Object.assign(this,{w,h,d,bridge:Math.round(clamp(42,h*.2,58))});this.c.width=w*d;this.c.height=h*d;this.wood=null;this.draw(performance.now())}
-  go(){if(this.on||!this.w)return;this.on=true;requestAnimationFrame(t=>this.frame(t))}
-  frame(t){const live=this.draw(t);if(live&&this.seen)requestAnimationFrame(t=>this.frame(t));else this.on=false}
-  // The guitar behind the strings: dark wood with its grain, the round sound hole and the ring of inlay around it.
-  body(){
-    const{w,h,d}=this,c=document.createElement('canvas');c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
-    const base=g.createLinearGradient(0,0,w,0);[[0,'#5b2a16'],[.5,'#93502a'],[1,'#54250f']].forEach(s=>base.addColorStop(...s));g.fillStyle=base;g.fillRect(0,0,w,h);
-    let s=5;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
-    for(let y=-6;y<h+6;y+=2+rnd()*5){g.globalAlpha=.05+rnd()*.13;g.strokeStyle=rnd()<.6?'#2b0f05':'#d58a4f';g.lineWidth=.6+rnd()*1.5;const a=rnd()*7,k=2+rnd()*3;g.beginPath();for(let x=0;x<=w;x+=w/24)g.lineTo(x,y+Math.sin(x/w*k+a)*4);g.stroke()}
-    g.globalAlpha=1;const X=w/2,B=this.bridge,Y=(h-B)/2,R=Math.min((h-B)*.38,w*.3);
-    for(const[r,l,col]of[[1.27,2,'#2a0f08'],[1.2,h*.035,'#f3c987'],[1.2,h*.018,'#6d1f4d'],[1.12,2,'#2a0f08'],[1.06,1.5,'#f3c987']]){g.beginPath();g.arc(X,Y,R*r,0,7);g.strokeStyle=col;g.lineWidth=l;g.stroke()}
-    const hole=g.createRadialGradient(X,Y-R*.2,R*.1,X,Y,R);hole.addColorStop(0,'#2a0d22');hole.addColorStop(1,'#0c0309');g.fillStyle=hole;g.beginPath();g.arc(X,Y,R,0,7);g.fill();
-    const sh=g.createLinearGradient(0,0,0,h);sh.addColorStop(0,'rgb(20 4 14/.5)');sh.addColorStop(.18,'rgb(20 4 14/0)');sh.addColorStop(1,'rgb(20 4 14/0)');g.fillStyle=sh;g.fillRect(0,0,w,h);
-    const br=g.createLinearGradient(0,h-B,0,h);br.addColorStop(0,'#3a1512');br.addColorStop(1,'#1f0a10');g.shadowColor='#14040c';g.shadowBlur=14;g.fillStyle=br;g.fillRect(-20,h-B,w+40,B+20);g.shadowBlur=0;   // the bridge, with its bone saddle
-    g.fillStyle='#f4e6cb';g.fillRect(0,h-B,w,4);g.fillStyle='#b99d72';g.fillRect(0,h-B+4,w,1.5);
-    return c;
-  }
-  draw(now){
-    const{g,w,h,d}=this;if(!w)return false;this.wood??=this.body();g.setTransform(1,0,0,1,0,0);g.drawImage(this.wood,0,0);g.setTransform(d,0,0,d,0,0);let live=false;
-    this.s.forEach((s,i)=>{
-      const x=this.x(i),t=(now-s.t)/1000,e=s.a*Math.exp(-t*(1.5+i*.12)),move=e>.15,col=SOLFA[i][2],thick=3.4-i*.25,end=h-this.bridge+2;if(move)live=true;
-      const u=q=>move?s.dir*e*(Math.sin(Math.PI*q)*Math.cos(t*(62+i*7))+.4*Math.sin(2*Math.PI*q)*Math.cos(t*(124+i*14))*Math.exp(-t*3)):0;
-      if(move){g.globalAlpha=Math.min(.34,e/14);g.fillStyle=col;g.beginPath();for(let k=0;k<=20;k++)g.lineTo(x-e*Math.sin(Math.PI*k/20),k/20*end);for(let k=20;k>=0;k--)g.lineTo(x+e*Math.sin(Math.PI*k/20),k/20*end);g.fill()}
-      const line=(o,c,l,a)=>{g.globalAlpha=a;g.strokeStyle=c;g.lineWidth=l;g.beginPath();for(let k=0;k<=28;k++)g.lineTo(x+o+u(k/28),k/28*end);g.stroke()};
-      line(3,'#14040c',thick+1,.4);line(0,col,thick,1);line(-thick*.18,'#fff',thick*.32,.6);
-    });
-    g.globalAlpha=1;return live;
-  }
-}

@@ -28,7 +28,7 @@ h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;font-weight:800;text-wrap:ba
 h3{font-size:21px;line-height:1.2;font-weight:800}
 a{color:var(--link)}
 .w{max-width:1120px;margin:auto;padding-inline:max(20px,4vw)}
-:focus-visible{outline:3px solid var(--mark);outline-offset:3px}:is(.hero,.harpbox) :focus-visible{outline-color:var(--gold)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}:is(.hero) :focus-visible{outline-color:var(--gold)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 24px;border:0;border-radius:10px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;touch-action:manipulation}
 .strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
@@ -51,13 +51,6 @@ h1 small{display:block;text-wrap:balance;margin:.55em 0 0 .16em;font-size:clamp(
 .phone img{display:block;width:100%;height:auto;aspect-ratio:390/660;object-fit:cover;object-position:top;border-radius:31px 31px 0 0}
 @media(max-width:820px){.in{grid-template-columns:minmax(0,1fr);gap:0}.say{padding-bottom:150px}.phone{width:min(82%,320px)}.phone img{aspect-ratio:390/560}}
 
-.harpbox{background:#2b0d3d;color:#fff}.harpbox .w{padding-block:26px 22px}.harpbox h2{font-size:clamp(24px,3.4vw,34px)}.harpbox p{margin-top:6px;color:#f3dcf7}
-.harp{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));height:clamp(220px,30vw,340px);overflow:hidden;background:#5b2a16;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
-.harp canvas{position:absolute;inset:0;width:100%;height:100%}
-.harp button{position:relative;display:flex;align-items:flex-end;justify-content:center;height:100%;padding:0 0 9px;border:0;background:none;font:inherit;font-size:clamp(19px,2.6vw,30px);font-weight:800;line-height:1.2;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.harp button:focus-visible{outline-offset:-4px}
-.harp .hit{animation:hit .45s ease-out}@keyframes hit{0%{translate:0 -9px}100%{translate:0 0}}
-@media (prefers-reduced-motion:reduce){.harp .hit{animation:none}}
 
 section{padding-block:clamp(52px,8vw,96px)}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,56px);margin-top:34px}
@@ -99,7 +92,6 @@ footer{border-top:1.5px solid var(--line);padding-block:28px 48px;color:var(--so
 <div class="phone"><img src="pictures/board.jpg" width="390" height="660" alt="Himno on a phone: the number board shows hymn 108, Amazing Grace"></div>
 </div></div></header>
 <main>
-<div class="harpbox"><div class="w"><h2 data-t="h8"></h2><p data-t="h8p"></p></div><div class="harp" id="harp"></div></div>
 <section><div class="w"><h2 data-t="how"></h2><div class="how">
 <div><h3>Android</h3><ol><li data-t="a1"></li><li data-t="a2"></li><li data-t="a3"></li></ol></div>
 <div><h3>iPhone, iPad</h3><ol><li data-t="i1"></li><li data-t="i2"></li><li data-t="i3"></li></ol></div>
@@ -116,7 +108,7 @@ footer{border-top:1.5px solid var(--line);padding-block:28px 48px;color:var(--so
 <script>
 const SITE='https://himnobyjc.web.app/', TUNE={"id": "108", "name": "New Britain", "k": 67, "b": 100, "s": "5, 1*2 3*.5 1*.5 3*2 2 1*2 6, 5,*2 5, 1*2 3*.5 1*.5 3*2 2 5*5 3 5*1.5 3*.5 5*.5 3*.5 1*2 5, 6,*1.5 1*.5 1*.5 6,*.5 5,*2 5, 1*2 3*.5 1*.5 3*2 2 1*5"}, NUMS=[695, 474, 609, 647], $=i=>document.getElementById(i);
 const TEXT={
-en:{h8:'Touch the strings',h8p:'Do Re Mi Fa So La Ti Do. Tap a string, or slide your finger across them.',fbi:'Opened from Facebook or Messenger? Open this page in Safari first, so you can put Himno on your Home Screen.',iph:'Put Himno on your iPhone',fb:'Opened from Facebook or Messenger? If nothing downloads, tap the three dots at the top and open this page in your browser.',lead:'A free hymnal for your phone, with words, real piano and slides for church. No ads, and it works without internet.',apk:'Download for Android',web:'Open the web version',meta:'Version 1.1.0, 7 MB. For Android 8 or newer.',hear:'Hear the piano',stop:'Stop the piano',load:'Loading the piano: {n}%',
+en:{fbi:'Opened from Facebook or Messenger? Open this page in Safari first, so you can put Himno on your Home Screen.',iph:'Put Himno on your iPhone',fb:'Opened from Facebook or Messenger? If nothing downloads, tap the three dots at the top and open this page in your browser.',lead:'A free hymnal for your phone, with words, real piano and slides for church. No ads, and it works without internet.',apk:'Download for Android',web:'Open the web version',meta:'Version 1.1.1, 7 MB. For Android 8 or newer.',hear:'Hear the piano',stop:'Stop the piano',load:'Loading the piano: {n}%',
  how:'Put it on your phone',a1:'Tap “Download for Android” on this page.',a2:'Open the file you downloaded. If your phone asks, allow your browser to install apps.',a3:'Tap Install. If Play Protect offers to scan Himno, let it scan first.',
  i1:'Open the web version in Safari.',i2:'Tap Share. On newer iPhones it is behind the three dots.',i3:'Scroll down and tap “Add to Home Screen”, then Add.',pc:'Computer',c1:'Open the web version in Chrome or Edge.',c2:'Click the install button in the address bar.',
  sl:'Slides for church',slp:'Connect your phone or laptop to the projector or TV and press Project. The verses change by themselves in time with the piano, with a photo behind every stanza.',
@@ -124,7 +116,7 @@ en:{h8:'Touch the strings',h8p:'Do Re Mi Fa So La Ti Do. Tap a string, or slide 
  fine:'Some hymns are still under copyright. Those show their number and title, and you can add words that your church has permission to use.',
  sh:'Share it at church',shp:'Let people scan this code, or send them the link.',copy:'Copy the link',copied:'Link copied',
  foot:'Compiled by JC. Independent app, not an official app of the Seventh-day Adventist Church. The words and tunes are old enough to be free to use, or come with a free licence. All sources are listed in the app.'},
-tl:{h8:'Kalabitin ang mga kuwerdas',h8p:'Do Re Mi Fa So La Ti Do. Pindutin ang isang kuwerdas, o padaanin ang daliri mo sa lahat.',fbi:'Binuksan mula sa Facebook o Messenger? Buksan muna ang page na ito sa Safari para mailagay ang Himno sa Home Screen mo.',iph:'Ilagay ang Himno sa iPhone mo',fb:'Binuksan mula sa Facebook o Messenger? Kung walang nada-download, pindutin ang tatlong tuldok sa itaas at buksan ang page na ito sa browser mo.',lead:'Libreng himnaryo para sa telepono mo, may mga titik, totoong tunog ng piano at mga slide para sa simbahan. Walang ads, at gumagana kahit walang internet.',apk:'I-download para sa Android',web:'Buksan ang web version',meta:'Bersyon 1.1.0, 7 MB. Para sa Android 8 o mas bago.',hear:'Pakinggan ang piano',stop:'Ihinto ang piano',load:'Nilo-load ang piano: {n}%',
+tl:{fbi:'Binuksan mula sa Facebook o Messenger? Buksan muna ang page na ito sa Safari para mailagay ang Himno sa Home Screen mo.',iph:'Ilagay ang Himno sa iPhone mo',fb:'Binuksan mula sa Facebook o Messenger? Kung walang nada-download, pindutin ang tatlong tuldok sa itaas at buksan ang page na ito sa browser mo.',lead:'Libreng himnaryo para sa telepono mo, may mga titik, totoong tunog ng piano at mga slide para sa simbahan. Walang ads, at gumagana kahit walang internet.',apk:'I-download para sa Android',web:'Buksan ang web version',meta:'Bersyon 1.1.1, 7 MB. Para sa Android 8 o mas bago.',hear:'Pakinggan ang piano',stop:'Ihinto ang piano',load:'Nilo-load ang piano: {n}%',
  how:'Ilagay sa telepono mo',a1:'Pindutin ang “I-download para sa Android” sa page na ito.',a2:'Buksan ang na-download na file. Kung magtanong ang telepono, payagan ang browser mo na mag-install ng app.',a3:'Pindutin ang Install. Kung mag-alok ang Play Protect na i-scan ang Himno, hayaan muna itong mag-scan.',
  i1:'Buksan ang web version sa Safari.',i2:'Pindutin ang Share. Sa mas bagong iPhone, nasa loob ito ng tatlong tuldok.',i3:'Mag-scroll pababa at pindutin ang “Add to Home Screen”, saka Add.',pc:'Computer',c1:'Buksan ang web version sa Chrome o Edge.',c2:'I-click ang install button sa address bar.',
  sl:'Mga slide para sa simbahan',slp:'Ikonekta ang telepono o laptop sa projector o TV at pindutin ang I-project. Kusang lumilipat ang mga saknong kasabay ng piano, at may larawan sa likod ng bawat isa.',
@@ -132,7 +124,7 @@ tl:{h8:'Kalabitin ang mga kuwerdas',h8p:'Do Re Mi Fa So La Ti Do. Pindutin ang i
  fine:'May copyright pa ang ilang himno. Numero at pamagat lamang ang makikita sa mga iyon, at maaari mong idagdag ang mga titik na may pahintulot ang inyong iglesia.',
  sh:'Ibahagi sa simbahan',shp:'Ipa-scan ang code na ito, o ipadala ang link.',copy:'Kopyahin ang link',copied:'Nakopya ang link',
  foot:'Tinipon ni JC. Malayang app, hindi opisyal na app ng Seventh-day Adventist Church. Sapat na ang tanda ng mga titik at tono para malayang gamitin, o may libreng lisensiya ang mga ito. Nakalista sa app ang lahat ng pinagmulan.'},
-ceb:{h8:'Kablita ang mga kuwerdas',h8p:'Do Re Mi Fa So La Ti Do. Pinduta ang usa ka kuwerdas, o ipaagi ang imong tudlo sa tanan.',fbi:'Giablihan gikan sa Facebook o Messenger? Ablihi una kining page sa Safari aron mabutang ang Himno sa imong Home Screen.',iph:'Ibutang ang Himno sa imong iPhone',fb:'Giablihan gikan sa Facebook o Messenger? Kon walay ma-download, pislita ang tulo ka tuldok sa ibabaw ug ablihi kining page sa imong browser.',lead:'Libre nga himnaryo para sa imong telepono, adunay mga pulong, tinuod nga tingog sa piano ug mga slide para sa simbahan. Walay ads, ug mogana bisan walay internet.',apk:'I-download para sa Android',web:'Ablihi ang web version',meta:'Bersyon 1.1.0, 7 MB. Para sa Android 8 o mas bag-o.',hear:'Paminawa ang piano',stop:'Hunonga ang piano',load:'Gi-load ang piano: {n}%',
+ceb:{fbi:'Giablihan gikan sa Facebook o Messenger? Ablihi una kining page sa Safari aron mabutang ang Himno sa imong Home Screen.',iph:'Ibutang ang Himno sa imong iPhone',fb:'Giablihan gikan sa Facebook o Messenger? Kon walay ma-download, pislita ang tulo ka tuldok sa ibabaw ug ablihi kining page sa imong browser.',lead:'Libre nga himnaryo para sa imong telepono, adunay mga pulong, tinuod nga tingog sa piano ug mga slide para sa simbahan. Walay ads, ug mogana bisan walay internet.',apk:'I-download para sa Android',web:'Ablihi ang web version',meta:'Bersyon 1.1.1, 7 MB. Para sa Android 8 o mas bag-o.',hear:'Paminawa ang piano',stop:'Hunonga ang piano',load:'Gi-load ang piano: {n}%',
  how:'Ibutang sa imong telepono',a1:'Pinduta ang “I-download para sa Android” niining page.',a2:'Ablihi ang na-download nga file. Kon mangutana ang telepono, tugoti ang imong browser nga mag-install og app.',a3:'Pinduta ang Install. Kon motanyag ang Play Protect nga i-scan ang Himno, pasagdi una kini nga mag-scan.',
  i1:'Ablihi ang web version sa Safari.',i2:'Pinduta ang Share. Sa mas bag-ong iPhone, naa kini sulod sa tulo ka tuldok.',i3:'I-scroll paubos ug pinduta ang “Add to Home Screen”, dayon Add.',pc:'Computer',c1:'Ablihi ang web version sa Chrome o Edge.',c2:'I-klik ang install button sa address bar.',
  sl:'Mga slide para sa simbahan',slp:'Ikonekta ang telepono o laptop sa projector o TV ug pinduta ang I-project. Mobalhin ang mga estropa sa ilang kaugalingon dungan sa piano, ug adunay hulagway sa likod sa matag usa.',
@@ -163,7 +155,6 @@ const hero=new Strings($('hero'),(w,h)=>{
   const line=(i,x)=>foot+(i-2)*gap+Math.sin(x/w*5+.5)*gap*.3;
   return{gap,alpha:.42,x0:side+gap,x1:wide?ph.left-box.left-gap:w+gap,sets:[(i,x)=>wide?mix(line(i,x),h*.42+(i-2)*h*.13,ease(ph.left-box.left-90,w*1.02,x)):line(i,x)]};
 });
-const harp=new Harp($('harp'));
 hero.show(TUNE,true);document.fonts?.ready.then(()=>{hero.fit();hero.strum(.3)});
 
 // "Hear the piano" plays that tune with the app's own piano.

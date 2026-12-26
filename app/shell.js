@@ -1,6 +1,6 @@
 // The installed app around Himno: Android, iPhone and computer. The hymnal itself is in app.js.
 {
-const SITE='https://himnobyjc.web.app/', NEWS='https://ajcajandab-png.github.io/himno/version.json', VERSION='1.1.0';
+const SITE='https://himnobyjc.web.app/', NEWS='https://ajcajandab-png.github.io/himno/version.json', VERSION='1.1.1';
 const A=window.HimnoApp, html=document.documentElement, $=i=>document.getElementById(i);
 html.classList.add('app');
 const WORDS={

@@ -24,7 +24,7 @@ body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.
 h1,h2,h3,p{margin:0}h1,h2{line-height:1.08;font-weight:800;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 14px;border-radius:8px}
-:focus-visible{outline:3px solid var(--mark);outline-offset:2px}:is(.board,.band,.rh,.top,.harp,#proj) :focus-visible{outline-color:var(--gold)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}:is(.board,.band,.rh,.top,#proj) :focus-visible{outline-color:var(--gold)}
 .w{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
 .main{background:var(--stage);color:#fff;font-weight:600}.plain{background:var(--tint);font-weight:600}
 input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
@@ -32,6 +32,7 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px 
 .strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .board,.band,.rh,#proj{position:relative;overflow:hidden}.board .w,.band .w,.rh .w{position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cl{flex-wrap:wrap}.cl .sws{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--soft);text-decoration:none;border-bottom:0}
 </style>
 </head>
 <body>
@@ -68,17 +69,6 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--mark)}
 <div class="pad" id="pad"></div>
 </div></div>
 <style>
-.harpbox{background:#2b0d3d;color:#fff}.harpbox .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
-.harpbox h2{font-size:19px;line-height:1.2}
-.sws{display:flex;align-items:center;gap:8px;flex:none;padding:0 4px;font-size:16px;font-weight:600;color:#f3dcf7}
-.harp{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));height:clamp(190px,26vw,250px);overflow:hidden;background:#5b2a16;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
-.harp canvas{position:absolute;inset:0;width:100%;height:100%}
-.harp button{position:relative;display:flex;align-items:flex-end;justify-content:center;height:100%;padding:0 0 7px;border-radius:0;font-size:clamp(18px,2.4vw,24px);font-weight:800;line-height:1.2;touch-action:pan-y}
-.harp button:focus-visible{outline-offset:-4px}
-.harp .hit{animation:hit .45s ease-out}@keyframes hit{0%{translate:0 -9px}100%{translate:0 0}}
-</style>
-<div class="harpbox"><div class="w"><h2 data-i="play8"></h2><button class="sw sws" id="snd" data-i="sound"></button></div><div class="harp" id="harp" role="group" data-l="play8"></div></div>
-<style>
 .find{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto auto;gap:10px;padding-block:22px 8px}
 @media(max-width:760px){.find{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.find input[type=search],.find select{grid-column:1/-1}}
 .chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:22px;min-height:22px;height:22px;accent-color:#8a259f;flex:none}
@@ -100,7 +90,7 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--mark)}
 #about{margin-top:28px;border-top:1.5px solid var(--line);padding-block:30px 60px;scroll-margin-top:calc(66px + var(--st,0px))}#about h2{font-size:clamp(27px,4vw,34px)}
 </style>
 <div class="w"><div class="find"><input id="q" type="search" autocomplete="off"><select id="cat"></select><label class="chk"><input type="checkbox" id="full"><span data-i="only"></span></label><label class="chk"><input type="checkbox" id="tuned"><span data-i="tuned"></span></label></div>
-<div class="cl"><p class="note" id="count" role="status"></p><button id="toabout" data-i="abt"></button></div><ul class="list" id="l-hymns"></ul>
+<div class="cl"><p class="note" id="count" role="status"></p><button class="sw sws" id="snd" data-i="sound"></button><button id="toabout" data-i="abt"></button></div><ul class="list" id="l-hymns"></ul>
 <p class="bar"><button class="plain" id="more" data-i="more"></button></p>
 <div id="about"><h2 data-i="abt"></h2>
 <p class="note" style="padding-top:14px" data-i="about"></p><p class="note" style="padding-top:8px" id="credit"></p></div></div>
