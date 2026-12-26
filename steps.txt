@@ -1,0 +1,24 @@
+Android 13, WebView   Current WebView package (name, version): (com.google.android.webview, 109.0.5414.123)
+install: Success
+Starting: Intent { cmp=com.ajcajandab.himno/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.ajcajandab.himno/.MainActivity
+TotalTime: 3632
+WaitTime: 3662
+Complete
+in front: com.ajcajandab.himno/.MainActivity
+pressed Open hymn at 541 1940
+pressed Play tune at 228 655
+sound: 1 players started
+pressed Stop at 173 655
+pressed Project at 581 2193
+pressed Got it at 849 687
+pressed Auto slides at 637 2116
+after two Backs: com.ajcajandab.himno/.MainActivity
+after three Backs: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+pressed About Himno at 912 1872
+Back from About: com.ajcajandab.himno/.MainActivity
+pressed My hymns at 912 409
+pressed Words at 111 1686
+no crash
