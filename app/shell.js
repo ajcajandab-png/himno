@@ -1,6 +1,6 @@
 // The installed app around Himno: Android, iPhone and computer. The hymnal itself is in app.js.
 {
-const SITE='https://himnobyjc.web.app/', NEWS='https://ajcajandab-png.github.io/himno/version.json', VERSION='1.2.0';
+const SITE='https://himnobyjc.web.app/', NEWS='https://ajcajandab-png.github.io/himno/version.json', VERSION='1.3.0';
 const A=window.HimnoApp, html=document.documentElement, $=i=>document.getElementById(i);
 html.classList.add('app');
 const WORDS={
@@ -24,6 +24,7 @@ if(A){
 }
 // true = Himno handled it, false = leave the app
 window.himnoBack=()=>{
+  if(!$('kar').hidden){$('kclose').click();return true}
   if(!$('proj').hidden){$('px').click();return true}
   if(!$('reader').hidden){$('rback').click();return true}
   const h=location.hash.slice(1);if(h&&h!=='hymns'){location.hash='hymns';return true}

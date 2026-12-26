@@ -37,7 +37,7 @@ async function cloud(){
 }
 
 // ---- Data helpers
-let H=[],P=[],SP=[],shown=60,digits='',cur=null,ver=0,queue=null,qi=0,opener=null,list='hymns';
+let H=[],P=[],SP=[],NW=[],shown=60,digits='',cur=null,ver=0,queue=null,qi=0,opener=null,list='hymns';
 const ph=()=>S.ed==='ph';
 const t=(k,n)=>(TXT[S.lang][k]??TXT.en[k]).replace('{max}',ph()?474:695).replace('{ed}',()=>TXT[S.lang][ph()?'phe':'us']).replace('{n}',n??'{n}'), cx=()=>({en:1,tl:2,ceb:3})[S.lang];
 const catOf=n=>{let i=0;while(i<CATS.length-1&&CATS[i+1][0]<=n)i++;return i};
@@ -60,8 +60,8 @@ function no(id,tl){                                                           //
 }
 const linked=o=>o.n==null?null:no(o.n,o.l==='Tagalog');
 function get(id){
-  if(kind(id)==='o'){const o=S.own[id.slice(2)];return o?{id,n:linked(o)??'+',t:o.t,y:o.y,l:o.l,vs:o.w?[{l:o.l,...parse(o.w)}]:[]}:null}
-  if(kind(id)==='s'){const x=sp[id.slice(2)];return x?{id,n:'♪',t:x.t,by:x,vs:[{l:'English',v:x.v,r:x.r}]}:null}
+  if(kind(id)==='o'){const o=S.own[id.slice(2)];return o?{id,n:linked(o)??'+',t:o.t,y:o.y,z:o.z,tm:o.tm,l:o.l,vs:o.w?[{l:o.l,...parse(o.w)}]:[]}:null}
+  if(kind(id)==='s'){const x=sp[id.slice(2)];return x?.a?{id,n:'♪',t:x.t,a:x.a,y:x.y,l:x.l,vs:[]}:x?{id,n:'♪',t:x.t,by:x,vs:[{l:'English',v:x.v,r:x.r}]}:null}
   const b=base(id),r=rowOf(id),h=kind(b)?pE[b.slice(2)]:H[b-1]; if(!h)return null;
   const tl=kind(id)==='t',vs=h.v?[{l:'English',v:h.v,r:h.r,old:kind(b)?1:h.o||0}]:[];
   for(const [,o] of ownFor(b)){const x={l:o.l,...parse(o.w)};tl&&o.l==='Tagalog'?vs.unshift(x):vs.push(x)}
@@ -78,7 +78,7 @@ function parse(w){const v=[];let r;for(let s of w.replace(/\r/g,'').split(/\n\s*
 
 // ---- Lists
 const by=x=>x.w===x.m?x.w:`${x.w}, ${x.m}`;
-const row=(id,extra='',name='')=>{const h=get(id);if(!h)return'';const sub=h.c!=null?[CATS[h.c][cx()],also(id,1)].filter(Boolean).join('. '):h.by?by(h.by):[h.vs.length&&h.l,h.y&&'YouTube'].filter(Boolean).join('. ');return`<li><button class="row" data-open="${esc(id)}"><b>${esc(h.n)}</b><span>${esc(name||h.t)}<small>${esc(sub)}</small></span></button>${extra}</li>`};
+const row=(id,extra='',name='')=>{const h=get(id);if(!h)return'';const sub=h.c!=null?[CATS[h.c][cx()],also(id,1)].filter(Boolean).join('. '):h.a?h.a:h.by?by(h.by):[h.vs.length&&h.l,h.y&&'YouTube'].filter(Boolean).join('. ');return`<li><button class="row" data-open="${esc(id)}"><b>${esc(h.n)}</b><span>${esc(name||h.t)}<small>${esc(sub)}</small></span></button>${extra}</li>`};
 const favBtn=id=>`<button class="ic" data-fav="${esc(id)}" aria-pressed="${S.fav.includes(id)}" aria-label="${esc(t('fav'))}: ${esc(get(id)?.t)}">${HEART}</button>`;
 const fill=(el,ids,msg,extra)=>{$(el).innerHTML=ids.map((id,i)=>row(id,extra?extra(id,i):favBtn(id))).join('')||`<li class="empty">${esc(msg)}</li>`};
 const books={};                 // one list for each book: id, number, words to search in, topic
@@ -96,17 +96,17 @@ function filter(){
   if(q){const num=/^\d+$/.test(q);
     hits=hits.map(x=>{let s=0;if(num)s=String(x.n)===q?9:x.s?.includes(+q)?7:String(x.n).startsWith(q)?5:0;else if(x.kt.startsWith(q))s=8;else if(x.kt.includes(q))s=6;else if(ws.every(w=>x.kt.includes(w)))s=4;else if(x.kx.includes(q))s=3.5;else if(x.kw.includes(q))s=3;return[s,x]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1].n-b[1].n).map(x=>x[1])}
   // Special songs join the results when someone searches by title or words.
-  if(q&&c===''&&!/^\d+$/.test(q))hits=[...songs(q).filter(id=>!hits.some(x=>x.id===id)).map(id=>({id})),...hits];
+  if(q&&c===''&&!/^\d+$/.test(q))hits=[...songs(q,[...NW,...SP]).filter(id=>!hits.some(x=>x.id===id)).map(id=>({id})),...hits];
   $('count').textContent=t('found',hits.length);
   fill('l-hymns',hits.slice(0,shown).map(x=>x.id),t('nofind'));
   $('more').hidden=hits.length<=shown;
 }
 // Special songs whose title, words or writers match, titles first.
-function songs(q){
-  if(!q)return SP;const ws=q.split(' '),f=id=>{const x=get(id),k=norm(called(id)),all=norm([x.t,x.by?by(x.by):'',...(x.vs[0]?.v||[]),x.vs[0]?.r||''].join(' '));return k.includes(q)?2:all.includes(q)||ws.every(w=>k.includes(w))?1:0};
-  return SP.map(id=>[f(id),id]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+function songs(q,L=SP){
+  if(!q)return L;const ws=q.split(' '),f=id=>{const x=get(id),k=norm(called(id)),all=norm([x.t,x.a||(x.by?by(x.by):''),...(x.vs[0]?.v||[]),x.vs[0]?.r||''].join(' '));return k.includes(q)?2:all.includes(q)||ws.every(w=>k.includes(w))?1:0};
+  return L.map(id=>[f(id),id]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
 }
-const drawSongs=()=>{const l=songs(norm($('sq').value));$('l-sp').innerHTML=l.map(id=>row(id,favBtn(id),known[id])).join('')||`<li class="empty">${esc(t('nofind'))}</li>`;$('spn').textContent=t('songs',l.length)};
+const drawSongs=()=>{const q=norm($('sq').value),l=songs(q),w=songs(q,NW);fill('l-nw',w,t('nofind'));$('l-sp').innerHTML=l.map(id=>row(id,favBtn(id),known[id])).join('')||`<li class="empty">${esc(t('nofind'))}</li>`;$('spn').textContent=t('songs',l.length)};
 function draw(){
   if(!H.length)return;
   filter(); fill('l-fav',S.fav,t('favEmpty')); fill('l-rec',S.rec,t('recEmpty'));
@@ -181,13 +181,13 @@ function route(){
 }
 function step(d){
   if(queue){const i=qi+d;return queue[i]==null?null:{id:queue[i],i}}
-  if(kind(cur)==='o')return null;if(kind(cur)==='s'){const id=SP[SP.indexOf(cur)+d];return id==null?null:{id}}const n=no(cur),id=n==null?null:idOf(n+d);return id!=null?{id}:null;
+  if(kind(cur)==='o')return null;if(kind(cur)==='s'){const L=NW.includes(cur)?NW:SP,id=L[L.indexOf(cur)+d];return id==null?null:{id}}const n=no(cur),id=n==null?null:idOf(n+d);return id!=null?{id}:null;
 }
 function show(){
   const h=get(cur);if(!h){location.hash='own';return}
   $('reader').hidden=false;$('rn').textContent=h.n;$('rtl').textContent=h.t;
   const u=tuneOf(cur);
-  $('rc').textContent=(queue?`${qi+1} / ${queue.length}  `:'')+[h.c!=null?CATS[h.c][cx()]:h.by?`${t('ww')}: ${h.by.w}. ${t('mm')}: ${h.by.m}. ${h.by.y}`:h.vs.length?h.l:'YouTube',also(cur),u?.name&&`${t('tn')}: ${u.name}`].filter(Boolean).join('. ')+(u&&TUNE_FITS.has(String(kind(cur)==='o'?S.own[cur.slice(2)].n:base(cur)))?'. '+t('fits'):'');
+  $('rc').textContent=(queue?`${qi+1} / ${queue.length}  `:'')+[h.c!=null?CATS[h.c][cx()]:h.by?`${t('ww')}: ${h.by.w}. ${t('mm')}: ${h.by.m}. ${h.by.y}`:h.a?h.a:h.vs.length?h.l:'YouTube',also(cur),u?.name&&`${t('tn')}: ${u.name}`].filter(Boolean).join('. ')+(u&&TUNE_FITS.has(String(kind(cur)==='o'?S.own[cur.slice(2)].n:base(cur)))?'. '+t('fits'):'');
   if(ver>=h.vs.length)ver=0;const x=h.vs[ver];
   $('rfav').setAttribute('aria-pressed',S.fav.includes(cur));
   $('rtune').hidden=!u;$('stage').classList.toggle('bare',!u);label();$('rproj').hidden=!x;$('rh').style.top=u?-$('stage').offsetTop+'px':'';$('rh').classList.toggle('stay',!!u);if(!playing?.h)reader.show(u,true);
@@ -204,15 +204,28 @@ function show(){
 // ---- A YouTube video that the person linked to their own hymn. Nothing loads from YouTube until they tap Play video.
 const tube=s=>{const m=s.trim().match(/^(?:https?:\/\/)?(?:(?:www|m|music)\.)?(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\/?\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/|v\/))([\w-]{11})(?![\w-])/i);return m?m[1]:null};
 const watch=y=>'https://www.youtube.com/watch?v='+y, INSIDE=/^https?:$/.test(location.protocol)&&!window.claude;      // where YouTube lets its player run
-let shownFilm=null;
+const seek=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+let shownFilm=null,side='';                                   // side 'z' = the karaoke or piano version
+const vid=h=>side==='z'&&h.z||h.y||h.z;
 function film(h,run){
-  const y=h?.y||null,k=y&&(run?'run ':'')+y+S.lang;if(!run&&shownFilm===k||!run&&y&&shownFilm==='run '+y+S.lang)return;shownFilm=k;const e=$('film');e.hidden=!y;
-  if(!y){e.innerHTML='';return}
-  e.innerHTML=(run?`<iframe title="${esc(h.t)}" src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+  const y=h&&vid(h)||null,k=y&&[run?'run':'',y,h.y,h.z,h.vs.length,S.lang].join(' ');
+  if(!run&&y&&(shownFilm===k||shownFilm==='run'+k))return;shownFilm=k;const e=$('film');e.hidden=!y;
+  if(!y){e.innerHTML='';side='';return}
+  const both=h.y&&h.z,yt=(u,x,c='plain')=>`<a class="btn ${c}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t(x))}</a>`,mine=kind(h.id)==='o';
+  e.innerHTML=(both?`<div class="bar" style="margin-top:0">${['y','z'].map(q=>`<button class="${h[q]===y?'main':'plain'}" data-side="${q}">${esc(t(q==='y'?'song':'kar'))}</button>`).join('')}</div>`:'')
+    +(run?`<iframe title="${esc(h.t)}" src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
     :INSIDE?`<button class="yt" id="ytgo"><svg viewBox="0 0 20 20"><path d="M5 2.500v15l12-7.500z"/></svg>${esc(t('ytgo'))}</button>`:'')
-    +`<p class="bar"><a class="btn ${INSIDE?'plain':'main'}" href="${watch(y)}" target="_blank" rel="noopener">${esc(t('ytopen'))}</a></p><p class="note">${esc(t('ytnet'))}</p>`;
+    +`<div class="bar">${INSIDE&&h.vs.length?`<button class="main" id="kgo">${esc(t('kgo'))}</button>`:''}${yt(watch(y),'ytopen',INSIDE?'plain':'main')}${h.z?'':yt(seek(h.t+' '+(h.a||'')+' karaoke minus one'),'ytkar')+yt(seek(h.t+' '+(h.a||'')+' piano instrumental'),'ytpia')}</div>`
+    +`<p class="note">${esc(t('ytnet')+(h.z&&h.vs.length?'':' '+t(h.vs.length?'ytmore':'ytadd')))}</p>`;
 }
-function unfilm(){if(!shownFilm?.startsWith('run '))return;shownFilm=null;const h=cur!=null&&get(cur);h?film(h):film(null)}      // stops the video
+// The words in singing order, with the refrain after every verse, for the karaoke screen.
+function karaoke(){
+  const h=get(cur),x=h.vs[ver]||h.vs[0],y=vid(h),k=cur.slice(2),cutup=p=>p.split('\n').map(l=>l.trim()).filter(Boolean);if(!x)return;
+  const parts=(x.v.length?x.v.flatMap(v=>x.r?[v,x.r]:[v]):[x.r]).map(cutup);stop();unfilm();
+  Karaoke.open({title:h.t,video:y,parts,times:h.tm?.[y],say:t,save:m=>{S.own[k].tm={...S.own[k].tm,[y]:m};saveOwn(k)},done:()=>{awake();$('kgo')?.focus()}});awake();
+}
+
+function unfilm(){Karaoke.close();if(!shownFilm?.startsWith('run'))return;shownFilm=null;const h=cur!=null&&get(cur);h?film(h):film(null)}      // stops the video
 
 function go(d){const s=step(d);if(!s)return false;if(queue)qi=s.i;open(s.id);if(s.id===cur)show();return true}
 
@@ -260,7 +273,7 @@ function turn(d){
   else if(queue&&step(1)){const go=!!run;halt();following();if(go)roll(()=>0)}
 }
 function following(){const s=step(1);qi=s.i;cur=null;history.replaceState(null,'','#'+hash(s.id));route();project()}
-function unproj(){halt();if($('proj').hidden)return;$('proj').hidden=true;awake();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('rproj').focus()}
+function unproj(){Karaoke.close();halt();if($('proj').hidden)return;$('proj').hidden=true;awake();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('rproj').focus()}
 
 // ---- Automatic slides. They follow the piano, or keep the same time without it. A hymn with no tune gets a calm reading pace.
 let run=null,later=0;
@@ -302,7 +315,7 @@ function stir(){clearTimeout(qt);quiet=false;$('proj').classList.remove('quiet')
 // ---- The screen stays on while the projector is open or the piano plays
 let lock=null,held=false;
 function awake(){
-  const need=!$('proj').hidden||!!playing;if(need===held)return;held=need;
+  const need=!$('proj').hidden||!!playing||!!Karaoke.now;if(need===held)return;held=need;
   if(need)navigator.wakeLock?.request('screen').then(l=>{held?lock=l:l.release()}).catch(()=>{});else{lock?.release().catch(()=>{});lock=null}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&held){held=false;awake()}});
@@ -341,7 +354,8 @@ const fav=id=>{S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];sa
 let editing=null,link={n:null,s:''};      // link: the hymn an added hymn belongs to, and its number as shown
 const relink=o=>{link={n:o.n??null,s:String(linked(o)??'')};$('on').value=link.s};
 function typed(){const r=$('on').value.trim();if(r===link.s)return link.n;const id=idOf(r);return id==null?null:base(id)}
-function edit(o,k=null){editing=k;$('ot').value=o.t||'';$('ol').value=o.l||'Tagalog';relink({n:o.n,l:$('ol').value});$('ow').value=o.w||'';$('oy').value=o.y?watch(o.y):'';$('op').checked=!!(k&&o.w);$('omsg').textContent='';need();form(!!(k||o.t))}
+function edit(o,k=null){editing=k;$('ot').value=o.t||'';$('ol').value=o.l||'Tagalog';relink({n:o.n,l:$('ol').value});$('ow').value=o.w||'';$('oy').value=o.y?watch(o.y):'';$('oz').value=o.z?watch(o.z):'';hunt();$('op').checked=!!(k&&o.w);$('omsg').textContent='';need();form(!!(k||o.t))}
+const hunt=()=>{const q=$('ot').value.trim();$('ofind').hidden=!q;$('ofind').href=seek(q+' karaoke minus one')};$('ot').oninput=hunt;
 const form=on=>{$('ownf').hidden=!on;$('newown').hidden=on}, need=()=>{const w=!!$('ow').value.trim();$('op').required=w;$('opl').hidden=!w};
 $('ow').oninput=need;
 document.addEventListener('click',e=>{
@@ -354,8 +368,10 @@ document.addEventListener('click',e=>{
   else if(d.up){const i=+d.up;[S.set[i-1],S.set[i]]=[S.set[i],S.set[i-1]];save('set');draw()}
   else if(d.rm){const old=[...S.set];S.set.splice(+d.rm,1);save('set');draw();toast(t('removed'),()=>{S.set=old;save('set')})}
   else if(d.ver){stop();ver=+d.ver;show()}
+  else if(d.side){unfilm();side=d.side;show()}
+  else if(b.id==='kgo')karaoke();
   else if(b.id==='ytgo'){stop();film(get(cur),true)}
-  else if(d.addw){const k=kind(cur)==='o'&&cur.slice(2);k?edit(S.own[k],k):edit({t:get(cur).t,n:base(cur)});location.hash='own';$('ot').focus()}
+  else if(d.addw){const k=kind(cur)==='o'&&cur.slice(2);const h=get(cur);k?edit(S.own[k],k):edit(h.a?{t:h.t,y:h.y,l:h.l}:{t:h.t,n:base(cur)});location.hash='own';$('ot').focus()}
   else if(b.id==='newown'){edit({});form(true);$('ot').focus()}
   else if(d.edit){edit(S.own[d.edit],d.edit);$('ot').focus()}
   else if(d.del){const k=d.del,o=S.own[k],f=[...S.fav],q=[...S.set];delete S.own[k];S.fav=f.filter(x=>x!=='o:'+k);S.set=q.filter(x=>x!=='o:'+k);saveOwn(k);save('fav');save('set');if(editing===k)edit({});draw();toast(t('removed'),()=>{S.own[k]=o;S.fav=f;S.set=q;saveOwn(k);save('fav');save('set')})}
@@ -368,10 +384,11 @@ $('addset').onsubmit=e=>{e.preventDefault();const id=idOf($('setn').value);if(id
 $('startset').onclick=()=>{queue=[...S.set];qi=0;open(queue[0])};
 $('clearset').onclick=()=>{const old=S.set;S.set=[];save('set');draw();toast(t('removed'),()=>{S.set=old;save('set')})};
 $('ownf').onsubmit=e=>{e.preventDefault();const r=$('on').value.trim(),n=typed();if(r&&n==null){$('omsg').textContent=t('badNum');$('on').focus();return}
-  const w=$('ow').value.trim(),link=$('oy').value.trim(),y=link?tube(link):null,say=(m,e)=>{$('omsg').textContent=t(m);e.focus()};
-  if(link&&!y)return say('ytbad',$('oy'));if(!w&&!y)return say('ytneed',$('oy'));
-  const k=editing||Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.own[k]={t:$('ot').value.trim(),n,l:$('ol').value,w,...(y?{y}:{})};saveOwn(k);edit({});draw();toast(t('saved'))};
+  const w=$('ow').value.trim(),link=$('oy').value.trim(),y=link?tube(link):null,zl=$('oz').value.trim(),z=zl?tube(zl):null,say=(m,e)=>{$('omsg').textContent=t(m);e.focus()};
+  if(link&&!y)return say('ytbad',$('oy'));if(zl&&!z)return say('ytbad',$('oz'));if(!w&&!y&&!z)return say('ytneed',$('oy'));
+  const k=editing||Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.own[k]={t:$('ot').value.trim(),n,l:$('ol').value,w,...(y?{y}:{}),...(z?{z}:{}),...(S.own[k]?.tm?{tm:S.own[k].tm}:{})};saveOwn(k);edit({});draw();toast(t('saved'))};
 $('ocancel').onclick=()=>edit({});
+$('kclose').onclick=()=>Karaoke.close();$('ktap').onclick=()=>Karaoke.now?.tap();$('kback').onclick=()=>Karaoke.now?.back();$('kagain').onclick=()=>Karaoke.now?.again();$('kw').onclick=e=>{const n=e.target.dataset.n;if(n!=null)Karaoke.now?.jump(+n)};
 $('rback').onclick=()=>{location.hash=list};
 $('toabout').onclick=()=>$('about').scrollIntoView({behavior:CALM.matches?'auto':'smooth'});
 $('rfav').onclick=()=>fav(cur);$('rset').onclick=()=>{S.set.push(cur);save('set');toast(t('added'))};
@@ -387,6 +404,7 @@ addEventListener('resize',()=>{if(!$('proj').hidden){measure();slide()}});
 let sx=null;$('reader').addEventListener('touchstart',e=>{sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
 $('reader').addEventListener('touchend',e=>{if(!sx)return;const x=e.changedTouches[0].clientX-sx[0],y=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(x)>90&&Math.abs(y)<50)go(x<0?1:-1)},{passive:true});
 addEventListener('keydown',e=>{
+  if(Karaoke.now){if(e.key==='Escape')Karaoke.close();return}
   if(!$('proj').hidden){stir();if(e.key===' '&&document.activeElement?.closest('#pb')){return}if(e.key==='a'||e.key==='A')auto();else if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();turn(1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();turn(-1)}else if(e.key==='Escape')unproj();return}
   if(!$('reader').hidden){if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='Escape')$('rback').click();return}
   if($('p-hymns').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)||e.ctrlKey||e.metaKey)return;
@@ -397,8 +415,8 @@ addEventListener('himno:stop',()=>{stop();unfilm();if(run||later)halt()});      
 
 // ---- Start
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q:$('q').value,o:[$('ot').value,$('on').value,$('ol').value,$('ow').value,$('oy').value],link,editing,digits,queue,qi}));
-const boot=d=>{if(d?.o){edit({t:d.o[0],l:d.o[2],w:d.o[3]},d.editing);link=d.link||link;$('on').value=d.o[1]||'';$('oy').value=d.o[4]||'';need();form(!!(d.editing||d.o[0]||d.o[3]||d.o[4]));$('q').value=d.q||'';digits=d.digits||'';queue=d.queue;qi=d.qi||0;if(H.length){board();draw()}}};
+hot?.snapshot?.(()=>({q:$('q').value,o:[$('ot').value,$('on').value,$('ol').value,$('ow').value,$('oy').value,$('oz').value],link,editing,digits,queue,qi}));
+const boot=d=>{if(d?.o){edit({t:d.o[0],l:d.o[2],w:d.o[3]},d.editing);link=d.link||link;$('on').value=d.o[1]||'';$('oy').value=d.o[4]||'';$('oz').value=d.o[5]||'';hunt();need();form(!!(d.editing||d.o[0]||d.o[3]||d.o[4]));$('q').value=d.q||'';digits=d.digits||'';queue=d.queue;qi=d.qi||0;if(H.length){board();draw()}}};
 edit({});lang();$('count').textContent=t('loading');
 hot?.ready?hot.ready(boot):boot(hot?.data);
 const json=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
@@ -406,7 +424,8 @@ Promise.all([json('hymns.json'),json('ph.json').catch(()=>[]),json('tunes.json')
   addTunes(m);
   d.forEach(h=>h.kt=norm(h.t));[...d,...p].forEach(h=>h.kw=norm([...(h.v||[]),h.r||''].join(' ')));
   P=p;p.forEach(r=>{pE[r.e]=pT[r.t]=r;r.s.forEach(n=>p85[n]=r)});H=d;
-  SP=g.map(x=>{if(!x.t){known[x.id]=x.as;return x.id}const id='s:'+x.id;sp[x.id]=x;TUNES[id]={id,k:x.k,b:x.b,s:x.s};if(x.at)REFRAIN_AT[id]=x.at;Piano.more[id]={n:id,a:x.p[0],t:x.p[1],b:x.p[2]};return id}).filter(get);
+  NW=g.filter(x=>x.y&&x.a).map(x=>{sp[x.id]=x;return's:'+x.id});
+  SP=g.filter(x=>!x.a).map(x=>{if(!x.t){known[x.id]=x.as;return x.id}const id='s:'+x.id;sp[x.id]=x;TUNES[id]={id,k:x.k,b:x.b,s:x.s};if(x.at)REFRAIN_AT[id]=x.at;Piano.more[id]={n:id,a:x.p[0],t:x.p[1],b:x.p[2]};return id}).filter(get);
   const tt=id=>norm(called(id)).replace(/^(the|a|an) /,'');SP.sort((a,b)=>tt(a)<tt(b)?-1:1);index();
   if(!P.length){S.ed='us';$('ed').hidden=true}
   if(!digits)digits=ph()?'31':'108';lang();dispatchEvent(new Event('himno:ready'));

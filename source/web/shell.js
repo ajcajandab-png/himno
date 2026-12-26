@@ -24,6 +24,7 @@ if(A){
 }
 // true = Himno handled it, false = leave the app
 window.himnoBack=()=>{
+  if(!$('kar').hidden){$('kclose').click();return true}
   if(!$('proj').hidden){$('px').click();return true}
   if(!$('reader').hidden){$('rback').click();return true}
   const h=location.hash.slice(1);if(h&&h!=='hymns'){location.hash='hymns';return true}

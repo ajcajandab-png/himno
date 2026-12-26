@@ -95,13 +95,17 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--mark)}
 <p class="bar"><button class="main" id="newown" data-i="newown"></button></p>
 <form id="ownf" hidden><p class="note" data-i="ownHelp"></p><label><span data-i="title"></span><input id="ot" required maxlength="90"></label>
 <label><span data-i="ytl"></span><input id="oy" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://youtu.be/…"></label>
+<label><span data-i="ytz"></span><input id="oz" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://youtu.be/…"></label>
+<p style="margin:-4px 0 0"><a id="ofind" class="lk" target="_blank" rel="noopener" data-i="ytkar" hidden></a></p>
 <div class="two"><label><span data-i="num"></span><input id="on" inputmode="numeric" maxlength="3"></label><label><span data-i="lng"></span><select id="ol"><option>English</option><option>Tagalog</option><option>Cebuano</option><option>Ilonggo</option><option>Ilocano</option></select></label></div>
 <label><span data-i="wordso"></span><textarea id="ow" rows="7"></textarea></label>
 <label class="chk" id="opl" hidden><input type="checkbox" id="op"><span data-i="perm"></span></label>
 <div class="bar" style="margin:0"><button class="main" data-i="save"></button><button type="button" class="plain" id="ocancel" data-i="cancel"></button></div><p id="omsg" role="status"></p></form>
 <p class="note" id="where"></p>
 <h3 data-i="sp"></h3><p class="note" style="margin-block:8px 14px" data-i="spHelp"></p>
-<input id="sq" type="search" autocomplete="off" enterkeyhint="search"><p class="note" id="spn" role="status" style="margin-block:12px 4px"></p>
+<input id="sq" type="search" autocomplete="off" enterkeyhint="search">
+<ul class="list" id="l-nw" style="margin-top:8px"></ul>
+<h3 data-i="gf"></h3><p class="note" style="margin-block:8px 0" data-i="gfHelp"></p><p class="note" id="spn" role="status" style="margin-block:4px"></p>
 <ul class="list" id="l-sp"></ul></div></section>
 </main>
 <style>
@@ -132,6 +136,16 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--mark)}
 .pb .go{display:flex;align-items:center;justify-content:center;gap:8px;min-width:118px;background:var(--gold);color:#2b1200;font-weight:800}.pb svg{width:18px;height:18px;fill:currentColor;flex:none}
 .pb .sw{display:flex;align-items:center;gap:8px}.sw::before{content:"";width:30px;height:18px;border-radius:9px;background:radial-gradient(circle at 9px 9px,#fff 6px,transparent 6.500px) #2b0d3d}.sw[aria-pressed=true]::before{background:radial-gradient(circle at 21px 9px,#2b1200 6px,transparent 6.500px) var(--gold)}
 #film{margin-bottom:26px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;text-decoration:none;color:inherit}.btn.main{color:#fff}#film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#12061a}.yt{width:100%;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--stage);color:#fff;font-size:20px;font-weight:700;border-radius:8px}.yt svg{width:34px;height:34px;fill:var(--gold)}
+.lk{color:var(--link);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+#kar{position:fixed;inset:0;z-index:12;background:#1c0a29;color:#fff;display:flex;flex-direction:column}
+#kv{flex:none;width:min(100%,calc(40vh*16/9));margin-inline:auto;aspect-ratio:16/9;background:#000}#kv iframe{width:100%;height:100%;border:0;display:block}
+.kh{display:flex;align-items:center;gap:10px;padding:6px 14px}.kh b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kw{flex:1;overflow-y:auto;overscroll-behavior:contain;position:relative;padding:18px max(16px,4vw) 40vh;text-align:center}#kw div{margin-bottom:1.6em}
+#kw button{display:block;width:100%;min-height:0;padding:5px 8px;font-size:clamp(22px,5.6vw,40px);line-height:1.22;font-weight:700;color:#c9b3d3;text-wrap:balance}
+#kw .past{color:#9d83aa}#kw .on{color:var(--gold)}
+.kb{flex:none;padding:8px 14px calc(10px + var(--sb,0px));background:#2b0d3d}.kb p{max-width:none;color:#f3dcf7;font-size:15px;text-align:center}.kb div{display:flex;gap:10px;margin-top:8px;justify-content:center}
+.kb button,.kh button{color:#fff;background:#6c2b82;font-weight:600}#ktap{flex:1;max-width:520px;min-height:64px;background:var(--gold);color:#2b1200;font-size:20px;font-weight:800;touch-action:manipulation}
+@media(max-height:480px){#kar{display:grid;grid-template:auto 1fr auto/minmax(200px,44%) 1fr}.kh{grid-column:1/-1}#kv{width:100%;align-self:start}#kw{grid-column:2;grid-row:2/4}.kb{align-self:end}}
 .quiet{cursor:none}.quiet .pb{opacity:0}
 @media(max-height:480px){.pb{padding-block:5px;gap:6px 8px}.pk{gap:6px}.pb button{padding-inline:11px;font-size:15px}#pc{flex:1 1 80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}}@media(max-height:480px) and (max-width:760px){#pc{display:none}}
 @media(max-width:620px){#pc{flex-basis:100%;text-align:center;font-size:15px}.pb{padding-inline:8px}.pk{gap:6px}.pb button{padding-inline:11px}}
@@ -149,11 +163,15 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--mark)}
 <div class="pb" id="pb"><span id="pc"></span>
 <div class="pk"><button id="px" data-i="close"></button><button id="pp">‹</button><button class="go" id="pa"></button><button id="pn">›</button></div>
 <div class="pk"><button id="pd">−</button><output id="pv"></output><button id="pu">+</button><button class="sw" id="pm" data-i="piano"></button><button class="sw" id="pf" data-i="pic"></button></div></div></div>
+<div id="kar" role="dialog" aria-modal="true" aria-labelledby="kt" hidden>
+<div class="kh"><b id="kt"></b><button id="kclose" data-i="close"></button></div><div id="kv"></div><div id="kw"></div>
+<div class="kb"><p id="khelp"></p><p id="kmsg" role="status" style="color:var(--gold)"></p><div><button id="kback" data-i="kBack"></button><button id="ktap"></button><button id="kagain" data-i="kAgain"></button></div></div></div>
 <div id="toast" role="status" hidden></div>
 <script src="i18n.js"></script>
 <script src="tunes.js"></script>
 <script src="photos.js"></script>
 <script src="strings.js"></script>
+<script src="karaoke.js"></script>
 <script src="guitar.js"></script>
 <script src="piano.js"></script>
 <script src="app.js"></script>
