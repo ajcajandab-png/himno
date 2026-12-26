@@ -63,7 +63,7 @@ function tempo(end,bpm){
 }
 
 const Piano={
-  ac:null,bank:{},parts:null,job:null,
+  ac:null,bank:{},parts:null,job:null,more:{},        // more = parts of the special songs, from special.json
   get ready(){return !!this.parts&&KEYS.every(k=>this.bank[k])},
   // Phones only allow sound that starts from a tap, so this runs inside the tap itself.
   wake(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}try{this.ac??=new(window.AudioContext||window.webkitAudioContext)();this.ac.resume();return true}catch{return false}},
@@ -71,7 +71,7 @@ const Piano={
     this.step=step;if(this.ready)return Promise.resolve();
     let got=0;const all=KEYS.length+1,tick=()=>this.step?.(Math.round(++got/all*100));
     return this.job??=Promise.all([
-      this.parts?tick():fetch('harmony.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>this.parts=Object.fromEntries(d.map(h=>[h.n,h]))).catch(()=>{}).then(tick),
+      this.parts?tick():fetch('harmony.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>this.parts=Object.assign(Object.fromEntries(d.map(h=>[h.n,h])),this.more)).catch(()=>{}).then(tick),
       ...KEYS.map(k=>this.bank[k]?tick():fetch(`piano/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>this.ac.decodeAudioData(b)).then(b=>this.bank[k]=trim(b)).catch(()=>{}).then(tick))
     ]).then(()=>{this.job=null});
   },

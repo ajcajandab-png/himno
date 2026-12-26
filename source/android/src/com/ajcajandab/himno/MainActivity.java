@@ -123,7 +123,7 @@ public final class MainActivity extends Activity {
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-            if (HOST.equals(r.getUrl().getHost())) return false;
+            if (HOST.equals(r.getUrl().getHost()) || !r.isForMainFrame()) return false;      // a YouTube video plays inside the page
             openOutside(r.getUrl());
             return true;
         }

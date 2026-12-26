@@ -10,6 +10,8 @@ Words are shown only for hymns that are free to use, almost all first published 
 
 The tunes are old enough to be free to use. They were read from open collections and old songbook pages: Open Hymnal Project, FreeHymns, Echoes of Grace, English Hymns, Hymnsforandroid, Hymnal Midi, the 1941 *Church Hymnal* files and scans on Hymnary.org. The melodies of 134, 173, 239, 553 and 643 are from *Neues Thüringer Choralbuch digital* by Axel Berndt and Aida Amiryan-Stein, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some harmonies were written for this app.
 
+The words and four-part music of the 63 special songs come from FreeHymns, which marks them as public domain. All were first published before 1931. YouTube links are added by the people who use the app; Himno holds no videos.
+
 ## Piano
 
 [Salamander Grand Piano](https://github.com/sfzinstruments/SalamanderGrandPiano) by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shortened for this app.

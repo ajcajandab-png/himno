@@ -90,21 +90,26 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--mark)}
 <section id="p-set" hidden><div class="band"><div class="w"><h2 data-i="set"></h2></div></div><div class="w pg"><p class="note" data-i="setHelp"></p>
 <form class="bar" id="addset"><input id="setn" inputmode="numeric" maxlength="3" autocomplete="off" style="width:9em"><button class="main" data-i="add"></button></form><p id="setmsg" role="status" class="note"></p>
 <ul class="list" id="l-set"></ul><p class="bar" id="setbar"><button class="main" id="startset" data-i="start"></button><button class="plain" id="clearset" data-i="clear"></button></p></div></section>
-<section id="p-own" hidden><div class="band"><div class="w"><h2 data-i="own"></h2></div></div><div class="w pg"><p class="note" data-i="ownHelp"></p>
-<style>#ownf{display:grid;gap:12px;margin-block:18px 30px;max-width:680px}#ownf label:not(.chk){font-weight:600}#ownf label input:not([type=checkbox]),#ownf textarea,#ownf label select{margin-top:4px;font-weight:400}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}</style>
-<form id="ownf"><label><span data-i="title"></span><input id="ot" required maxlength="90"></label>
+<section id="p-own" hidden><div class="band"><div class="w"><h2 data-i="own"></h2></div></div><div class="w pg"><style>#ownf{display:grid;gap:12px;margin-block:18px 30px;max-width:680px}#ownf[hidden],#opl[hidden]{display:none}#sq{max-width:680px}#ownf label:not(.chk){font-weight:600}#ownf label input:not([type=checkbox]),#ownf textarea,#ownf label select{margin-top:4px;font-weight:400}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}</style>
+<ul class="list" id="l-own"></ul>
+<p class="bar"><button class="main" id="newown" data-i="newown"></button></p>
+<form id="ownf" hidden><p class="note" data-i="ownHelp"></p><label><span data-i="title"></span><input id="ot" required maxlength="90"></label>
+<label><span data-i="ytl"></span><input id="oy" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://youtu.be/…"></label>
 <div class="two"><label><span data-i="num"></span><input id="on" inputmode="numeric" maxlength="3"></label><label><span data-i="lng"></span><select id="ol"><option>English</option><option>Tagalog</option><option>Cebuano</option><option>Ilonggo</option><option>Ilocano</option></select></label></div>
-<label><span data-i="words"></span><textarea id="ow" rows="9" required></textarea></label>
-<label class="chk"><input type="checkbox" id="op" required><span data-i="perm"></span></label>
-<div class="bar" style="margin:0"><button class="main" data-i="save"></button><button type="button" class="plain" id="ocancel" data-i="cancel" hidden></button></div><p id="omsg" role="status"></p></form>
-<ul class="list" id="l-own"></ul><p class="note" id="where" style="margin-top:20px"></p></div></section>
+<label><span data-i="wordso"></span><textarea id="ow" rows="7"></textarea></label>
+<label class="chk" id="opl" hidden><input type="checkbox" id="op"><span data-i="perm"></span></label>
+<div class="bar" style="margin:0"><button class="main" data-i="save"></button><button type="button" class="plain" id="ocancel" data-i="cancel"></button></div><p id="omsg" role="status"></p></form>
+<p class="note" id="where"></p>
+<h3 data-i="sp"></h3><p class="note" style="margin-block:8px 14px" data-i="spHelp"></p>
+<input id="sq" type="search" autocomplete="off" enterkeyhint="search"><p class="note" id="spn" role="status" style="margin-block:12px 4px"></p>
+<ul class="list" id="l-sp"></ul></div></section>
 </main>
 <style>
 #reader,#proj{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column}
 .rt{border-bottom:1.5px solid var(--line)}.rt .w{display:flex;align-items:center;gap:2px;padding-block:6px}.rt .sp{flex:1}
 .rt .aa{font-weight:800;padding:0 8px}
 .rb{flex:1;overflow-y:auto;overscroll-behavior:contain}.rb .w{max-width:780px}.words{padding-block:20px 50px}
-.rh{background:var(--glow);color:#fff}.rh .w{padding-block:16px 8px}
+.rh{background:var(--glow);color:#fff}.rh .w{padding-block:16px 8px}.rh.stay{position:sticky;z-index:2}
 .rt2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .rt2 b{background:#fffaf0;color:#2a1233;font-size:32px;line-height:1;font-weight:800;padding:15px 12px 17px;border-radius:4px;box-shadow:inset 0 -4px 0 #ead9bd;font-variant-numeric:tabular-nums}
 .rh h2{font-size:clamp(24px,5vw,36px)}#rtl:focus{outline:none}.rh p{color:#f3dcf7;font-size:16px}
@@ -113,6 +118,7 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--mark)}
 #ly{font-size:var(--fs,21px);line-height:1.5}
 #ly>div{display:grid;grid-template-columns:1.6em minmax(0,1fr);margin-bottom:1.15em}
 #ly p{white-space:pre-line;grid-column:2}#ly b{color:var(--link)}
+#ly>div{position:relative}#ly .now::before{content:"";position:absolute;left:-12px;top:.2em;bottom:.2em;width:4px;border-radius:2px;background:var(--mark)}#ly .now b,#ly .now small{color:var(--mark)}
 #ly .ref{background:var(--tint);padding:.7em 0;border-radius:8px}#ly .ref small{display:block;font-weight:600;color:var(--link);font-size:.75em}
 .rf{border-top:1.5px solid var(--line)}.rf .w{display:flex;gap:8px;padding-block:8px;justify-content:space-between}.rf button{font-weight:600}
 #proj{position:fixed;background:#2b0d3d;color:#fff;user-select:none}#pt,.pb{position:relative}
@@ -125,6 +131,7 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--mark)}
 .pb button{color:#fff;background:#6c2b82;font-weight:600}.pb button:disabled{opacity:.4}.pb output{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
 .pb .go{display:flex;align-items:center;justify-content:center;gap:8px;min-width:118px;background:var(--gold);color:#2b1200;font-weight:800}.pb svg{width:18px;height:18px;fill:currentColor;flex:none}
 .pb .sw{display:flex;align-items:center;gap:8px}.sw::before{content:"";width:30px;height:18px;border-radius:9px;background:radial-gradient(circle at 9px 9px,#fff 6px,transparent 6.500px) #2b0d3d}.sw[aria-pressed=true]::before{background:radial-gradient(circle at 21px 9px,#2b1200 6px,transparent 6.500px) var(--gold)}
+#film{margin-bottom:26px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;text-decoration:none;color:inherit}.btn.main{color:#fff}#film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#12061a}.yt{width:100%;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--stage);color:#fff;font-size:20px;font-weight:700;border-radius:8px}.yt svg{width:34px;height:34px;fill:var(--gold)}
 .quiet{cursor:none}.quiet .pb{opacity:0}
 @media(max-height:480px){.pb{padding-block:5px;gap:6px 8px}.pk{gap:6px}.pb button{padding-inline:11px;font-size:15px}#pc{flex:1 1 80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}}@media(max-height:480px) and (max-width:760px){#pc{display:none}}
 @media(max-width:620px){#pc{flex-basis:100%;text-align:center;font-size:15px}.pb{padding-inline:8px}.pk{gap:6px}.pb button{padding-inline:11px}}
@@ -133,7 +140,7 @@ nav button[aria-current=true]{color:var(--link);border-color:var(--mark)}
 <div id="reader" role="dialog" aria-modal="true" aria-labelledby="rtl" hidden>
 <div class="rt"><div class="w"><button class="ic" id="rback"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span><button class="aa" id="fm">A−</button><button class="aa" id="fp" style="font-size:22px">A+</button><button class="ic" id="rset"><svg viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h7M18 14v7M14.500 17.500h7"/></svg></button><button class="ic" id="rfav"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button></div></div>
 <div class="rb" id="rb"><div class="rh" id="rh"><div class="w"><div class="rt2"><b id="rn"></b><div><h2 id="rtl" tabindex="-1"></h2><p id="rc"></p></div></div><div class="stage" id="stage"><button id="rtune"></button></div></div></div>
-<div class="w words"><div class="bar" id="rver" style="margin-top:0"></div><p class="note" id="rnote" style="margin-bottom:16px" hidden></p><div id="ly"></div></div></div>
+<div class="w words"><div class="bar" id="rver" style="margin-top:0"></div><p class="note" id="rnote" style="margin-bottom:16px" hidden></p><div id="film" hidden></div><div id="ly"></div></div></div>
 <div class="rf"><div class="w"><button class="plain" id="rprev"></button><button class="main" id="rproj" data-i="proj"></button><button class="plain" id="rnext"></button></div></div>
 </div>
 <div id="proj" role="dialog" aria-modal="true" hidden>
