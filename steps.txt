@@ -1,0 +1,25 @@
+Android 9, WebView   Current WebView package (name, version): (com.android.chrome, 69.0.3497.100)
+install: Success
+Starting: Intent { cmp=com.ajcajandab.himno/.MainActivity }
+Status: ok
+Activity: com.ajcajandab.himno/.MainActivity
+ThisTime: 2370
+TotalTime: 2370
+WaitTime: 2597
+Complete
+in front: com.ajcajandab.himno/.MainActivity
+NOT FOUND: Try anyway
+NOT FOUND: Open hymn
+NOT FOUND: Play tune
+sound: 0 players started
+NOT FOUND: Stop
+NOT FOUND: Project
+NOT FOUND: Got it
+NOT FOUND: Auto slides
+after two Backs: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+after three Backs: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+NOT FOUND: About Himno
+Back from About: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+NOT FOUND: My hymns
+NOT FOUND: Words
+no crash

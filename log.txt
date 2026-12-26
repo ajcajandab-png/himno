@@ -1,0 +1,229 @@
+12-26 03:05:50.254  1876  1906 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/com.ajcajandab.himno-3t1sGnIbS4M5Z_M7LMtmRw==/base.apk pkg=com.ajcajandab.himno isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/com.ajcajandab.himno-3t1sGnIbS4M5Z_M7LMtmRw==/oat classLoaderContext=PCL[]
+12-26 03:05:50.254  1719  1956 V installed: DexInv: --- BEGIN '/data/app/com.ajcajandab.himno-3t1sGnIbS4M5Z_M7LMtmRw==/base.apk' ---
+12-26 03:05:50.315  3546  3546 I dex2oat : /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=speed-profile --classpath-dir=/data/app/com.ajcajandab.himno-3t1sGnIbS4M5Z_M7LMtmRw== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-26 03:05:50.919  1719  1956 V installed: DexInv: --- END '/data/app/com.ajcajandab.himno-3t1sGnIbS4M5Z_M7LMtmRw==/base.apk' (success) ---
+12-26 03:05:50.922  1876  1906 V BackupManagerService: restoreAtInstall pkg=com.ajcajandab.himno token=1 restoreSet=0
+12-26 03:05:50.938  2031  3028 I aopq    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-26 03:05:50.990  2031  2958 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.ajcajandab.himno flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-26 03:05:50.991  2031  2845 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.ajcajandab.himno flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-26 03:05:51.016  2141  2141 D ImsResolver: maybeAddedImsService, packageName: com.ajcajandab.himno
+12-26 03:05:51.042  2436  2984 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.ajcajandab.himno flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-26 03:05:51.043  2436  3468 I FontLog : Package com.ajcajandab.himno has no metadata [CONTEXT service_id=132 ]
+12-26 03:05:51.070  2436  2984 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://camVvlKegiW1XslUnhXQLCVDJIlmv-TjGpGqwlkRfI1KGdFdU7MxdF_XTAuYc05MpuJb9f_46Ebhgbc2uOJa7g==@com.ajcajandab.himno/ was not found. Marking affiliation data as stale...
+12-26 03:05:51.187  1876  2603 I ActivityManager: START u0 {flg=0x10000000 cmp=com.ajcajandab.himno/.MainActivity} from uid 2000
+12-26 03:05:51.252  1876  1893 I ActivityManager: Start proc 3650:com.ajcajandab.himno/u0a86 for activity com.ajcajandab.himno/.MainActivity
+12-26 03:05:51.350  3650  3650 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-26 03:05:51.663  3650  3650 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-26 03:05:51.678  3650  3718 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.ajcajandab.himno/app_webview/variations_seed_new": /data/user/0/com.ajcajandab.himno/app_webview/variations_seed_new (No such file or directory)
+12-26 03:05:51.678  3650  3718 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.ajcajandab.himno/app_webview/variations_seed": /data/user/0/com.ajcajandab.himno/app_webview/variations_seed (No such file or directory)
+12-26 03:05:51.687  3650  3650 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-26 03:05:51.725  1876  1893 I ActivityManager: Start proc 3741:com.android.chrome:webview_service/u0a78 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+12-26 03:05:51.751  3741  3741 W webview_servic: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 03:05:51.793  1876  1893 I ActivityManager: Start proc 3756:com.android.chrome:sandboxed_process0/u0i0 for webview_service com.ajcajandab.himno/org.chromium.content.app.SandboxedProcessService0
+12-26 03:05:51.928  3741  3741 I webview_servic: The ClassLoaderContext is a special shared library.
+12-26 03:05:51.952  1713  1713 D SurfaceFlinger: duplicate layer name: changing com.ajcajandab.himno/com.ajcajandab.himno.MainActivity to com.ajcajandab.himno/com.ajcajandab.himno.MainActivity#1
+12-26 03:05:52.227  3756  3812 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-26 03:05:52.241  3650  3706 W cr_CrashFileManager: /data/user/0/com.ajcajandab.himno/cache/WebView/Crash Reports does not exist or is not a directory
+12-26 03:05:52.261  3741  3829 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.android.chrome/app_webview/variations_seed": /data/user/0/com.android.chrome/app_webview/variations_seed (No such file or directory)
+12-26 03:05:52.366  1876  2140 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.ajcajandab.himno flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-26 03:05:52.366  1876  1891 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.ajcajandab.himno flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-26 03:05:52.366  1876  1891 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.ajcajandab.himno flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-26 03:05:52.366  1876  1891 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.ajcajandab.himno flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-26 03:05:52.366  1876  1891 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.ajcajandab.himno flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-26 03:05:52.366  1876  1891 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.ajcajandab.himno flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-26 03:05:52.468  3650  3650 I chromium: [INFO:CONSOLE(41)] "Uncaught SyntaxError: Unexpected token .", source: https://appassets.androidplatform.net/strings.js (41)
+12-26 03:05:52.468  3650  3650 I chromium: [INFO:CONSOLE(41)] "Uncaught SyntaxError: Unexpected token ?", source: https://appassets.androidplatform.net/guitar.js (41)
+12-26 03:05:52.468  3650  3650 I chromium: [INFO:CONSOLE(18)] "Uncaught SyntaxError: Unexpected token =", source: https://appassets.androidplatform.net/piano.js (18)
+12-26 03:05:52.474  3650  3650 I chromium: [INFO:CONSOLE(8)] "Uncaught SyntaxError: Unexpected token ?", source: https://appassets.androidplatform.net/app.js (8)
+12-26 03:05:52.474  3650  3650 I chromium: [INFO:CONSOLE(82)] "Uncaught SyntaxError: Unexpected token .", source: https://appassets.androidplatform.net/shell.js (82)
+12-26 03:05:53.783  1876  1901 I ActivityManager: Displayed com.ajcajandab.himno/.MainActivity: +2s370ms
+12-26 03:05:55.739  1876  1893 I ActivityManager: Start proc 4287:com.android.chrome/u0a78 for service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService
+12-26 03:05:56.569  1876  3885 I ActivityManager: Killing 3741:com.android.chrome:webview_service/u0a78 (adj 906): empty #17
+12-26 03:06:06.613  4846  4846 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:06.843  4846  4846 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:07.866  4846  4846 D AndroidRuntime: Shutting down VM
+12-26 03:06:10.188  4885  4885 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:10.223  4885  4885 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:11.260  4885  4885 D AndroidRuntime: Shutting down VM
+12-26 03:06:13.460  4903  4903 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:13.488  4903  4903 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:14.502  4903  4903 D AndroidRuntime: Shutting down VM
+12-26 03:06:16.733  4919  4919 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:16.761  4919  4919 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:17.773  4919  4919 D AndroidRuntime: Shutting down VM
+12-26 03:06:23.999  4936  4936 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:24.028  4936  4936 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:25.042  4936  4936 D AndroidRuntime: Shutting down VM
+12-26 03:06:27.265  4951  4951 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:27.294  4951  4951 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:28.304  4951  4951 D AndroidRuntime: Shutting down VM
+12-26 03:06:30.511  4965  4965 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:30.539  4965  4965 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:31.552  4965  4965 D AndroidRuntime: Shutting down VM
+12-26 03:06:33.743  4979  4979 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:33.772  4979  4979 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:34.786  4979  4979 D AndroidRuntime: Shutting down VM
+12-26 03:06:40.086  5031  5031 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:40.116  5031  5031 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:40.300  4521  4592 E YouTube : 	at org.chromium.net.impl.CronetUrlRequest.onError(SourceFile:175)
+12-26 03:06:41.131  5031  5031 D AndroidRuntime: Shutting down VM
+12-26 03:06:43.399  5051  5051 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:43.427  5051  5051 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:44.437  5051  5051 D AndroidRuntime: Shutting down VM
+12-26 03:06:46.653  5064  5064 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:46.680  5064  5064 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:47.691  5064  5064 D AndroidRuntime: Shutting down VM
+12-26 03:06:49.894  5077  5077 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:06:49.923  5077  5077 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:06:50.933  5077  5077 D AndroidRuntime: Shutting down VM
+12-26 03:07:00.288  5126  5126 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:00.316  5126  5126 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:01.327  5126  5126 D AndroidRuntime: Shutting down VM
+12-26 03:07:03.487  5141  5141 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:03.515  5141  5141 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:04.526  5141  5141 D AndroidRuntime: Shutting down VM
+12-26 03:07:06.691  5156  5156 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:06.719  5156  5156 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:07.731  5156  5156 D AndroidRuntime: Shutting down VM
+12-26 03:07:09.928  5196  5196 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:09.956  5196  5196 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:10.968  5196  5196 D AndroidRuntime: Shutting down VM
+12-26 03:07:14.192  5211  5211 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:14.220  5211  5211 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:15.233  5211  5211 D AndroidRuntime: Shutting down VM
+12-26 03:07:17.423  5224  5224 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:17.451  5224  5224 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:18.462  5224  5224 D AndroidRuntime: Shutting down VM
+12-26 03:07:20.650  5237  5237 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:20.679  5237  5237 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:21.691  5237  5237 D AndroidRuntime: Shutting down VM
+12-26 03:07:23.911  5250  5250 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:23.940  5250  5250 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:24.953  5250  5250 D AndroidRuntime: Shutting down VM
+12-26 03:07:30.180  5264  5264 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:30.208  5264  5264 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:31.220  5264  5264 D AndroidRuntime: Shutting down VM
+12-26 03:07:33.422  5278  5278 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:33.451  5278  5278 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:34.463  5278  5278 D AndroidRuntime: Shutting down VM
+12-26 03:07:36.630  5291  5291 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:36.659  5291  5291 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:37.671  5291  5291 D AndroidRuntime: Shutting down VM
+12-26 03:07:39.872  5304  5304 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:39.901  5304  5304 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:40.914  5304  5304 D AndroidRuntime: Shutting down VM
+12-26 03:07:45.248  5325  5325 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:45.295  5325  5325 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:07:45.302  5325  5325 D AndroidRuntime: Shutting down VM
+12-26 03:07:46.324  1713  1748 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{833c7a token=Token{8ec80a5 ActivityRecord{91ade9c u0 com.ajcajandab.himno/.MainActivity t6}}}#0
+12-26 03:07:46.395  1876  1887 W ActivityManager: Scheduling restart of crashed service com.ajcajandab.himno/org.chromium.content.app.SandboxedProcessService0 in 1000ms
+12-26 03:07:48.611  5356  5356 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:48.639  5356  5356 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:49.664  5356  5356 D AndroidRuntime: Shutting down VM
+12-26 03:07:51.820  5375  5375 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:51.848  5375  5375 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:52.863  5375  5375 D AndroidRuntime: Shutting down VM
+12-26 03:07:54.999  5390  5390 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:55.028  5390  5390 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:56.042  5390  5390 D AndroidRuntime: Shutting down VM
+12-26 03:07:58.200  5410  5410 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:07:58.229  5410  5410 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:07:59.253  5410  5410 D AndroidRuntime: Shutting down VM
+12-26 03:08:17.869  5459  5459 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:17.898  5459  5459 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:08:17.901  5459  5459 D AndroidRuntime: Shutting down VM
+12-26 03:08:20.169  5473  5473 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:20.197  5473  5473 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:08:20.199  5473  5473 D AndroidRuntime: Shutting down VM
+12-26 03:08:22.481  5495  5495 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:22.509  5495  5495 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:08:22.510  5495  5495 D AndroidRuntime: Shutting down VM
+12-26 03:08:24.544  1876  2242 I ActivityManager: START u0 {flg=0x10000000 cmp=com.ajcajandab.himno/.MainActivity} from uid 2000
+12-26 03:08:24.720  1876  1893 I ActivityManager: Start proc 5513:com.android.chrome:sandboxed_process1/u0i1 for webview_service com.ajcajandab.himno/org.chromium.content.app.SandboxedProcessService1
+12-26 03:08:24.889  1713  1713 D SurfaceFlinger: duplicate layer name: changing com.ajcajandab.himno/com.ajcajandab.himno.MainActivity to com.ajcajandab.himno/com.ajcajandab.himno.MainActivity#1
+12-26 03:08:24.974  5513  5528 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-26 03:08:25.104  3650  3650 I chromium: [INFO:CONSOLE(41)] "Uncaught SyntaxError: Unexpected token .", source: https://appassets.androidplatform.net/strings.js (41)
+12-26 03:08:25.106  3650  3650 I chromium: [INFO:CONSOLE(41)] "Uncaught SyntaxError: Unexpected token ?", source: https://appassets.androidplatform.net/guitar.js (41)
+12-26 03:08:25.107  3650  3650 I chromium: [INFO:CONSOLE(18)] "Uncaught SyntaxError: Unexpected token =", source: https://appassets.androidplatform.net/piano.js (18)
+12-26 03:08:25.107  3650  3650 I chromium: [INFO:CONSOLE(8)] "Uncaught SyntaxError: Unexpected token ?", source: https://appassets.androidplatform.net/app.js (8)
+12-26 03:08:25.108  3650  3650 I chromium: [INFO:CONSOLE(82)] "Uncaught SyntaxError: Unexpected token .", source: https://appassets.androidplatform.net/shell.js (82)
+12-26 03:08:26.559  1876  1901 I ActivityManager: Displayed com.ajcajandab.himno/.MainActivity: +1s828ms
+12-26 03:08:27.773  5546  5546 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:27.802  5546  5546 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:08:28.815  5546  5546 D AndroidRuntime: Shutting down VM
+12-26 03:08:29.007  5560  5560 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:29.035  5560  5560 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:08:29.049  1713  1748 W SurfaceFlinger: Attempting to set client state on removed layer: com.ajcajandab.himno/com.ajcajandab.himno.MainActivity#0
+12-26 03:08:29.049  1713  1748 W SurfaceFlinger: Attempting to destroy on removed layer: com.ajcajandab.himno/com.ajcajandab.himno.MainActivity#0
+12-26 03:08:29.434  5560  5560 D AndroidRuntime: Shutting down VM
+12-26 03:08:29.643  1713  1944 W SurfaceFlinger: Attempting to destroy on removed layer: AppWindowToken{52fd237 token=Token{a0d1336 ActivityRecord{a48ccd1 u0 com.ajcajandab.himno/.MainActivity t7}}}#0
+12-26 03:08:29.838  1876  3270 W ActivityManager: Scheduling restart of crashed service com.ajcajandab.himno/org.chromium.content.app.SandboxedProcessService1 in 1000ms
+12-26 03:08:31.610  5585  5585 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:31.638  5585  5585 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:08:32.659  5585  5585 D AndroidRuntime: Shutting down VM
+12-26 03:08:32.861  5598  5598 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:32.890  5598  5598 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:08:33.393  5598  5598 D AndroidRuntime: Shutting down VM
+12-26 03:08:35.507  5611  5611 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:35.536  5611  5611 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:08:36.547  5611  5611 D AndroidRuntime: Shutting down VM
+12-26 03:08:36.694  5625  5625 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:36.722  5625  5625 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:08:37.187  5625  5625 D AndroidRuntime: Shutting down VM
+12-26 03:08:39.269  5635  5635 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:39.298  5635  5635 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:08:40.317  5635  5635 D AndroidRuntime: Shutting down VM
+12-26 03:08:40.457  5652  5652 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:40.485  5652  5652 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:08:40.938  5652  5652 D AndroidRuntime: Shutting down VM
+12-26 03:08:43.007  5662  5662 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:43.036  5662  5662 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:08:44.053  5662  5662 D AndroidRuntime: Shutting down VM
+12-26 03:08:44.177  5676  5676 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:44.204  5676  5676 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:08:44.708  5676  5676 D AndroidRuntime: Shutting down VM
+12-26 03:08:46.776  5689  5689 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:46.805  5689  5689 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:08:47.836  5689  5689 D AndroidRuntime: Shutting down VM
+12-26 03:08:48.016  5703  5703 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:48.044  5703  5703 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:08:48.513  5703  5703 D AndroidRuntime: Shutting down VM
+12-26 03:08:50.578  5716  5716 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:50.606  5716  5716 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:08:51.624  5716  5716 D AndroidRuntime: Shutting down VM
+12-26 03:08:53.750  5730  5730 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:53.778  5730  5730 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:08:54.794  5730  5730 D AndroidRuntime: Shutting down VM
+12-26 03:08:56.954  5747  5747 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:08:56.986  5747  5747 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:08:58.005  5747  5747 D AndroidRuntime: Shutting down VM
+12-26 03:09:00.161  5761  5761 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:00.190  5761  5761 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:09:01.207  5761  5761 D AndroidRuntime: Shutting down VM
+12-26 03:09:07.485  5785  5785 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:07.513  5785  5785 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 03:09:07.516  5785  5785 D AndroidRuntime: Shutting down VM
+12-26 03:09:09.598  5799  5799 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:09.627  5799  5799 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:09:10.646  5799  5799 D AndroidRuntime: Shutting down VM
+12-26 03:09:12.776  5816  5816 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:12.804  5816  5816 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:09:13.828  5816  5816 D AndroidRuntime: Shutting down VM
+12-26 03:09:15.944  5833  5833 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:15.973  5833  5833 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:09:16.987  5833  5833 D AndroidRuntime: Shutting down VM
+12-26 03:09:19.130  5847  5847 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:19.160  5847  5847 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:09:20.174  5847  5847 D AndroidRuntime: Shutting down VM
+12-26 03:09:24.355  5864  5864 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:24.383  5864  5864 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:09:25.412  5864  5864 D AndroidRuntime: Shutting down VM
+12-26 03:09:27.544  5881  5881 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:27.572  5881  5881 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:09:28.586  5881  5881 D AndroidRuntime: Shutting down VM
+12-26 03:09:30.738  5897  5897 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:30.766  5897  5897 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:09:31.780  5897  5897 D AndroidRuntime: Shutting down VM
+12-26 03:09:33.938  5910  5910 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 03:09:33.968  5910  5910 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 03:09:34.984  5910  5910 D AndroidRuntime: Shutting down VM
