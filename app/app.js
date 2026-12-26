@@ -47,7 +47,8 @@ const ownFor=n=>Object.entries(S.own).filter(([,o])=>o.n===n);
 // where every hymn has an English number and a Tagalog number.
 // An id is a 1985 number, 'p:<English number>' for a hymn only in the Philippine Edition,
 // 't:<Tagalog number>' for a Tagalog entry, 's:<name>' for a special song (special.json), or 'o:<key>' for a hymn the person added.
-const pE={},pT={},p85={}, kind=id=>typeof id==='number'?'':id[0], idv=s=>/^[opts]:/.test(s)?s:+s, sp={};
+const pE={},pT={},p85={}, kind=id=>typeof id==='number'?'':id[0], idv=s=>/^[opts]:/.test(s)?s:+s, sp={}, known={};      // known = the title people know, for special songs that the book lists by first line
+const called=id=>known[id]??get(id).t;
 const rowOf=id=>kind(id)==='p'?pE[id.slice(2)]:kind(id)==='t'?pT[id.slice(2)]:kind(id)?null:p85[id];
 const phId=n=>{const r=pE[n];return r?r.s[0]??'p:'+n:pT[n]?'t:'+n:null};
 const idOf=n=>ph()?phId(+n):H[n-1]?+n:null;                                   // number in the chosen book -> id
@@ -77,7 +78,7 @@ function parse(w){const v=[];let r;for(let s of w.replace(/\r/g,'').split(/\n\s*
 
 // ---- Lists
 const by=x=>x.w===x.m?x.w:`${x.w}, ${x.m}`;
-const row=(id,extra='')=>{const h=get(id);if(!h)return'';const sub=h.c!=null?[CATS[h.c][cx()],also(id,1)].filter(Boolean).join('. '):h.by?by(h.by):[h.vs.length&&h.l,h.y&&'YouTube'].filter(Boolean).join('. ');return`<li><button class="row" data-open="${esc(id)}"><b>${esc(h.n)}</b><span>${esc(h.t)}<small>${esc(sub)}</small></span></button>${extra}</li>`};
+const row=(id,extra='',name='')=>{const h=get(id);if(!h)return'';const sub=h.c!=null?[CATS[h.c][cx()],also(id,1)].filter(Boolean).join('. '):h.by?by(h.by):[h.vs.length&&h.l,h.y&&'YouTube'].filter(Boolean).join('. ');return`<li><button class="row" data-open="${esc(id)}"><b>${esc(h.n)}</b><span>${esc(name||h.t)}<small>${esc(sub)}</small></span></button>${extra}</li>`};
 const favBtn=id=>`<button class="ic" data-fav="${esc(id)}" aria-pressed="${S.fav.includes(id)}" aria-label="${esc(t('fav'))}: ${esc(get(id)?.t)}">${HEART}</button>`;
 const fill=(el,ids,msg,extra)=>{$(el).innerHTML=ids.map((id,i)=>row(id,extra?extra(id,i):favBtn(id))).join('')||`<li class="empty">${esc(msg)}</li>`};
 const books={};                 // one list for each book: id, number, words to search in, topic
@@ -95,17 +96,17 @@ function filter(){
   if(q){const num=/^\d+$/.test(q);
     hits=hits.map(x=>{let s=0;if(num)s=String(x.n)===q?9:x.s?.includes(+q)?7:String(x.n).startsWith(q)?5:0;else if(x.kt.startsWith(q))s=8;else if(x.kt.includes(q))s=6;else if(ws.every(w=>x.kt.includes(w)))s=4;else if(x.kx.includes(q))s=3.5;else if(x.kw.includes(q))s=3;return[s,x]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1].n-b[1].n).map(x=>x[1])}
   // Special songs join the results when someone searches by title or words.
-  if(q&&c===''&&!/^\d+$/.test(q))hits=[...songs(q).filter(id=>kind(id)==='s').map(id=>({id})),...hits];
+  if(q&&c===''&&!/^\d+$/.test(q))hits=[...songs(q).filter(id=>!hits.some(x=>x.id===id)).map(id=>({id})),...hits];
   $('count').textContent=t('found',hits.length);
   fill('l-hymns',hits.slice(0,shown).map(x=>x.id),t('nofind'));
   $('more').hidden=hits.length<=shown;
 }
 // Special songs whose title, words or writers match, titles first.
 function songs(q){
-  if(!q)return SP;const ws=q.split(' '),f=id=>{const x=get(id),k=norm(x.t),all=norm([x.t,x.by?by(x.by):'',...(x.vs[0]?.v||[]),x.vs[0]?.r||''].join(' '));return k.includes(q)?2:all.includes(q)||ws.every(w=>k.includes(w))?1:0};
+  if(!q)return SP;const ws=q.split(' '),f=id=>{const x=get(id),k=norm(called(id)),all=norm([x.t,x.by?by(x.by):'',...(x.vs[0]?.v||[]),x.vs[0]?.r||''].join(' '));return k.includes(q)?2:all.includes(q)||ws.every(w=>k.includes(w))?1:0};
   return SP.map(id=>[f(id),id]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
 }
-const drawSongs=()=>{const l=songs(norm($('sq').value));fill('l-sp',l,t('nofind'));$('spn').textContent=t('songs',l.length)};
+const drawSongs=()=>{const l=songs(norm($('sq').value));$('l-sp').innerHTML=l.map(id=>row(id,favBtn(id),known[id])).join('')||`<li class="empty">${esc(t('nofind'))}</li>`;$('spn').textContent=t('songs',l.length)};
 function draw(){
   if(!H.length)return;
   filter(); fill('l-fav',S.fav,t('favEmpty')); fill('l-rec',S.rec,t('recEmpty'));
@@ -405,8 +406,8 @@ Promise.all([json('hymns.json'),json('ph.json').catch(()=>[]),json('tunes.json')
   addTunes(m);
   d.forEach(h=>h.kt=norm(h.t));[...d,...p].forEach(h=>h.kw=norm([...(h.v||[]),h.r||''].join(' ')));
   P=p;p.forEach(r=>{pE[r.e]=pT[r.t]=r;r.s.forEach(n=>p85[n]=r)});H=d;
-  SP=g.map(x=>{if(!x.t)return x.id;const id='s:'+x.id;sp[x.id]=x;TUNES[id]={id,k:x.k,b:x.b,s:x.s};if(x.at)REFRAIN_AT[id]=x.at;Piano.more[id]={n:id,a:x.p[0],t:x.p[1],b:x.p[2]};return id}).filter(get);
-  const tt=id=>norm(get(id).t).replace(/^(the|a|an) /,'');SP.sort((a,b)=>tt(a)<tt(b)?-1:1);index();
+  SP=g.map(x=>{if(!x.t){known[x.id]=x.as;return x.id}const id='s:'+x.id;sp[x.id]=x;TUNES[id]={id,k:x.k,b:x.b,s:x.s};if(x.at)REFRAIN_AT[id]=x.at;Piano.more[id]={n:id,a:x.p[0],t:x.p[1],b:x.p[2]};return id}).filter(get);
+  const tt=id=>norm(called(id)).replace(/^(the|a|an) /,'');SP.sort((a,b)=>tt(a)<tt(b)?-1:1);index();
   if(!P.length){S.ed='us';$('ed').hidden=true}
   if(!digits)digits=ph()?'31':'108';lang();dispatchEvent(new Event('himno:ready'));
 }).catch(()=>{$('count').textContent=t('fail');$('dt').textContent=t('fail')});
