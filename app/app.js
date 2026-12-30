@@ -61,7 +61,7 @@ function no(id,tl){                                                           //
 const linked=o=>o.n==null?null:no(o.n,o.l==='Tagalog');
 function get(id){
   if(kind(id)==='o'){const o=S.own[id.slice(2)];return o?{id,n:linked(o)??'+',t:o.t,y:o.y,z:o.z,tm:o.tm,l:o.l,vs:o.w?[{l:o.l,...parse(o.w)}]:[]}:null}
-  if(kind(id)==='s'){const x=sp[id.slice(2)];return x?.a?{id,n:'♪',t:x.t,a:x.a,y:x.y,l:x.l,vs:[]}:x?{id,n:'♪',t:x.t,by:x,vs:[{l:'English',v:x.v,r:x.r}]}:null}
+  if(kind(id)==='s'){const x=sp[id.slice(2)];return x?.a?{id,n:'♪',t:x.t,a:x.a,y:x.y,z:x.z,l:x.l,vs:x.v?[{l:x.l,v:x.v,src:x.src}]:[]}:x?{id,n:'♪',t:x.t,by:x,vs:[{l:'English',v:x.v,r:x.r}]}:null}
   const b=base(id),r=rowOf(id),h=kind(b)?pE[b.slice(2)]:H[b-1]; if(!h)return null;
   const tl=kind(id)==='t',vs=h.v?[{l:'English',v:h.v,r:h.r,old:kind(b)?1:h.o||0}]:[];
   for(const [,o] of ownFor(b)){const x={l:o.l,...parse(o.w)};tl&&o.l==='Tagalog'?vs.unshift(x):vs.push(x)}
@@ -193,7 +193,7 @@ function show(){
   $('rtune').hidden=!u;$('stage').classList.toggle('bare',!u);label();$('rproj').hidden=!x;$('rh').style.top=u?-$('stage').offsetTop+'px':'';$('rh').classList.toggle('stay',!!u);if(!playing?.h)reader.show(u,true);
   $('rver').innerHTML=h.vs.length>1?h.vs.map((v,i)=>`<button class="${i===ver?'main':'plain'}" data-ver="${i}">${esc(v.l)}</button>`).join(''):'';
   const miss=x&&h.tl&&!h.vs.some(v=>v.l==='Tagalog'),addw=`<button class="main" style="margin-top:16px;font-size:17px" data-addw="1">${esc(t('addw'))}</button>`;
-  $('rnote').hidden=!miss&&!x?.old;$('rnote').innerHTML=[miss?esc(t('tlMiss')):'',x?.old?esc(t(x.old===2?'oldt':'oldw')):''].filter(Boolean).join(' ')+(miss?`<br><button class="plain" style="margin-top:8px" data-addw="1">${esc(t('addw'))}</button>`:'');
+  $('rnote').hidden=!miss&&!x?.old&&!x?.src;$('rnote').innerHTML=[miss?esc(t('tlMiss')):'',x?.old?esc(t(x.old===2?'oldt':'oldw')):'',x?.src?esc(t(x.src)):''].filter(Boolean).join(' ')+(miss?`<br><button class="plain" style="margin-top:8px" data-addw="1">${esc(t('addw'))}</button>`:'');
   const ref=x?.r?`<div class="ref" data-part="ref"><p><small>${esc(t('refrain'))}</small>${esc(x.r)}</p></div>`:'';
   film(h);
   $('ly').innerHTML=!x&&h.y?`<button class="plain" style="font-size:17px" data-addw="1">${esc(t('addw'))}</button>`:x?x.v.map((s,i)=>`<div data-part="v${i}"><b>${i+1}</b><p>${esc(s)}</p></div>${i===0?ref:''}`).join('')||ref:`<p style="font-size:18px;max-width:52ch">${esc(t('nowords'))}</p>${addw}`;
@@ -212,10 +212,10 @@ function film(h,run){
   if(!run&&y&&(shownFilm===k||shownFilm==='run'+k))return;shownFilm=k;const e=$('film');e.hidden=!y;
   if(!y){e.innerHTML='';side='';return}
   const both=h.y&&h.z,yt=(u,x,c='plain')=>`<a class="btn ${c}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t(x))}</a>`,mine=kind(h.id)==='o';
-  e.innerHTML=(both?`<div class="bar" style="margin-top:0">${['y','z'].map(q=>`<button class="${h[q]===y?'main':'plain'}" data-side="${q}">${esc(t(q==='y'?'song':'kar'))}</button>`).join('')}</div>`:'')
+  e.innerHTML=(both?`<div class="bar" style="margin-top:0">${['y','z'].map(q=>`<button class="${h[q]===y?'main':'plain'}" data-side="${q}">${esc(t(q==='y'?'song':mine?'kar':'pia'))}</button>`).join('')}</div>`:'')
     +(run?`<iframe title="${esc(h.t)}" src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
     :INSIDE?`<button class="yt" id="ytgo"><svg viewBox="0 0 20 20"><path d="M5 2.500v15l12-7.500z"/></svg>${esc(t('ytgo'))}</button>`:'')
-    +`<div class="bar">${INSIDE&&h.vs.length?`<button class="main" id="kgo">${esc(t('kgo'))}</button>`:''}${yt(watch(y),'ytopen',INSIDE?'plain':'main')}${h.z?'':yt(seek(h.t+' '+(h.a||'')+' karaoke minus one'),'ytkar')+yt(seek(h.t+' '+(h.a||'')+' piano instrumental'),'ytpia')}</div>`
+    +`<div class="bar">${INSIDE&&mine&&h.vs.length?`<button class="main" id="kgo">${esc(t('kgo'))}</button>`:''}${yt(watch(y),'ytopen',INSIDE?'plain':'main')}${h.z?'':yt(seek(h.t+' '+(h.a||'')+' karaoke minus one'),'ytkar')+yt(seek(h.t+' '+(h.a||'')+' piano instrumental'),'ytpia')}</div>`
     +`<p class="note">${esc(t('ytnet')+(h.z&&h.vs.length?'':' '+t(h.vs.length?'ytmore':'ytadd')))}</p>`;
 }
 // The words in singing order, with the refrain after every verse, for the karaoke screen.
